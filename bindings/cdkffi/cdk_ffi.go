@@ -450,7 +450,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_decode_key_set()
 		})
-		if checksum != 64139 {
+		if checksum != 1814 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_key_set: UniFFI API checksum mismatch")
 		}
@@ -459,7 +459,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_decode_key_set_info()
 		})
-		if checksum != 26774 {
+		if checksum != 16899 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_key_set_info: UniFFI API checksum mismatch")
 		}
@@ -475,9 +475,18 @@ func uniffiCheckChecksums() {
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_melt_prepare_options()
+		})
+		if checksum != 21523 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_melt_prepare_options: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_decode_melt_quote()
 		})
-		if checksum != 31843 {
+		if checksum != 35324 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -495,7 +504,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_decode_mint_quote()
 		})
-		if checksum != 12595 {
+		if checksum != 8902 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -630,7 +639,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_encode_key_set()
 		})
-		if checksum != 10879 {
+		if checksum != 32243 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_key_set: UniFFI API checksum mismatch")
 		}
@@ -639,7 +648,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_encode_key_set_info()
 		})
-		if checksum != 18895 {
+		if checksum != 28210 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_key_set_info: UniFFI API checksum mismatch")
 		}
@@ -651,6 +660,15 @@ func uniffiCheckChecksums() {
 		if checksum != 20045 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_keys: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_melt_prepare_options()
+		})
+		if checksum != 37237 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_melt_prepare_options: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -936,7 +954,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_proof_sign_p2pk()
 		})
-		if checksum != 61649 {
+		if checksum != 55143 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_proof_sign_p2pk: UniFFI API checksum mismatch")
 		}
@@ -1002,6 +1020,15 @@ func uniffiCheckChecksums() {
 		if checksum != 45503 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_transaction_matches_conditions: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_verify_bolt11_preimage()
+		})
+		if checksum != 53132 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_verify_bolt11_preimage: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -2007,7 +2034,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_quote()
 		})
-		if checksum != 36215 {
+		if checksum != 6295 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -2293,11 +2320,29 @@ func uniffiCheckChecksums() {
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs_with_options()
+		})
+		if checksum != 23204 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs_with_options: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token()
 		})
 		if checksum != 3555 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token_with_options()
+		})
+		if checksum != 9417 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token_with_options: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -2340,7 +2385,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_wallet_receive_proofs()
 		})
-		if checksum != 31628 {
+		if checksum != 31279 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_receive_proofs: UniFFI API checksum mismatch")
 		}
@@ -2797,9 +2842,18 @@ func uniffiCheckChecksums() {
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_derivation_index()
+		})
+		if checksum != 5656 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_derivation_index: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint()
 		})
-		if checksum != 16094 {
+		if checksum != 29016 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint: UniFFI API checksum mismatch")
 		}
@@ -2808,7 +2862,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint()
 		})
-		if checksum != 53917 {
+		if checksum != 40868 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint: UniFFI API checksum mismatch")
 		}
@@ -2817,7 +2871,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_keysets()
 		})
-		if checksum != 52020 {
+		if checksum != 52413 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_keysets: UniFFI API checksum mismatch")
 		}
@@ -2826,7 +2880,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_quote()
 		})
-		if checksum != 16039 {
+		if checksum != 44128 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -2835,7 +2889,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint_quote()
 		})
-		if checksum != 13037 {
+		if checksum != 2895 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -2844,7 +2898,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_melt_quote()
 		})
-		if checksum != 53379 {
+		if checksum != 52772 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -2853,7 +2907,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_remove_melt_quote()
 		})
-		if checksum != 26890 {
+		if checksum != 62379 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_remove_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -2862,7 +2916,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_keys()
 		})
-		if checksum != 45970 {
+		if checksum != 5445 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_keys: UniFFI API checksum mismatch")
 		}
@@ -2871,7 +2925,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_remove_keys()
 		})
-		if checksum != 20072 {
+		if checksum != 7625 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_remove_keys: UniFFI API checksum mismatch")
 		}
@@ -2880,7 +2934,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_saga()
 		})
-		if checksum != 14140 {
+		if checksum != 7036 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_saga: UniFFI API checksum mismatch")
 		}
@@ -2889,7 +2943,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_saga()
 		})
-		if checksum != 36270 {
+		if checksum != 56052 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_saga: UniFFI API checksum mismatch")
 		}
@@ -2898,7 +2952,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_update_saga()
 		})
-		if checksum != 13131 {
+		if checksum != 61083 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_update_saga: UniFFI API checksum mismatch")
 		}
@@ -2907,7 +2961,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_delete_saga()
 		})
-		if checksum != 17895 {
+		if checksum != 64252 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_delete_saga: UniFFI API checksum mismatch")
 		}
@@ -2916,7 +2970,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_incomplete_sagas()
 		})
-		if checksum != 38480 {
+		if checksum != 63793 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_incomplete_sagas: UniFFI API checksum mismatch")
 		}
@@ -2925,7 +2979,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_proofs()
 		})
-		if checksum != 48472 {
+		if checksum != 48325 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_proofs: UniFFI API checksum mismatch")
 		}
@@ -2934,7 +2988,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_release_proofs()
 		})
-		if checksum != 63052 {
+		if checksum != 34749 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_release_proofs: UniFFI API checksum mismatch")
 		}
@@ -2943,7 +2997,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_reserved_proofs()
 		})
-		if checksum != 63318 {
+		if checksum != 39857 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_reserved_proofs: UniFFI API checksum mismatch")
 		}
@@ -2952,7 +3006,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_melt_quote()
 		})
-		if checksum != 32706 {
+		if checksum != 15387 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -2961,7 +3015,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_release_melt_quote()
 		})
-		if checksum != 43239 {
+		if checksum != 32793 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_release_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -2970,7 +3024,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_mint_quote()
 		})
-		if checksum != 44403 {
+		if checksum != 64726 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -2979,7 +3033,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_release_mint_quote()
 		})
-		if checksum != 10655 {
+		if checksum != 55028 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_release_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -2991,6 +3045,15 @@ func uniffiCheckChecksums() {
 		if checksum != 56268 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_backup_mints: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_create_request()
+		})
+		if checksum != 39390 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_create_request: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -3027,6 +3090,15 @@ func uniffiCheckChecksums() {
 		if checksum != 25632 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_balances: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_balances_for_unit()
+		})
+		if checksum != 13497 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_balances_for_unit: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -3207,6 +3279,15 @@ func uniffiCheckChecksums() {
 		if checksum != 26193 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_transaction: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_close_database()
+		})
+		if checksum != 24706 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_close_database: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -3531,6 +3612,15 @@ func uniffiCheckChecksums() {
 		if checksum != 38835 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_transaction: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_derivation_index()
+		})
+		if checksum != 45913 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_derivation_index: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -4589,7 +4679,7 @@ func (c FfiConverterNostrInboxListener) register() {
 
 // Information needed to wait for an incoming Nostr payment
 //
-// Returned by `create_request` when the transport is `nostr`. Pass this to
+// Returned by `create_request` for an ephemeral Nostr identity. Pass this to
 // `wait_for_nostr_payment` to connect, subscribe, and receive the incoming
 // payment on the specified relays.
 type NostrWaitInfoInterface interface {
@@ -4605,7 +4695,7 @@ type NostrWaitInfoInterface interface {
 
 // Information needed to wait for an incoming Nostr payment
 //
-// Returned by `create_request` when the transport is `nostr`. Pass this to
+// Returned by `create_request` for an ephemeral Nostr identity. Pass this to
 // `wait_for_nostr_payment` to connect, subscribe, and receive the incoming
 // payment on the specified relays.
 type NostrWaitInfo struct {
@@ -7640,6 +7730,9 @@ type WalletInterface interface {
 	// * `payment_method` - The payment method for the quote. Required if the quote
 	// is not already stored locally. If the quote exists locally, the stored
 	// payment method will be used and this parameter is ignored.
+	//
+	// # Errors
+	// Returns an error for a mismatched response quote ID before storing the quote.
 	FetchMintQuote(quoteId string, paymentMethod *PaymentMethod) (MintQuote, error)
 	// Fetch a mint quote and try to recover its NUT-20 signing key from the seed.
 	//
@@ -7793,6 +7886,23 @@ type WalletInterface interface {
 	//
 	// A `PreparedMelt` that can be confirmed or cancelled
 	PrepareMeltProofs(quoteId string, proofs []Proof) (*PreparedMelt, error)
+	// Prepare a melt operation with specific proofs and additional options
+	//
+	// Same as `prepare_melt_proofs`, with P2PK/HTLC-locked proofs signed
+	// using `options.p2pk_signing_keys` plus any signing keys known to the
+	// wallet, and HTLC preimages from `options.preimages` attached, before
+	// the proofs are reserved.
+	//
+	// # Arguments
+	//
+	// * `quote_id` - The melt quote ID (obtained from `melt_quote`)
+	// * `proofs` - The proofs to melt (can be external proofs not in the wallet's database)
+	// * `options` - Signing keys, preimages, and metadata for the prepare step
+	//
+	// # Returns
+	//
+	// A `PreparedMelt` that can be confirmed or cancelled
+	PrepareMeltProofsWithOptions(quoteId string, proofs []Proof, options MeltPrepareOptions) (*PreparedMelt, error)
 	// Prepare a melt operation from an encoded token
 	//
 	// Decodes the token internally (handling keyset state for v2 keysets),
@@ -7807,6 +7917,21 @@ type WalletInterface interface {
 	//
 	// A `PreparedMelt` that can be confirmed or cancelled
 	PrepareMeltToken(quoteId string, encodedToken string) (*PreparedMelt, error)
+	// Prepare a melt operation from an encoded token with additional options
+	//
+	// Same as `prepare_melt_token`, with locked inputs handled as described
+	// in `prepare_melt_proofs_with_options`.
+	//
+	// # Arguments
+	//
+	// * `quote_id` - The melt quote ID (obtained from `melt_quote`)
+	// * `encoded_token` - The encoded token string (cashuA or cashuB format)
+	// * `options` - Signing keys, preimages, and metadata for the prepare step
+	//
+	// # Returns
+	//
+	// A `PreparedMelt` that can be confirmed or cancelled
+	PrepareMeltTokenWithOptions(quoteId string, encodedToken string, options MeltPrepareOptions) (*PreparedMelt, error)
 	// Prepare a NUT-18 payment request so its method and input fees can be reviewed.
 	//
 	// Call `confirm` or `cancel` on the returned object to complete the flow.
@@ -7827,6 +7952,7 @@ type WalletInterface interface {
 	Receive(token *Token, options ReceiveOptions) (Amount, error)
 	// Receive proofs directly.
 	//
+	// Duplicate proof identifiers are rejected before mint requests or storage writes.
 	// This verifies and persists received proofs in the local store. Mobile
 	// hosts should avoid starting it during app background transitions unless
 	// background network and storage activity is intended.
@@ -8480,6 +8606,9 @@ func (_self *Wallet) FetchMintInfo() (*MintInfo, error) {
 // * `payment_method` - The payment method for the quote. Required if the quote
 // is not already stored locally. If the quote exists locally, the stored
 // payment method will be used and this parameter is ignored.
+//
+// # Errors
+// Returns an error for a mismatched response quote ID before storing the quote.
 func (_self *Wallet) FetchMintQuote(quoteId string, paymentMethod *PaymentMethod) (MintQuote, error) {
 	_pointer := _self.ffiObject.incrementPointer("*Wallet")
 	defer _self.ffiObject.decrementPointer()
@@ -9656,6 +9785,55 @@ func (_self *Wallet) PrepareMeltProofs(quoteId string, proofs []Proof) (*Prepare
 	return res, err
 }
 
+// Prepare a melt operation with specific proofs and additional options
+//
+// Same as `prepare_melt_proofs`, with P2PK/HTLC-locked proofs signed
+// using `options.p2pk_signing_keys` plus any signing keys known to the
+// wallet, and HTLC preimages from `options.preimages` attached, before
+// the proofs are reserved.
+//
+// # Arguments
+//
+// * `quote_id` - The melt quote ID (obtained from `melt_quote`)
+// * `proofs` - The proofs to melt (can be external proofs not in the wallet's database)
+// * `options` - Signing keys, preimages, and metadata for the prepare step
+//
+// # Returns
+//
+// A `PreparedMelt` that can be confirmed or cancelled
+func (_self *Wallet) PrepareMeltProofsWithOptions(quoteId string, proofs []Proof, options MeltPrepareOptions) (*PreparedMelt, error) {
+	_pointer := _self.ffiObject.incrementPointer("*Wallet")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) C.uint64_t {
+			res := C.ffi_cdk_ffi_rust_future_complete_u64(handle, status)
+			return res
+		},
+		// liftFn
+		func(ffi C.uint64_t) *PreparedMelt {
+			return FfiConverterPreparedMeltINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_wallet_prepare_melt_proofs_with_options(
+			_pointer, FfiConverterStringINSTANCE.Lower(quoteId), FfiConverterSequenceProofINSTANCE.Lower(proofs), FfiConverterMeltPrepareOptionsINSTANCE.Lower(options)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_u64(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_u64(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
 // Prepare a melt operation from an encoded token
 //
 // Decodes the token internally (handling keyset state for v2 keysets),
@@ -9685,6 +9863,53 @@ func (_self *Wallet) PrepareMeltToken(quoteId string, encodedToken string) (*Pre
 		},
 		C.uniffi_cdk_ffi_fn_method_wallet_prepare_melt_token(
 			_pointer, FfiConverterStringINSTANCE.Lower(quoteId), FfiConverterStringINSTANCE.Lower(encodedToken)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_u64(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_u64(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Prepare a melt operation from an encoded token with additional options
+//
+// Same as `prepare_melt_token`, with locked inputs handled as described
+// in `prepare_melt_proofs_with_options`.
+//
+// # Arguments
+//
+// * `quote_id` - The melt quote ID (obtained from `melt_quote`)
+// * `encoded_token` - The encoded token string (cashuA or cashuB format)
+// * `options` - Signing keys, preimages, and metadata for the prepare step
+//
+// # Returns
+//
+// A `PreparedMelt` that can be confirmed or cancelled
+func (_self *Wallet) PrepareMeltTokenWithOptions(quoteId string, encodedToken string, options MeltPrepareOptions) (*PreparedMelt, error) {
+	_pointer := _self.ffiObject.incrementPointer("*Wallet")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) C.uint64_t {
+			res := C.ffi_cdk_ffi_rust_future_complete_u64(handle, status)
+			return res
+		},
+		// liftFn
+		func(ffi C.uint64_t) *PreparedMelt {
+			return FfiConverterPreparedMeltINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_wallet_prepare_melt_token_with_options(
+			_pointer, FfiConverterStringINSTANCE.Lower(quoteId), FfiConverterStringINSTANCE.Lower(encodedToken), FfiConverterMeltPrepareOptionsINSTANCE.Lower(options)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_cdk_ffi_rust_future_poll_u64(handle, continuation, data)
@@ -9854,6 +10079,7 @@ func (_self *Wallet) Receive(token *Token, options ReceiveOptions) (Amount, erro
 
 // Receive proofs directly.
 //
+// Duplicate proof identifiers are rejected before mint requests or storage writes.
 // This verifies and persists received proofs in the local store. Mobile
 // hosts should avoid starting it during app background transitions unless
 // background network and storage activity is intended.
@@ -10699,6 +10925,15 @@ type WalletDatabase interface {
 	IncrementKeysetCounter(keysetId Id, count uint32) (uint32, error)
 	// Atomically increment a namespaced derivation counter and return its new value.
 	IncrementDerivationCounter(namespace string, count uint32) (uint32, error)
+	// Atomically reserve and return an unused derivation index at least `minimum_index`.
+	//
+	// In one atomic operation, advance the namespaced counter to
+	// `max(counter, minimum_index) + 1` and return `max(counter, minimum_index)`.
+	// If that next value cannot be represented as a `u32`, return an error
+	// without modifying the counter. A read followed by a separate increment
+	// does not satisfy this contract, because concurrent callers can observe
+	// the same counter.
+	ReserveDerivationIndex(namespace string, minimumIndex uint32) (uint32, error)
 	// Add Mint to storage
 	AddMint(mintUrl MintUrl, mintInfo *MintInfo) error
 	// Remove Mint from storage
@@ -11782,6 +12017,47 @@ func (_self *WalletDatabaseImpl) IncrementDerivationCounter(namespace string, co
 		},
 		C.uniffi_cdk_ffi_fn_method_walletdatabase_increment_derivation_counter(
 			_pointer, FfiConverterStringINSTANCE.Lower(namespace), FfiConverterUint32INSTANCE.Lower(count)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_u32(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_u32(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Atomically reserve and return an unused derivation index at least `minimum_index`.
+//
+// In one atomic operation, advance the namespaced counter to
+// `max(counter, minimum_index) + 1` and return `max(counter, minimum_index)`.
+// If that next value cannot be represented as a `u32`, return an error
+// without modifying the counter. A read followed by a separate increment
+// does not satisfy this contract, because concurrent callers can observe
+// the same counter.
+func (_self *WalletDatabaseImpl) ReserveDerivationIndex(namespace string, minimumIndex uint32) (uint32, error) {
+	_pointer := _self.ffiObject.incrementPointer("WalletDatabase")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) C.uint32_t {
+			res := C.ffi_cdk_ffi_rust_future_complete_u32(handle, status)
+			return res
+		},
+		// liftFn
+		func(ffi C.uint32_t) uint32 {
+			return FfiConverterUint32INSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_walletdatabase_reserve_derivation_index(
+			_pointer, FfiConverterStringINSTANCE.Lower(namespace), FfiConverterUint32INSTANCE.Lower(minimumIndex)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_cdk_ffi_rust_future_poll_u32(handle, continuation, data)
@@ -14391,7 +14667,68 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29(uniffiHandle C.
 }
 
 //export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, mintInfo C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30(uniffiHandle C.uint64_t, namespace C.RustBuffer, minimumIndex C.uint32_t, uniffiFutureCallback C.UniffiForeignFutureCompleteU32, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+	handle := uint64(uniffiHandle)
+	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
+	if !ok {
+		panic(fmt.Errorf("no callback in handle map: %d", handle))
+	}
+
+	result := make(chan C.UniffiForeignFutureResultU32, 1)
+	cancel := make(chan struct{}, 1)
+	guardHandle := cgo.NewHandle(cancel)
+	*uniffiOutDroppedCallback = C.UniffiForeignFutureDroppedCallbackStruct{
+		handle: C.uint64_t(guardHandle),
+		free:   C.UniffiForeignFutureDroppedCallback(C.cdkffi_uniffiFreeGorutine),
+	}
+
+	// Wait for compleation or cancel
+	go func() {
+		select {
+		case <-cancel:
+		case res := <-result:
+			C.call_UniffiForeignFutureCompleteU32(uniffiFutureCallback, uniffiCallbackData, res)
+		}
+	}()
+
+	// Eval callback asynchroniously
+	go func() {
+		asyncResult := &C.UniffiForeignFutureResultU32{}
+		uniffiOutReturn := &asyncResult.returnValue
+		callStatus := &asyncResult.callStatus
+		defer func() {
+			result <- *asyncResult
+		}()
+
+		res, err :=
+			uniffiObj.ReserveDerivationIndex(
+				FfiConverterStringINSTANCE.Lift(GoRustBuffer{
+					inner: namespace,
+				}),
+				FfiConverterUint32INSTANCE.Lift(minimumIndex),
+			)
+
+		if err != nil {
+			var actualError *FfiError
+			if errors.As(err, &actualError) {
+				*callStatus = C.RustCallStatus{
+					code:     C.int8_t(uniffiCallbackResultError),
+					errorBuf: FfiConverterFfiErrorINSTANCE.Lower(actualError),
+				}
+			} else {
+				*callStatus = C.RustCallStatus{
+					code: C.int8_t(uniffiCallbackUnexpectedResultError),
+				}
+			}
+			return
+		}
+
+		*uniffiOutReturn = FfiConverterUint32INSTANCE.Lower(res)
+	}()
+}
+
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, mintInfo C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14451,8 +14788,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14509,8 +14846,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, keysets C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, keysets C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14570,8 +14907,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33(uniffiHandle C.uint64_t, quote C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34(uniffiHandle C.uint64_t, quote C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14628,8 +14965,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14686,8 +15023,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35(uniffiHandle C.uint64_t, quote C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36(uniffiHandle C.uint64_t, quote C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14744,8 +15081,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14802,8 +15139,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37(uniffiHandle C.uint64_t, keyset C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38(uniffiHandle C.uint64_t, keyset C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14860,8 +15197,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14918,8 +15255,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39(uniffiHandle C.uint64_t, sagaJson C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40(uniffiHandle C.uint64_t, sagaJson C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14976,8 +15313,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15036,8 +15373,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41(uniffiHandle C.uint64_t, sagaJson C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteI8, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42(uniffiHandle C.uint64_t, sagaJson C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteI8, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15096,8 +15433,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15154,8 +15491,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15210,8 +15547,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44(uniffiHandle C.uint64_t, ys C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45(uniffiHandle C.uint64_t, ys C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15271,8 +15608,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15329,8 +15666,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15389,8 +15726,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47(uniffiHandle C.uint64_t, quoteId C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48(uniffiHandle C.uint64_t, quoteId C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15450,8 +15787,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15508,8 +15845,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49(uniffiHandle C.uint64_t, quoteId C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50(uniffiHandle C.uint64_t, quoteId C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15569,8 +15906,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod51
+func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod51(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15660,27 +15997,28 @@ var UniffiVTableCallbackInterfaceWalletDatabaseINSTANCE = C.UniffiVTableCallback
 	updateMintUrl:              (C.UniffiCallbackInterfaceWalletDatabaseMethod27)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod27),
 	incrementKeysetCounter:     (C.UniffiCallbackInterfaceWalletDatabaseMethod28)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod28),
 	incrementDerivationCounter: (C.UniffiCallbackInterfaceWalletDatabaseMethod29)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29),
-	addMint:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod30)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30),
-	removeMint:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod31)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31),
-	addMintKeysets:             (C.UniffiCallbackInterfaceWalletDatabaseMethod32)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32),
-	addMintQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod33)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33),
-	removeMintQuote:            (C.UniffiCallbackInterfaceWalletDatabaseMethod34)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34),
-	addMeltQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod35)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35),
-	removeMeltQuote:            (C.UniffiCallbackInterfaceWalletDatabaseMethod36)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36),
-	addKeys:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod37)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37),
-	removeKeys:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod38)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38),
-	addSaga:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod39)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39),
-	getSaga:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod40)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40),
-	updateSaga:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod41)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41),
-	deleteSaga:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod42)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42),
-	getIncompleteSagas:         (C.UniffiCallbackInterfaceWalletDatabaseMethod43)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43),
-	reserveProofs:              (C.UniffiCallbackInterfaceWalletDatabaseMethod44)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44),
-	releaseProofs:              (C.UniffiCallbackInterfaceWalletDatabaseMethod45)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45),
-	getReservedProofs:          (C.UniffiCallbackInterfaceWalletDatabaseMethod46)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46),
-	reserveMeltQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod47)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47),
-	releaseMeltQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod48)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48),
-	reserveMintQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod49)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49),
-	releaseMintQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod50)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50),
+	reserveDerivationIndex:     (C.UniffiCallbackInterfaceWalletDatabaseMethod30)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30),
+	addMint:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod31)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31),
+	removeMint:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod32)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32),
+	addMintKeysets:             (C.UniffiCallbackInterfaceWalletDatabaseMethod33)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33),
+	addMintQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod34)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34),
+	removeMintQuote:            (C.UniffiCallbackInterfaceWalletDatabaseMethod35)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35),
+	addMeltQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod36)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36),
+	removeMeltQuote:            (C.UniffiCallbackInterfaceWalletDatabaseMethod37)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37),
+	addKeys:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod38)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38),
+	removeKeys:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod39)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39),
+	addSaga:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod40)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40),
+	getSaga:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod41)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41),
+	updateSaga:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod42)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42),
+	deleteSaga:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod43)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43),
+	getIncompleteSagas:         (C.UniffiCallbackInterfaceWalletDatabaseMethod44)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44),
+	reserveProofs:              (C.UniffiCallbackInterfaceWalletDatabaseMethod45)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45),
+	releaseProofs:              (C.UniffiCallbackInterfaceWalletDatabaseMethod46)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46),
+	getReservedProofs:          (C.UniffiCallbackInterfaceWalletDatabaseMethod47)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47),
+	reserveMeltQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod48)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48),
+	releaseMeltQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod49)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49),
+	reserveMintQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod50)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50),
+	releaseMintQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod51)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod51),
 }
 
 //export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseFree
@@ -15705,6 +16043,10 @@ func (c FfiConverterWalletDatabase) register() {
 type WalletRepositoryInterface interface {
 	// Backup the current mint list to Nostr relays using NUT-27.
 	BackupMints(relays []string, options BackupOptions) (BackupResult, error)
+	// Create receive requests using CDK's NUT-18 builder.
+	// With nostr_pubkey, the app receives using its own identity and no wait info is returned.
+	// Without it, Nostr transport generates an ephemeral identity.
+	CreateRequest(params CreateRequestParams) (CreateRequestResult, error)
 	// Add a mint to this WalletRepository
 	CreateWallet(mintUrl MintUrl, unit *CurrencyUnit, targetProofCount *uint32) error
 	// Fetch the NUT-27 mint backup without adding mints to the repository.
@@ -15719,6 +16061,8 @@ type WalletRepositoryInterface interface {
 	FlushRateLimits()
 	// Get wallet balances for all mints
 	GetBalances() (map[WalletKey]Amount, error)
+	// Get wallet balances for wallets matching a specific currency unit
+	GetBalancesForUnit(unit CurrencyUnit) (map[WalletKey]Amount, error)
 	// Get the wallet for a mint URL and unit, creating it if it does not exist
 	//
 	// Unlike `create_wallet`, an existing wallet is returned untouched: its
@@ -15870,6 +16214,44 @@ func (_self *WalletRepository) BackupMints(relays []string, options BackupOption
 	return res, err
 }
 
+// Create receive requests using CDK's NUT-18 builder.
+// With nostr_pubkey, the app receives using its own identity and no wait info is returned.
+// Without it, Nostr transport generates an ephemeral identity.
+func (_self *WalletRepository) CreateRequest(params CreateRequestParams) (CreateRequestResult, error) {
+	_pointer := _self.ffiObject.incrementPointer("*WalletRepository")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) RustBufferI {
+			res := C.ffi_cdk_ffi_rust_future_complete_rust_buffer(handle, status)
+			return GoRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi RustBufferI) CreateRequestResult {
+			return FfiConverterCreateRequestResultINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_walletrepository_create_request(
+			_pointer, FfiConverterCreateRequestParamsINSTANCE.Lower(params)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
 // Add a mint to this WalletRepository
 func (_self *WalletRepository) CreateWallet(mintUrl MintUrl, unit *CurrencyUnit, targetProofCount *uint32) error {
 	_pointer := _self.ffiObject.incrementPointer("*WalletRepository")
@@ -15990,6 +16372,42 @@ func (_self *WalletRepository) GetBalances() (map[WalletKey]Amount, error) {
 		},
 		C.uniffi_cdk_ffi_fn_method_walletrepository_get_balances(
 			_pointer),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Get wallet balances for wallets matching a specific currency unit
+func (_self *WalletRepository) GetBalancesForUnit(unit CurrencyUnit) (map[WalletKey]Amount, error) {
+	_pointer := _self.ffiObject.incrementPointer("*WalletRepository")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) RustBufferI {
+			res := C.ffi_cdk_ffi_rust_future_complete_rust_buffer(handle, status)
+			return GoRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi RustBufferI) map[WalletKey]Amount {
+			return FfiConverterMapWalletKeyAmountINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_walletrepository_get_balances_for_unit(
+			_pointer, FfiConverterCurrencyUnitINSTANCE.Lower(unit)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
@@ -16443,6 +16861,11 @@ type WalletSqliteDatabaseInterface interface {
 	AddP2pkKey(pubkey PublicKey, derivationPath string, derivationIndex uint32) error
 	AddSaga(sagaJson string) error
 	AddTransaction(transaction Transaction) error
+	// Close this database and all wallets sharing it after stopping their operations.
+	//
+	// Waits for pending database operations and cleanup. Await this before copying
+	// the database file; dropping a handle alone does not wait for closure.
+	CloseDatabase() error
 	DeleteSaga(id string) error
 	GetBalance(mintUrl *MintUrl, unit *CurrencyUnit, state *[]ProofState) (uint64, error)
 	GetIncompleteSagas() ([]string, error)
@@ -16479,6 +16902,7 @@ type WalletSqliteDatabaseInterface interface {
 	RemoveMint(mintUrl MintUrl) error
 	RemoveMintQuote(quoteId string) error
 	RemoveTransaction(transactionId TransactionId) error
+	ReserveDerivationIndex(namespace string, minimumIndex uint32) (uint32, error)
 	ReserveMeltQuote(quoteId string, operationId string) error
 	ReserveMintQuote(quoteId string, operationId string) error
 	ReserveProofs(ys []PublicKey, operationId string) error
@@ -16761,6 +17185,41 @@ func (_self *WalletSqliteDatabase) AddTransaction(transaction Transaction) error
 		func(_ struct{}) struct{} { return struct{}{} },
 		C.uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_transaction(
 			_pointer, FfiConverterTransactionINSTANCE.Lower(transaction)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_void(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_void(handle)
+		},
+	)
+
+	if err == nil {
+		return nil
+	}
+
+	return err
+}
+
+// Close this database and all wallets sharing it after stopping their operations.
+//
+// Waits for pending database operations and cleanup. Await this before copying
+// the database file; dropping a handle alone does not wait for closure.
+func (_self *WalletSqliteDatabase) CloseDatabase() error {
+	_pointer := _self.ffiObject.incrementPointer("*WalletSqliteDatabase")
+	defer _self.ffiObject.decrementPointer()
+	_, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) struct{} {
+			C.ffi_cdk_ffi_rust_future_complete_void(handle, status)
+			return struct{}{}
+		},
+		// liftFn
+		func(_ struct{}) struct{} { return struct{}{} },
+		C.uniffi_cdk_ffi_fn_method_walletsqlitedatabase_close_database(
+			_pointer),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_cdk_ffi_rust_future_poll_void(handle, continuation, data)
@@ -17988,6 +18447,39 @@ func (_self *WalletSqliteDatabase) RemoveTransaction(transactionId TransactionId
 	return err
 }
 
+func (_self *WalletSqliteDatabase) ReserveDerivationIndex(namespace string, minimumIndex uint32) (uint32, error) {
+	_pointer := _self.ffiObject.incrementPointer("*WalletSqliteDatabase")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) C.uint32_t {
+			res := C.ffi_cdk_ffi_rust_future_complete_u32(handle, status)
+			return res
+		},
+		// liftFn
+		func(ffi C.uint32_t) uint32 {
+			return FfiConverterUint32INSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_walletsqlitedatabase_reserve_derivation_index(
+			_pointer, FfiConverterStringINSTANCE.Lower(namespace), FfiConverterUint32INSTANCE.Lower(minimumIndex)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_u32(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_u32(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
 func (_self *WalletSqliteDatabase) ReserveMeltQuote(quoteId string, operationId string) error {
 	_pointer := _self.ffiObject.incrementPointer("*WalletSqliteDatabase")
 	defer _self.ffiObject.decrementPointer()
@@ -18742,6 +19234,11 @@ type CreateRequestParams struct {
 	MintPreferred *bool
 	// Payment methods the payer's mint must support, with optional per-method fees
 	SupportedMethods []SupportedMethod
+	// Caller-selected request ID. None omits the ID.
+	PaymentId *string
+	// Public Nostr receiving key (hex or npub). None generates ephemeral keys.
+	// Used with nostr_relays; no private key is required or returned for this destination.
+	NostrPubkey *string
 }
 
 func (r *CreateRequestParams) Destroy() {
@@ -18758,6 +19255,8 @@ func (r *CreateRequestParams) Destroy() {
 	FfiDestroyerOptionalSequenceString{}.Destroy(r.Mints)
 	FfiDestroyerOptionalBool{}.Destroy(r.MintPreferred)
 	FfiDestroyerSequenceSupportedMethod{}.Destroy(r.SupportedMethods)
+	FfiDestroyerOptionalString{}.Destroy(r.PaymentId)
+	FfiDestroyerOptionalString{}.Destroy(r.NostrPubkey)
 }
 
 type FfiConverterCreateRequestParams struct{}
@@ -18783,6 +19282,8 @@ func (c FfiConverterCreateRequestParams) Read(reader io.Reader) CreateRequestPar
 		FfiConverterOptionalSequenceStringINSTANCE.Read(reader),
 		FfiConverterOptionalBoolINSTANCE.Read(reader),
 		FfiConverterSequenceSupportedMethodINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 	}
 }
 
@@ -18808,6 +19309,8 @@ func (c FfiConverterCreateRequestParams) Write(writer io.Writer, value CreateReq
 	FfiConverterOptionalSequenceStringINSTANCE.Write(writer, value.Mints)
 	FfiConverterOptionalBoolINSTANCE.Write(writer, value.MintPreferred)
 	FfiConverterSequenceSupportedMethodINSTANCE.Write(writer, value.SupportedMethods)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.PaymentId)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.NostrPubkey)
 }
 
 type FfiDestroyerCreateRequestParams struct{}
@@ -18819,11 +19322,11 @@ func (_ FfiDestroyerCreateRequestParams) Destroy(value CreateRequestParams) {
 // Result of creating a payment request
 //
 // Contains the payment request and optionally the Nostr wait info
-// if the transport was set to "nostr".
+// for an ephemeral Nostr identity. An explicit public destination returns no wait info.
 type CreateRequestResult struct {
 	// The payment request to share with the payer
 	PaymentRequest *PaymentRequest
-	// Nostr wait info (present when transport is "nostr")
+	// Nostr wait info (only for an ephemeral Nostr identity)
 	NostrWaitInfo **NostrWaitInfo
 }
 
@@ -18928,6 +19431,8 @@ type DecodedInvoice struct {
 	Expiry *uint64
 	// Description or offer description, if specified
 	Description *string
+	// BOLT11 payment hash as lowercase hex. BOLT12 offers have no payment hash.
+	PaymentHash *string
 }
 
 func (r *DecodedInvoice) Destroy() {
@@ -18935,6 +19440,7 @@ func (r *DecodedInvoice) Destroy() {
 	FfiDestroyerOptionalUint64{}.Destroy(r.AmountMsat)
 	FfiDestroyerOptionalUint64{}.Destroy(r.Expiry)
 	FfiDestroyerOptionalString{}.Destroy(r.Description)
+	FfiDestroyerOptionalString{}.Destroy(r.PaymentHash)
 }
 
 type FfiConverterDecodedInvoice struct{}
@@ -18950,6 +19456,7 @@ func (c FfiConverterDecodedInvoice) Read(reader io.Reader) DecodedInvoice {
 		FfiConverterPaymentTypeINSTANCE.Read(reader),
 		FfiConverterOptionalUint64INSTANCE.Read(reader),
 		FfiConverterOptionalUint64INSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
 	}
 }
@@ -18967,6 +19474,7 @@ func (c FfiConverterDecodedInvoice) Write(writer io.Writer, value DecodedInvoice
 	FfiConverterOptionalUint64INSTANCE.Write(writer, value.AmountMsat)
 	FfiConverterOptionalUint64INSTANCE.Write(writer, value.Expiry)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.Description)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.PaymentHash)
 }
 
 type FfiDestroyerDecodedInvoice struct{}
@@ -19198,6 +19706,9 @@ type KeySetInfo struct {
 	Active bool
 	// Input fee per thousand (ppk)
 	InputFeePpk uint64
+	// Expiry timestamp, which decides whether the wallet still spends from
+	// this keyset and which a version 01 id commits to.
+	FinalExpiry *uint64
 }
 
 func (r *KeySetInfo) Destroy() {
@@ -19205,6 +19716,7 @@ func (r *KeySetInfo) Destroy() {
 	FfiDestroyerCurrencyUnit{}.Destroy(r.Unit)
 	FfiDestroyerBool{}.Destroy(r.Active)
 	FfiDestroyerUint64{}.Destroy(r.InputFeePpk)
+	FfiDestroyerOptionalUint64{}.Destroy(r.FinalExpiry)
 }
 
 type FfiConverterKeySetInfo struct{}
@@ -19221,6 +19733,7 @@ func (c FfiConverterKeySetInfo) Read(reader io.Reader) KeySetInfo {
 		FfiConverterCurrencyUnitINSTANCE.Read(reader),
 		FfiConverterBoolINSTANCE.Read(reader),
 		FfiConverterUint64INSTANCE.Read(reader),
+		FfiConverterOptionalUint64INSTANCE.Read(reader),
 	}
 }
 
@@ -19237,6 +19750,7 @@ func (c FfiConverterKeySetInfo) Write(writer io.Writer, value KeySetInfo) {
 	FfiConverterCurrencyUnitINSTANCE.Write(writer, value.Unit)
 	FfiConverterBoolINSTANCE.Write(writer, value.Active)
 	FfiConverterUint64INSTANCE.Write(writer, value.InputFeePpk)
+	FfiConverterOptionalUint64INSTANCE.Write(writer, value.FinalExpiry)
 }
 
 type FfiDestroyerKeySetInfo struct{}
@@ -19396,6 +19910,59 @@ func (_ FfiDestroyerMeltMethodSettings) Destroy(value MeltMethodSettings) {
 	value.Destroy()
 }
 
+// FFI-compatible Melt prepare options
+type MeltPrepareOptions struct {
+	// Signing keys for P2PK/HTLC-locked input proofs; keys known to the
+	// wallet are merged in automatically
+	P2pkSigningKeys []SecretKey
+	// Preimages for HTLC-locked input proofs
+	Preimages []string
+	// Metadata
+	Metadata map[string]string
+}
+
+func (r *MeltPrepareOptions) Destroy() {
+	FfiDestroyerSequenceSecretKey{}.Destroy(r.P2pkSigningKeys)
+	FfiDestroyerSequenceString{}.Destroy(r.Preimages)
+	FfiDestroyerMapStringString{}.Destroy(r.Metadata)
+}
+
+type FfiConverterMeltPrepareOptions struct{}
+
+var FfiConverterMeltPrepareOptionsINSTANCE = FfiConverterMeltPrepareOptions{}
+
+func (c FfiConverterMeltPrepareOptions) Lift(rb RustBufferI) MeltPrepareOptions {
+	return LiftFromRustBuffer[MeltPrepareOptions](c, rb)
+}
+
+func (c FfiConverterMeltPrepareOptions) Read(reader io.Reader) MeltPrepareOptions {
+	return MeltPrepareOptions{
+		FfiConverterSequenceSecretKeyINSTANCE.Read(reader),
+		FfiConverterSequenceStringINSTANCE.Read(reader),
+		FfiConverterMapStringStringINSTANCE.Read(reader),
+	}
+}
+
+func (c FfiConverterMeltPrepareOptions) Lower(value MeltPrepareOptions) C.RustBuffer {
+	return LowerIntoRustBuffer[MeltPrepareOptions](c, value)
+}
+
+func (c FfiConverterMeltPrepareOptions) LowerExternal(value MeltPrepareOptions) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[MeltPrepareOptions](c, value))
+}
+
+func (c FfiConverterMeltPrepareOptions) Write(writer io.Writer, value MeltPrepareOptions) {
+	FfiConverterSequenceSecretKeyINSTANCE.Write(writer, value.P2pkSigningKeys)
+	FfiConverterSequenceStringINSTANCE.Write(writer, value.Preimages)
+	FfiConverterMapStringStringINSTANCE.Write(writer, value.Metadata)
+}
+
+type FfiDestroyerMeltPrepareOptions struct{}
+
+func (_ FfiDestroyerMeltPrepareOptions) Destroy(value MeltPrepareOptions) {
+	value.Destroy()
+}
+
 // FFI-compatible MeltQuote
 type MeltQuote struct {
 	// Quote ID
@@ -19415,6 +19982,10 @@ type MeltQuote struct {
 	// Expiry timestamp
 	Expiry uint64
 	// Payment proof (e.g. Lightning preimage or onchain outpoint)
+	//
+	// The alias reads the name this field had before it covered onchain
+	// outpoints, so the fallback decoder keeps the proof of a quote a host
+	// persisted then.
 	PaymentProof *string
 	// Estimated confirmation target in blocks for onchain quotes
 	EstimatedBlocks *uint32
@@ -23469,6 +24040,10 @@ const (
 	QuoteStatePaid    QuoteState = 2
 	QuoteStatePending QuoteState = 3
 	QuoteStateIssued  QuoteState = 4
+	// Melt quote whose payment outcome is not known yet
+	QuoteStateUnknown QuoteState = 5
+	// Melt quote whose payment failed
+	QuoteStateFailed QuoteState = 6
 )
 
 type FfiConverterQuoteState struct{}
@@ -27715,6 +28290,12 @@ func DecodeInvoice(invoiceStr string) (DecodedInvoice, error) {
 }
 
 // Decode KeySet from JSON string
+//
+// The JSON is NUT-02's, so it goes through the native type rather than this
+// record's derived serde, which spells a unit `Sat` where a mint sends `sat`
+// and refuses a keyset that omits `input_fee_ppk`. A record an earlier version
+// of this crate encoded is still accepted, so a host that persisted one can
+// load it.
 func DecodeKeySet(json string) (KeySet, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
@@ -27730,6 +28311,11 @@ func DecodeKeySet(json string) (KeySet, error) {
 }
 
 // Decode KeySetInfo from JSON string
+//
+// The JSON is NUT-02's, so it goes through the native type rather than this
+// record's derived serde, whose enum representation spells a unit `Sat` where
+// a mint sends `sat`. A record an earlier version of this crate encoded is
+// still accepted, so a host that persisted one can load it.
 func DecodeKeySetInfo(json string) (KeySetInfo, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
@@ -27759,7 +28345,26 @@ func DecodeKeys(json string) (Keys, error) {
 	}
 }
 
+// Decode MeltPrepareOptions from JSON string
+func DecodeMeltPrepareOptions(json string) (MeltPrepareOptions, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_melt_prepare_options(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue MeltPrepareOptions
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterMeltPrepareOptionsINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
 // Decode MeltQuote from JSON string
+//
+// Accepts both the native encoding and what [`encode_melt_quote`] writes,
+// which is this record's derived serde and differs in the spelling of the
+// unit and the state.
 func DecodeMeltQuote(json string) (MeltQuote, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
@@ -27790,6 +28395,10 @@ func DecodeMintInfo(json string) (MintInfo, error) {
 }
 
 // Decode MintQuote from JSON string
+//
+// Accepts both the native encoding and what [`encode_mint_quote`] writes,
+// which is this record's derived serde and differs in the spelling of the
+// unit and the state.
 func DecodeMintQuote(json string) (MintQuote, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
@@ -28013,6 +28622,9 @@ func EncodeCreateRequestParams(params CreateRequestParams) (string, error) {
 }
 
 // Encode KeySet to JSON string
+//
+// Produces NUT-02's encoding, so the result is an entry of what a mint sends
+// from `/v1/keys` and what [`decode_key_set`] accepts.
 func EncodeKeySet(keyset KeySet) (string, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
@@ -28028,6 +28640,9 @@ func EncodeKeySet(keyset KeySet) (string, error) {
 }
 
 // Encode KeySetInfo to JSON string
+//
+// Produces NUT-02's encoding, so the result is what a mint would send and
+// what [`decode_key_set_info`] accepts.
 func EncodeKeySetInfo(info KeySetInfo) (string, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
@@ -28047,6 +28662,21 @@ func EncodeKeys(keys Keys) (string, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
 			inner: C.uniffi_cdk_ffi_fn_func_encode_keys(FfiConverterKeysINSTANCE.Lower(keys), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode MeltPrepareOptions to JSON string
+func EncodeMeltPrepareOptions(options MeltPrepareOptions) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_melt_prepare_options(FfiConverterMeltPrepareOptionsINSTANCE.Lower(options), _uniffiStatus),
 		}
 	})
 	if _uniffiErr != nil {
@@ -28625,6 +29255,24 @@ func ProofIsActive(proof Proof, activeKeysetIds []string) bool {
 }
 
 // Sign a P2PK proof with a secret key, returning a new signed proof
+//
+// This is a low-level helper: it signs the proof's secret with exactly the key
+// you pass and appends the signature to the proof's witness. It does not look
+// at the proof's spending conditions, so a successful call does not mean the
+// proof is now spendable.
+//
+// # P2BK (NUT-28) proofs
+//
+// A proof that carries `p2pk_e` is locked to a blinded public key, so its
+// spending key is derived from the receiver's key, the ephemeral key and the
+// key's slot in the conditions. This helper does not do that derivation.
+// Passing the receiver's base key here signs with the wrong key, and the
+// signature will not verify against the blinded key. The caller must pass the
+// already-derived signing key.
+//
+// To receive P2BK proofs without deriving anything yourself, put the base
+// key(s) in `ReceiveOptions.p2pk_signing_keys` and receive through the wallet,
+// which derives the signing key per proof and signs for you.
 func ProofSignP2pk(proof Proof, secretKeyHex string) (Proof, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
@@ -28744,6 +29392,22 @@ func SqliteWalletStore(path string) WalletStore {
 func TransactionMatchesConditions(transaction Transaction, mintUrl *MintUrl, direction *TransactionDirection, unit *CurrencyUnit) (bool, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) C.int8_t {
 		return C.uniffi_cdk_ffi_fn_func_transaction_matches_conditions(FfiConverterTransactionINSTANCE.Lower(transaction), FfiConverterOptionalMintUrlINSTANCE.Lower(mintUrl), FfiConverterOptionalTransactionDirectionINSTANCE.Lower(direction), FfiConverterOptionalCurrencyUnitINSTANCE.Lower(unit), _uniffiStatus)
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue bool
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterBoolINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Check whether a hex-encoded 32-byte preimage matches a BOLT11 invoice.
+//
+// Returns `false` for a malformed or mismatched preimage and an error if the
+// input is not a valid BOLT11 invoice.
+func VerifyBolt11Preimage(invoiceStr string, preimageHex string) (bool, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) C.int8_t {
+		return C.uniffi_cdk_ffi_fn_func_verify_bolt11_preimage(FfiConverterStringINSTANCE.Lower(invoiceStr), FfiConverterStringINSTANCE.Lower(preimageHex), _uniffiStatus)
 	})
 	if _uniffiErr != nil {
 		var _uniffiDefaultValue bool
