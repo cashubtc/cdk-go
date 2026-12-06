@@ -806,236 +806,236 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod29(
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD30
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD30
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod30)(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod30)(uint64_t uniffi_handle, RustBuffer namespace, uint32_t minimum_index, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod30(
-				UniffiCallbackInterfaceWalletDatabaseMethod30 cb, uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod30 cb, uint64_t uniffi_handle, RustBuffer namespace, uint32_t minimum_index, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, mint_url, mint_info, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, namespace, minimum_index, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD31
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD31
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod31)(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod31)(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod31(
-				UniffiCallbackInterfaceWalletDatabaseMethod31 cb, uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod31 cb, uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, mint_url, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, mint_url, mint_info, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD32
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD32
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod32)(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod32)(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod32(
-				UniffiCallbackInterfaceWalletDatabaseMethod32 cb, uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod32 cb, uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, mint_url, keysets, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, mint_url, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD33
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD33
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod33)(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod33)(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod33(
-				UniffiCallbackInterfaceWalletDatabaseMethod33 cb, uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod33 cb, uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, quote, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, mint_url, keysets, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD34
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD34
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod34)(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod34)(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod34(
-				UniffiCallbackInterfaceWalletDatabaseMethod34 cb, uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
-{
-	return cb(uniffi_handle, quote_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
-}
-
-
-#endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD35
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD35
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod35)(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
-
-// Making function static works arround:
-// https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod35(
-				UniffiCallbackInterfaceWalletDatabaseMethod35 cb, uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod34 cb, uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, quote, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD36
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD36
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod36)(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD35
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD35
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod35)(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod36(
-				UniffiCallbackInterfaceWalletDatabaseMethod36 cb, uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod35(
+				UniffiCallbackInterfaceWalletDatabaseMethod35 cb, uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, quote_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD36
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD36
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod36)(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+
+// Making function static works arround:
+// https://github.com/golang/go/issues/11263
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod36(
+				UniffiCallbackInterfaceWalletDatabaseMethod36 cb, uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+{
+	return cb(uniffi_handle, quote, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+}
+
+
+#endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD37
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD37
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod37)(uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod37)(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod37(
-				UniffiCallbackInterfaceWalletDatabaseMethod37 cb, uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod37 cb, uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, keyset, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, quote_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD38
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD38
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod38)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod38)(uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod38(
-				UniffiCallbackInterfaceWalletDatabaseMethod38 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod38 cb, uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, keyset, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD39
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD39
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod39)(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod39)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod39(
-				UniffiCallbackInterfaceWalletDatabaseMethod39 cb, uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod39 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, saga_json, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD40
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD40
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod40)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod40)(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod40(
-				UniffiCallbackInterfaceWalletDatabaseMethod40 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
-{
-	return cb(uniffi_handle, id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
-}
-
-
-#endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD41
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD41
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod41)(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
-
-// Making function static works arround:
-// https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod41(
-				UniffiCallbackInterfaceWalletDatabaseMethod41 cb, uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod40 cb, uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, saga_json, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD42
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD42
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod42)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD41
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD41
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod41)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod42(
-				UniffiCallbackInterfaceWalletDatabaseMethod42 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod41(
+				UniffiCallbackInterfaceWalletDatabaseMethod41 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD42
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD42
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod42)(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+
+// Making function static works arround:
+// https://github.com/golang/go/issues/11263
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod42(
+				UniffiCallbackInterfaceWalletDatabaseMethod42 cb, uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+{
+	return cb(uniffi_handle, saga_json, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+}
+
+
+#endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD43
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD43
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod43)(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod43)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod43(
-				UniffiCallbackInterfaceWalletDatabaseMethod43 cb, uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod43 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD44
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD44
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod44)(uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod44)(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod44(
-				UniffiCallbackInterfaceWalletDatabaseMethod44 cb, uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod44 cb, uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, ys, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD45
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD45
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod45)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod45)(uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod45(
-				UniffiCallbackInterfaceWalletDatabaseMethod45 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod45 cb, uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, ys, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD46
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD46
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod46)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod46)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod46(
-				UniffiCallbackInterfaceWalletDatabaseMethod46 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod46 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
@@ -1044,54 +1044,68 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod46(
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD47
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD47
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod47)(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod47)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod47(
-				UniffiCallbackInterfaceWalletDatabaseMethod47 cb, uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
-{
-	return cb(uniffi_handle, quote_id, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
-}
-
-
-#endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD48
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD48
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod48)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
-
-// Making function static works arround:
-// https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod48(
-				UniffiCallbackInterfaceWalletDatabaseMethod48 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod47 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD49
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD49
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod49)(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD48
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD48
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod48)(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod49(
-				UniffiCallbackInterfaceWalletDatabaseMethod49 cb, uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod48(
+				UniffiCallbackInterfaceWalletDatabaseMethod48 cb, uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, quote_id, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD49
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD49
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod49)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+
+// Making function static works arround:
+// https://github.com/golang/go/issues/11263
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod49(
+				UniffiCallbackInterfaceWalletDatabaseMethod49 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+{
+	return cb(uniffi_handle, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+}
+
+
+#endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD50
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD50
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod50)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod50)(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod50(
-				UniffiCallbackInterfaceWalletDatabaseMethod50 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod50 cb, uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+{
+	return cb(uniffi_handle, quote_id, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+}
+
+
+#endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD51
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD51
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod51)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+
+// Making function static works arround:
+// https://github.com/golang/go/issues/11263
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod51(
+				UniffiCallbackInterfaceWalletDatabaseMethod51 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
@@ -1142,27 +1156,28 @@ typedef struct UniffiVTableCallbackInterfaceWalletDatabase {
     UniffiCallbackInterfaceWalletDatabaseMethod27 updateMintUrl;
     UniffiCallbackInterfaceWalletDatabaseMethod28 incrementKeysetCounter;
     UniffiCallbackInterfaceWalletDatabaseMethod29 incrementDerivationCounter;
-    UniffiCallbackInterfaceWalletDatabaseMethod30 addMint;
-    UniffiCallbackInterfaceWalletDatabaseMethod31 removeMint;
-    UniffiCallbackInterfaceWalletDatabaseMethod32 addMintKeysets;
-    UniffiCallbackInterfaceWalletDatabaseMethod33 addMintQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod34 removeMintQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod35 addMeltQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod36 removeMeltQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod37 addKeys;
-    UniffiCallbackInterfaceWalletDatabaseMethod38 removeKeys;
-    UniffiCallbackInterfaceWalletDatabaseMethod39 addSaga;
-    UniffiCallbackInterfaceWalletDatabaseMethod40 getSaga;
-    UniffiCallbackInterfaceWalletDatabaseMethod41 updateSaga;
-    UniffiCallbackInterfaceWalletDatabaseMethod42 deleteSaga;
-    UniffiCallbackInterfaceWalletDatabaseMethod43 getIncompleteSagas;
-    UniffiCallbackInterfaceWalletDatabaseMethod44 reserveProofs;
-    UniffiCallbackInterfaceWalletDatabaseMethod45 releaseProofs;
-    UniffiCallbackInterfaceWalletDatabaseMethod46 getReservedProofs;
-    UniffiCallbackInterfaceWalletDatabaseMethod47 reserveMeltQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod48 releaseMeltQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod49 reserveMintQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod50 releaseMintQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod30 reserveDerivationIndex;
+    UniffiCallbackInterfaceWalletDatabaseMethod31 addMint;
+    UniffiCallbackInterfaceWalletDatabaseMethod32 removeMint;
+    UniffiCallbackInterfaceWalletDatabaseMethod33 addMintKeysets;
+    UniffiCallbackInterfaceWalletDatabaseMethod34 addMintQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod35 removeMintQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod36 addMeltQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod37 removeMeltQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod38 addKeys;
+    UniffiCallbackInterfaceWalletDatabaseMethod39 removeKeys;
+    UniffiCallbackInterfaceWalletDatabaseMethod40 addSaga;
+    UniffiCallbackInterfaceWalletDatabaseMethod41 getSaga;
+    UniffiCallbackInterfaceWalletDatabaseMethod42 updateSaga;
+    UniffiCallbackInterfaceWalletDatabaseMethod43 deleteSaga;
+    UniffiCallbackInterfaceWalletDatabaseMethod44 getIncompleteSagas;
+    UniffiCallbackInterfaceWalletDatabaseMethod45 reserveProofs;
+    UniffiCallbackInterfaceWalletDatabaseMethod46 releaseProofs;
+    UniffiCallbackInterfaceWalletDatabaseMethod47 getReservedProofs;
+    UniffiCallbackInterfaceWalletDatabaseMethod48 reserveMeltQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod49 releaseMeltQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod50 reserveMintQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod51 releaseMintQuote;
 } UniffiVTableCallbackInterfaceWalletDatabase;
 
 #endif
@@ -2102,9 +2117,19 @@ uint64_t uniffi_cdk_ffi_fn_method_wallet_prepare_melt(uint64_t ptr, RustBuffer q
 uint64_t uniffi_cdk_ffi_fn_method_wallet_prepare_melt_proofs(uint64_t ptr, RustBuffer quote_id, RustBuffer proofs
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_PROOFS_WITH_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_PROOFS_WITH_OPTIONS
+uint64_t uniffi_cdk_ffi_fn_method_wallet_prepare_melt_proofs_with_options(uint64_t ptr, RustBuffer quote_id, RustBuffer proofs, RustBuffer options
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_TOKEN
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_TOKEN
 uint64_t uniffi_cdk_ffi_fn_method_wallet_prepare_melt_token(uint64_t ptr, RustBuffer quote_id, RustBuffer encoded_token
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_TOKEN_WITH_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_TOKEN_WITH_OPTIONS
+uint64_t uniffi_cdk_ffi_fn_method_wallet_prepare_melt_token_with_options(uint64_t ptr, RustBuffer quote_id, RustBuffer encoded_token, RustBuffer options
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_PAY_REQUEST
@@ -2397,6 +2422,11 @@ uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_increment_keyset_counter(uint64
 uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_increment_derivation_counter(uint64_t ptr, RustBuffer namespace, uint32_t count
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_DERIVATION_INDEX
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_DERIVATION_INDEX
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_reserve_derivation_index(uint64_t ptr, RustBuffer namespace, uint32_t minimum_index
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT
 uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_mint(uint64_t ptr, RustBuffer mint_url, RustBuffer mint_info
@@ -2532,6 +2562,11 @@ uint64_t uniffi_cdk_ffi_fn_constructor_walletrepository_new_with_proxy(RustBuffe
 uint64_t uniffi_cdk_ffi_fn_method_walletrepository_backup_mints(uint64_t ptr, RustBuffer relays, RustBuffer options
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_CREATE_REQUEST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_CREATE_REQUEST
+uint64_t uniffi_cdk_ffi_fn_method_walletrepository_create_request(uint64_t ptr, RustBuffer params
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_CREATE_WALLET
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_CREATE_WALLET
 uint64_t uniffi_cdk_ffi_fn_method_walletrepository_create_wallet(uint64_t ptr, RustBuffer mint_url, RustBuffer unit, RustBuffer target_proof_count
@@ -2550,6 +2585,11 @@ uint64_t uniffi_cdk_ffi_fn_method_walletrepository_flush_rate_limits(uint64_t pt
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_GET_BALANCES
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_GET_BALANCES
 uint64_t uniffi_cdk_ffi_fn_method_walletrepository_get_balances(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_GET_BALANCES_FOR_UNIT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_GET_BALANCES_FOR_UNIT
+uint64_t uniffi_cdk_ffi_fn_method_walletrepository_get_balances_for_unit(uint64_t ptr, RustBuffer unit
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_GET_OR_CREATE_WALLET
@@ -2671,6 +2711,11 @@ uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_saga(uint64_t ptr, Ru
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
 uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_transaction(uint64_t ptr, RustBuffer transaction
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_CLOSE_DATABASE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_CLOSE_DATABASE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_close_database(uint64_t ptr
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_DELETE_SAGA
@@ -2853,6 +2898,11 @@ uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_mint_quote(uint64_
 uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_transaction(uint64_t ptr, RustBuffer transaction_id
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_DERIVATION_INDEX
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_DERIVATION_INDEX
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_reserve_derivation_index(uint64_t ptr, RustBuffer namespace, uint32_t minimum_index
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
 uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_reserve_melt_quote(uint64_t ptr, RustBuffer quote_id, RustBuffer operation_id
@@ -2941,6 +2991,11 @@ RustBuffer uniffi_cdk_ffi_fn_func_decode_key_set_info(RustBuffer json, RustCallS
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEYS
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEYS
 RustBuffer uniffi_cdk_ffi_fn_func_decode_keys(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MELT_PREPARE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MELT_PREPARE_OPTIONS
+RustBuffer uniffi_cdk_ffi_fn_func_decode_melt_prepare_options(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MELT_QUOTE
@@ -3041,6 +3096,11 @@ RustBuffer uniffi_cdk_ffi_fn_func_encode_key_set_info(RustBuffer info, RustCallS
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEYS
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEYS
 RustBuffer uniffi_cdk_ffi_fn_func_encode_keys(RustBuffer keys, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MELT_PREPARE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MELT_PREPARE_OPTIONS
+RustBuffer uniffi_cdk_ffi_fn_func_encode_melt_prepare_options(RustBuffer options, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MELT_QUOTE
@@ -3239,6 +3299,11 @@ RustBuffer uniffi_cdk_ffi_fn_func_sqlite_wallet_store(RustBuffer path, RustCallS
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_TRANSACTION_MATCHES_CONDITIONS
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_TRANSACTION_MATCHES_CONDITIONS
 int8_t uniffi_cdk_ffi_fn_func_transaction_matches_conditions(RustBuffer transaction, RustBuffer mint_url, RustBuffer direction, RustBuffer unit, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_VERIFY_BOLT11_PREIMAGE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_VERIFY_BOLT11_PREIMAGE
+int8_t uniffi_cdk_ffi_fn_func_verify_bolt11_preimage(RustBuffer invoice_str, RustBuffer preimage_hex, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_FFI_CDK_FFI_RUSTBUFFER_ALLOC
@@ -3567,6 +3632,12 @@ uint16_t uniffi_cdk_ffi_checksum_func_decode_keys(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MELT_PREPARE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MELT_PREPARE_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_func_decode_melt_prepare_options(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MELT_QUOTE
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MELT_QUOTE
 uint16_t uniffi_cdk_ffi_checksum_func_decode_melt_quote(void
@@ -3684,6 +3755,12 @@ uint16_t uniffi_cdk_ffi_checksum_func_encode_key_set_info(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEYS
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEYS
 uint16_t uniffi_cdk_ffi_checksum_func_encode_keys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MELT_PREPARE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MELT_PREPARE_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_func_encode_melt_prepare_options(void
     
 );
 #endif
@@ -3918,6 +3995,12 @@ uint16_t uniffi_cdk_ffi_checksum_func_sqlite_wallet_store(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_TRANSACTION_MATCHES_CONDITIONS
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_TRANSACTION_MATCHES_CONDITIONS
 uint16_t uniffi_cdk_ffi_checksum_func_transaction_matches_conditions(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_VERIFY_BOLT11_PREIMAGE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_VERIFY_BOLT11_PREIMAGE
+uint16_t uniffi_cdk_ffi_checksum_func_verify_bolt11_preimage(void
     
 );
 #endif
@@ -4779,9 +4862,21 @@ uint16_t uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_PROOFS_WITH_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_PROOFS_WITH_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs_with_options(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_TOKEN
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_TOKEN
 uint16_t uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_TOKEN_WITH_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_TOKEN_WITH_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token_with_options(void
     
 );
 #endif
@@ -5115,6 +5210,12 @@ uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_increment_derivation_coun
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_DERIVATION_INDEX
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_DERIVATION_INDEX
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_derivation_index(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT
 uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint(void
@@ -5247,6 +5348,12 @@ uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_backup_mints(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_CREATE_REQUEST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_CREATE_REQUEST
+uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_create_request(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_CREATE_WALLET
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_CREATE_WALLET
 uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_create_wallet(void
@@ -5268,6 +5375,12 @@ uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_flush_rate_limits(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_GET_BALANCES
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_GET_BALANCES
 uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_get_balances(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_GET_BALANCES_FOR_UNIT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_GET_BALANCES_FOR_UNIT
+uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_get_balances_for_unit(void
     
 );
 #endif
@@ -5388,6 +5501,12 @@ uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_saga(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
 uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_transaction(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_CLOSE_DATABASE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_CLOSE_DATABASE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_close_database(void
     
 );
 #endif
@@ -5607,6 +5726,12 @@ uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_transaction(
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_DERIVATION_INDEX
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_DERIVATION_INDEX
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_derivation_index(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
 uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_melt_quote(void
@@ -5785,27 +5910,28 @@ uint64_t cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerClone(uint64_t h
  void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod27(uint64_t uniffi_handle, RustBuffer old_mint_url, RustBuffer new_mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
  void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod28(uint64_t uniffi_handle, RustBuffer keyset_id, uint32_t count, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
  void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29(uint64_t uniffi_handle, RustBuffer namespace, uint32_t count, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37(uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44(uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30(uint64_t uniffi_handle, RustBuffer namespace, uint32_t minimum_index, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38(uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45(uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod51(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
  void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseFree(uint64_t handle);
 uint64_t cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseClone(uint64_t handle);
 
