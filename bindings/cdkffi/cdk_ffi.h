@@ -47,7 +47,7 @@ typedef struct RustCallStatus {
 #define UNIFFI_FFIDEF_RUST_FUTURE_CONTINUATION_CALLBACK
 typedef void (*UniffiRustFutureContinuationCallback)(uint64_t data, int8_t poll_result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiRustFutureContinuationCallback(
 				UniffiRustFutureContinuationCallback cb, uint64_t data, int8_t poll_result)
@@ -61,7 +61,7 @@ static void call_UniffiRustFutureContinuationCallback(
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_DROPPED_CALLBACK
 typedef void (*UniffiForeignFutureDroppedCallback)(uint64_t handle);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureDroppedCallback(
 				UniffiForeignFutureDroppedCallback cb, uint64_t handle)
@@ -75,7 +75,7 @@ static void call_UniffiForeignFutureDroppedCallback(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_FREE
 typedef void (*UniffiCallbackInterfaceFree)(uint64_t handle);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceFree(
 				UniffiCallbackInterfaceFree cb, uint64_t handle)
@@ -89,7 +89,7 @@ static void call_UniffiCallbackInterfaceFree(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_CLONE
 typedef uint64_t (*UniffiCallbackInterfaceClone)(uint64_t handle);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static uint64_t call_UniffiCallbackInterfaceClone(
 				UniffiCallbackInterfaceClone cb, uint64_t handle)
@@ -119,7 +119,7 @@ typedef struct UniffiForeignFutureResultU8 {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U8
 typedef void (*UniffiForeignFutureCompleteU8)(uint64_t callback_data, UniffiForeignFutureResultU8 result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteU8(
 				UniffiForeignFutureCompleteU8 cb, uint64_t callback_data, UniffiForeignFutureResultU8 result)
@@ -141,7 +141,7 @@ typedef struct UniffiForeignFutureResultI8 {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I8
 typedef void (*UniffiForeignFutureCompleteI8)(uint64_t callback_data, UniffiForeignFutureResultI8 result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteI8(
 				UniffiForeignFutureCompleteI8 cb, uint64_t callback_data, UniffiForeignFutureResultI8 result)
@@ -163,7 +163,7 @@ typedef struct UniffiForeignFutureResultU16 {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U16
 typedef void (*UniffiForeignFutureCompleteU16)(uint64_t callback_data, UniffiForeignFutureResultU16 result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteU16(
 				UniffiForeignFutureCompleteU16 cb, uint64_t callback_data, UniffiForeignFutureResultU16 result)
@@ -185,7 +185,7 @@ typedef struct UniffiForeignFutureResultI16 {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I16
 typedef void (*UniffiForeignFutureCompleteI16)(uint64_t callback_data, UniffiForeignFutureResultI16 result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteI16(
 				UniffiForeignFutureCompleteI16 cb, uint64_t callback_data, UniffiForeignFutureResultI16 result)
@@ -207,7 +207,7 @@ typedef struct UniffiForeignFutureResultU32 {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U32
 typedef void (*UniffiForeignFutureCompleteU32)(uint64_t callback_data, UniffiForeignFutureResultU32 result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteU32(
 				UniffiForeignFutureCompleteU32 cb, uint64_t callback_data, UniffiForeignFutureResultU32 result)
@@ -229,7 +229,7 @@ typedef struct UniffiForeignFutureResultI32 {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I32
 typedef void (*UniffiForeignFutureCompleteI32)(uint64_t callback_data, UniffiForeignFutureResultI32 result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteI32(
 				UniffiForeignFutureCompleteI32 cb, uint64_t callback_data, UniffiForeignFutureResultI32 result)
@@ -251,7 +251,7 @@ typedef struct UniffiForeignFutureResultU64 {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U64
 typedef void (*UniffiForeignFutureCompleteU64)(uint64_t callback_data, UniffiForeignFutureResultU64 result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteU64(
 				UniffiForeignFutureCompleteU64 cb, uint64_t callback_data, UniffiForeignFutureResultU64 result)
@@ -273,7 +273,7 @@ typedef struct UniffiForeignFutureResultI64 {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I64
 typedef void (*UniffiForeignFutureCompleteI64)(uint64_t callback_data, UniffiForeignFutureResultI64 result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteI64(
 				UniffiForeignFutureCompleteI64 cb, uint64_t callback_data, UniffiForeignFutureResultI64 result)
@@ -295,7 +295,7 @@ typedef struct UniffiForeignFutureResultF32 {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_F32
 typedef void (*UniffiForeignFutureCompleteF32)(uint64_t callback_data, UniffiForeignFutureResultF32 result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteF32(
 				UniffiForeignFutureCompleteF32 cb, uint64_t callback_data, UniffiForeignFutureResultF32 result)
@@ -317,7 +317,7 @@ typedef struct UniffiForeignFutureResultF64 {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_F64
 typedef void (*UniffiForeignFutureCompleteF64)(uint64_t callback_data, UniffiForeignFutureResultF64 result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteF64(
 				UniffiForeignFutureCompleteF64 cb, uint64_t callback_data, UniffiForeignFutureResultF64 result)
@@ -339,7 +339,7 @@ typedef struct UniffiForeignFutureResultRustBuffer {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_RUST_BUFFER
 typedef void (*UniffiForeignFutureCompleteRustBuffer)(uint64_t callback_data, UniffiForeignFutureResultRustBuffer result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteRustBuffer(
 				UniffiForeignFutureCompleteRustBuffer cb, uint64_t callback_data, UniffiForeignFutureResultRustBuffer result)
@@ -360,7 +360,7 @@ typedef struct UniffiForeignFutureResultVoid {
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_VOID
 typedef void (*UniffiForeignFutureCompleteVoid)(uint64_t callback_data, UniffiForeignFutureResultVoid result);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteVoid(
 				UniffiForeignFutureCompleteVoid cb, uint64_t callback_data, UniffiForeignFutureResultVoid result)
@@ -370,25 +370,11 @@ static void call_UniffiForeignFutureCompleteVoid(
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_NOSTR_INBOX_LISTENER_METHOD0
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_NOSTR_INBOX_LISTENER_METHOD0
-typedef void (*UniffiCallbackInterfaceNostrInboxListenerMethod0)(uint64_t uniffi_handle, RustBuffer event, void* uniffi_out_return, RustCallStatus* callStatus );
-
-// Making function static works arround:
-// https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceNostrInboxListenerMethod0(
-				UniffiCallbackInterfaceNostrInboxListenerMethod0 cb, uint64_t uniffi_handle, RustBuffer event, void* uniffi_out_return, RustCallStatus* callStatus )
-{
-	return cb(uniffi_handle, event, uniffi_out_return, callStatus );
-}
-
-
-#endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD0
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD0
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod0)(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod0(
 				UniffiCallbackInterfaceWalletDatabaseMethod0 cb, uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -402,7 +388,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod0(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD1
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod1)(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod1(
 				UniffiCallbackInterfaceWalletDatabaseMethod1 cb, uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -416,7 +402,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod1(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD2
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod2)(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod2(
 				UniffiCallbackInterfaceWalletDatabaseMethod2 cb, uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -430,7 +416,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod2(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD3
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod3)(uint64_t uniffi_handle, RustBuffer keyset_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod3(
 				UniffiCallbackInterfaceWalletDatabaseMethod3 cb, uint64_t uniffi_handle, RustBuffer keyset_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -444,7 +430,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod3(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD4
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod4)(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod4(
 				UniffiCallbackInterfaceWalletDatabaseMethod4 cb, uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -458,7 +444,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod4(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD5
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod5)(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod5(
 				UniffiCallbackInterfaceWalletDatabaseMethod5 cb, uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -472,7 +458,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod5(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD6
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod6)(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod6(
 				UniffiCallbackInterfaceWalletDatabaseMethod6 cb, uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -486,7 +472,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod6(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD7
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod7)(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod7(
 				UniffiCallbackInterfaceWalletDatabaseMethod7 cb, uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -500,7 +486,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod7(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD8
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod8)(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod8(
 				UniffiCallbackInterfaceWalletDatabaseMethod8 cb, uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -514,7 +500,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod8(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD9
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod9)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod9(
 				UniffiCallbackInterfaceWalletDatabaseMethod9 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -528,7 +514,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod9(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD10
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod10)(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer unit, RustBuffer state, RustBuffer spending_conditions, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod10(
 				UniffiCallbackInterfaceWalletDatabaseMethod10 cb, uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer unit, RustBuffer state, RustBuffer spending_conditions, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -542,7 +528,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod10(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD11
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod11)(uint64_t uniffi_handle, RustBuffer ys, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod11(
 				UniffiCallbackInterfaceWalletDatabaseMethod11 cb, uint64_t uniffi_handle, RustBuffer ys, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -556,7 +542,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod11(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD12
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod12)(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer unit, RustBuffer state, UniffiForeignFutureCompleteU64 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod12(
 				UniffiCallbackInterfaceWalletDatabaseMethod12 cb, uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer unit, RustBuffer state, UniffiForeignFutureCompleteU64 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -570,7 +556,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod12(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD13
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod13)(uint64_t uniffi_handle, RustBuffer transaction_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod13(
 				UniffiCallbackInterfaceWalletDatabaseMethod13 cb, uint64_t uniffi_handle, RustBuffer transaction_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -584,7 +570,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod13(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD14
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod14)(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer direction, RustBuffer unit, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod14(
 				UniffiCallbackInterfaceWalletDatabaseMethod14 cb, uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer direction, RustBuffer unit, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -598,7 +584,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod14(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD15
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod15)(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod15(
 				UniffiCallbackInterfaceWalletDatabaseMethod15 cb, uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -612,7 +598,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod15(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD16
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod16)(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod16(
 				UniffiCallbackInterfaceWalletDatabaseMethod16 cb, uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -626,7 +612,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod16(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD17
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod17)(uint64_t uniffi_handle, RustBuffer pubkey, RustBuffer derivation_path, uint32_t derivation_index, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod17(
 				UniffiCallbackInterfaceWalletDatabaseMethod17 cb, uint64_t uniffi_handle, RustBuffer pubkey, RustBuffer derivation_path, uint32_t derivation_index, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -640,7 +626,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod17(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD18
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod18)(uint64_t uniffi_handle, RustBuffer pubkey, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod18(
 				UniffiCallbackInterfaceWalletDatabaseMethod18 cb, uint64_t uniffi_handle, RustBuffer pubkey, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -654,7 +640,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod18(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD19
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod19)(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod19(
 				UniffiCallbackInterfaceWalletDatabaseMethod19 cb, uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -668,7 +654,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod19(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD20
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod20)(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod20(
 				UniffiCallbackInterfaceWalletDatabaseMethod20 cb, uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -682,7 +668,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod20(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD21
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod21)(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, RustBuffer value, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod21(
 				UniffiCallbackInterfaceWalletDatabaseMethod21 cb, uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, RustBuffer value, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -696,7 +682,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod21(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD22
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod22)(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod22(
 				UniffiCallbackInterfaceWalletDatabaseMethod22 cb, uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -710,7 +696,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod22(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD23
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod23)(uint64_t uniffi_handle, RustBuffer added, RustBuffer removed_ys, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod23(
 				UniffiCallbackInterfaceWalletDatabaseMethod23 cb, uint64_t uniffi_handle, RustBuffer added, RustBuffer removed_ys, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -724,7 +710,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod23(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD24
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod24)(uint64_t uniffi_handle, RustBuffer ys, RustBuffer state, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod24(
 				UniffiCallbackInterfaceWalletDatabaseMethod24 cb, uint64_t uniffi_handle, RustBuffer ys, RustBuffer state, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -738,7 +724,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod24(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD25
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod25)(uint64_t uniffi_handle, RustBuffer transaction, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod25(
 				UniffiCallbackInterfaceWalletDatabaseMethod25 cb, uint64_t uniffi_handle, RustBuffer transaction, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -752,7 +738,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod25(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD26
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod26)(uint64_t uniffi_handle, RustBuffer transaction_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod26(
 				UniffiCallbackInterfaceWalletDatabaseMethod26 cb, uint64_t uniffi_handle, RustBuffer transaction_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -766,7 +752,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod26(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD27
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod27)(uint64_t uniffi_handle, RustBuffer old_mint_url, RustBuffer new_mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod27(
 				UniffiCallbackInterfaceWalletDatabaseMethod27 cb, uint64_t uniffi_handle, RustBuffer old_mint_url, RustBuffer new_mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -780,7 +766,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod27(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD28
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod28)(uint64_t uniffi_handle, RustBuffer keyset_id, uint32_t count, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod28(
 				UniffiCallbackInterfaceWalletDatabaseMethod28 cb, uint64_t uniffi_handle, RustBuffer keyset_id, uint32_t count, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -794,7 +780,7 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod28(
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD29
 typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod29)(uint64_t uniffi_handle, RustBuffer namespace, uint32_t count, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod29(
 				UniffiCallbackInterfaceWalletDatabaseMethod29 cb, uint64_t uniffi_handle, RustBuffer namespace, uint32_t count, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
@@ -806,236 +792,236 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod29(
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD30
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD30
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod30)(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod30)(uint64_t uniffi_handle, RustBuffer namespace, uint32_t minimum_index, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod30(
-				UniffiCallbackInterfaceWalletDatabaseMethod30 cb, uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod30 cb, uint64_t uniffi_handle, RustBuffer namespace, uint32_t minimum_index, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, mint_url, mint_info, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, namespace, minimum_index, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD31
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD31
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod31)(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod31)(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod31(
-				UniffiCallbackInterfaceWalletDatabaseMethod31 cb, uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod31 cb, uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, mint_url, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, mint_url, mint_info, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD32
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD32
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod32)(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod32)(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod32(
-				UniffiCallbackInterfaceWalletDatabaseMethod32 cb, uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod32 cb, uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, mint_url, keysets, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, mint_url, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD33
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD33
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod33)(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod33)(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod33(
-				UniffiCallbackInterfaceWalletDatabaseMethod33 cb, uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod33 cb, uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, quote, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, mint_url, keysets, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD34
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD34
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod34)(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod34)(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod34(
-				UniffiCallbackInterfaceWalletDatabaseMethod34 cb, uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
-{
-	return cb(uniffi_handle, quote_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
-}
-
-
-#endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD35
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD35
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod35)(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
-
-// Making function static works arround:
-// https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod35(
-				UniffiCallbackInterfaceWalletDatabaseMethod35 cb, uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod34 cb, uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, quote, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD36
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD36
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod36)(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD35
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD35
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod35)(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod36(
-				UniffiCallbackInterfaceWalletDatabaseMethod36 cb, uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod35(
+				UniffiCallbackInterfaceWalletDatabaseMethod35 cb, uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, quote_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD36
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD36
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod36)(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+
+// Making function static workaround:
+// https://github.com/golang/go/issues/11263
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod36(
+				UniffiCallbackInterfaceWalletDatabaseMethod36 cb, uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+{
+	return cb(uniffi_handle, quote, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+}
+
+
+#endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD37
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD37
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod37)(uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod37)(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod37(
-				UniffiCallbackInterfaceWalletDatabaseMethod37 cb, uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod37 cb, uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, keyset, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, quote_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD38
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD38
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod38)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod38)(uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod38(
-				UniffiCallbackInterfaceWalletDatabaseMethod38 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod38 cb, uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, keyset, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD39
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD39
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod39)(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod39)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod39(
-				UniffiCallbackInterfaceWalletDatabaseMethod39 cb, uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod39 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, saga_json, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD40
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD40
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod40)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod40)(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod40(
-				UniffiCallbackInterfaceWalletDatabaseMethod40 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
-{
-	return cb(uniffi_handle, id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
-}
-
-
-#endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD41
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD41
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod41)(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
-
-// Making function static works arround:
-// https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod41(
-				UniffiCallbackInterfaceWalletDatabaseMethod41 cb, uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod40 cb, uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, saga_json, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD42
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD42
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod42)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD41
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD41
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod41)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod42(
-				UniffiCallbackInterfaceWalletDatabaseMethod42 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod41(
+				UniffiCallbackInterfaceWalletDatabaseMethod41 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD42
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD42
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod42)(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+
+// Making function static workaround:
+// https://github.com/golang/go/issues/11263
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod42(
+				UniffiCallbackInterfaceWalletDatabaseMethod42 cb, uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+{
+	return cb(uniffi_handle, saga_json, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+}
+
+
+#endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD43
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD43
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod43)(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod43)(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod43(
-				UniffiCallbackInterfaceWalletDatabaseMethod43 cb, uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod43 cb, uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD44
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD44
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod44)(uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod44)(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod44(
-				UniffiCallbackInterfaceWalletDatabaseMethod44 cb, uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod44 cb, uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, ys, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD45
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD45
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod45)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod45)(uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod45(
-				UniffiCallbackInterfaceWalletDatabaseMethod45 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod45 cb, uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, ys, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD46
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD46
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod46)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod46)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod46(
-				UniffiCallbackInterfaceWalletDatabaseMethod46 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod46 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
@@ -1044,67 +1030,86 @@ static void call_UniffiCallbackInterfaceWalletDatabaseMethod46(
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD47
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD47
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod47)(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod47)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod47(
-				UniffiCallbackInterfaceWalletDatabaseMethod47 cb, uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod47 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, quote_id, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+	return cb(uniffi_handle, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD48
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD48
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod48)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod48)(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceWalletDatabaseMethod48(
-				UniffiCallbackInterfaceWalletDatabaseMethod48 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
-{
-	return cb(uniffi_handle, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
-}
-
-
-#endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD49
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD49
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod49)(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
-
-// Making function static works arround:
-// https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod49(
-				UniffiCallbackInterfaceWalletDatabaseMethod49 cb, uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+				UniffiCallbackInterfaceWalletDatabaseMethod48 cb, uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, quote_id, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD50
-#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD50
-typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod50)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD49
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD49
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod49)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
-// Making function static works arround:
+// Making function static workaround:
 // https://github.com/golang/go/issues/11263
-static void call_UniffiCallbackInterfaceWalletDatabaseMethod50(
-				UniffiCallbackInterfaceWalletDatabaseMethod50 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod49(
+				UniffiCallbackInterfaceWalletDatabaseMethod49 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
 	return cb(uniffi_handle, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_NOSTR_INBOX_LISTENER
-#define UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_NOSTR_INBOX_LISTENER
-typedef struct UniffiVTableCallbackInterfaceNostrInboxListener {
-    UniffiCallbackInterfaceFree uniffiFree;
-    UniffiCallbackInterfaceClone uniffiClone;
-    UniffiCallbackInterfaceNostrInboxListenerMethod0 onEvent;
-} UniffiVTableCallbackInterfaceNostrInboxListener;
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD50
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD50
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod50)(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+
+// Making function static workaround:
+// https://github.com/golang/go/issues/11263
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod50(
+				UniffiCallbackInterfaceWalletDatabaseMethod50 cb, uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+{
+	return cb(uniffi_handle, quote_id, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+}
+
+
+#endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD51
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_WALLET_DATABASE_METHOD51
+typedef void (*UniffiCallbackInterfaceWalletDatabaseMethod51)(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+
+// Making function static workaround:
+// https://github.com/golang/go/issues/11263
+static void call_UniffiCallbackInterfaceWalletDatabaseMethod51(
+				UniffiCallbackInterfaceWalletDatabaseMethod51 cb, uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
+{
+	return cb(uniffi_handle, operation_id, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
+}
+
+
+#endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_NOSTR_INBOX_LISTENER_METHOD0
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_NOSTR_INBOX_LISTENER_METHOD0
+typedef void (*UniffiCallbackInterfaceNostrInboxListenerMethod0)(uint64_t uniffi_handle, RustBuffer event, void* uniffi_out_return, RustCallStatus* callStatus );
+
+// Making function static workaround:
+// https://github.com/golang/go/issues/11263
+static void call_UniffiCallbackInterfaceNostrInboxListenerMethod0(
+				UniffiCallbackInterfaceNostrInboxListenerMethod0 cb, uint64_t uniffi_handle, RustBuffer event, void* uniffi_out_return, RustCallStatus* callStatus )
+{
+	return cb(uniffi_handle, event, uniffi_out_return, callStatus );
+}
+
 
 #endif
 #ifndef UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_WALLET_DATABASE
@@ -1142,53 +1147,313 @@ typedef struct UniffiVTableCallbackInterfaceWalletDatabase {
     UniffiCallbackInterfaceWalletDatabaseMethod27 updateMintUrl;
     UniffiCallbackInterfaceWalletDatabaseMethod28 incrementKeysetCounter;
     UniffiCallbackInterfaceWalletDatabaseMethod29 incrementDerivationCounter;
-    UniffiCallbackInterfaceWalletDatabaseMethod30 addMint;
-    UniffiCallbackInterfaceWalletDatabaseMethod31 removeMint;
-    UniffiCallbackInterfaceWalletDatabaseMethod32 addMintKeysets;
-    UniffiCallbackInterfaceWalletDatabaseMethod33 addMintQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod34 removeMintQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod35 addMeltQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod36 removeMeltQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod37 addKeys;
-    UniffiCallbackInterfaceWalletDatabaseMethod38 removeKeys;
-    UniffiCallbackInterfaceWalletDatabaseMethod39 addSaga;
-    UniffiCallbackInterfaceWalletDatabaseMethod40 getSaga;
-    UniffiCallbackInterfaceWalletDatabaseMethod41 updateSaga;
-    UniffiCallbackInterfaceWalletDatabaseMethod42 deleteSaga;
-    UniffiCallbackInterfaceWalletDatabaseMethod43 getIncompleteSagas;
-    UniffiCallbackInterfaceWalletDatabaseMethod44 reserveProofs;
-    UniffiCallbackInterfaceWalletDatabaseMethod45 releaseProofs;
-    UniffiCallbackInterfaceWalletDatabaseMethod46 getReservedProofs;
-    UniffiCallbackInterfaceWalletDatabaseMethod47 reserveMeltQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod48 releaseMeltQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod49 reserveMintQuote;
-    UniffiCallbackInterfaceWalletDatabaseMethod50 releaseMintQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod30 reserveDerivationIndex;
+    UniffiCallbackInterfaceWalletDatabaseMethod31 addMint;
+    UniffiCallbackInterfaceWalletDatabaseMethod32 removeMint;
+    UniffiCallbackInterfaceWalletDatabaseMethod33 addMintKeysets;
+    UniffiCallbackInterfaceWalletDatabaseMethod34 addMintQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod35 removeMintQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod36 addMeltQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod37 removeMeltQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod38 addKeys;
+    UniffiCallbackInterfaceWalletDatabaseMethod39 removeKeys;
+    UniffiCallbackInterfaceWalletDatabaseMethod40 addSaga;
+    UniffiCallbackInterfaceWalletDatabaseMethod41 getSaga;
+    UniffiCallbackInterfaceWalletDatabaseMethod42 updateSaga;
+    UniffiCallbackInterfaceWalletDatabaseMethod43 deleteSaga;
+    UniffiCallbackInterfaceWalletDatabaseMethod44 getIncompleteSagas;
+    UniffiCallbackInterfaceWalletDatabaseMethod45 reserveProofs;
+    UniffiCallbackInterfaceWalletDatabaseMethod46 releaseProofs;
+    UniffiCallbackInterfaceWalletDatabaseMethod47 getReservedProofs;
+    UniffiCallbackInterfaceWalletDatabaseMethod48 reserveMeltQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod49 releaseMeltQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod50 reserveMintQuote;
+    UniffiCallbackInterfaceWalletDatabaseMethod51 releaseMintQuote;
 } UniffiVTableCallbackInterfaceWalletDatabase;
 
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_ACTIVESUBSCRIPTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_ACTIVESUBSCRIPTION
-uint64_t uniffi_cdk_ffi_fn_clone_activesubscription(uint64_t handle, RustCallStatus *out_status
+#ifndef UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_NOSTR_INBOX_LISTENER
+#define UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_NOSTR_INBOX_LISTENER
+typedef struct UniffiVTableCallbackInterfaceNostrInboxListener {
+    UniffiCallbackInterfaceFree uniffiFree;
+    UniffiCallbackInterfaceClone uniffiClone;
+    UniffiCallbackInterfaceNostrInboxListenerMethod0 onEvent;
+} UniffiVTableCallbackInterfaceNostrInboxListener;
+
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_WALLETDATABASE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_WALLETDATABASE
+uint64_t uniffi_cdk_ffi_fn_clone_walletdatabase(uint64_t handle, RustCallStatus *out_status
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_ACTIVESUBSCRIPTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_ACTIVESUBSCRIPTION
-void uniffi_cdk_ffi_fn_free_activesubscription(uint64_t handle, RustCallStatus *out_status
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_WALLETDATABASE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_WALLETDATABASE
+void uniffi_cdk_ffi_fn_free_walletdatabase(uint64_t handle, RustCallStatus *out_status
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_ID
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_ID
-RustBuffer uniffi_cdk_ffi_fn_method_activesubscription_id(uint64_t ptr, RustCallStatus *out_status
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_INIT_CALLBACK_VTABLE_WALLETDATABASE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_INIT_CALLBACK_VTABLE_WALLETDATABASE
+void uniffi_cdk_ffi_fn_init_callback_vtable_walletdatabase(UniffiVTableCallbackInterfaceWalletDatabase* vtable
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_RECV
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_RECV
-uint64_t uniffi_cdk_ffi_fn_method_activesubscription_recv(uint64_t ptr
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_mint(uint64_t ptr, RustBuffer mint_url
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_TRY_RECV
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_TRY_RECV
-uint64_t uniffi_cdk_ffi_fn_method_activesubscription_try_recv(uint64_t ptr
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINTS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINTS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_mints(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_KEYSETS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_KEYSETS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_mint_keysets(uint64_t ptr, RustBuffer mint_url
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_KEYSET_BY_ID
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_KEYSET_BY_ID
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_keyset_by_id(uint64_t ptr, RustBuffer keyset_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_mint_quote(uint64_t ptr, RustBuffer quote_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_QUOTES
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_mint_quotes(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_UNISSUED_MINT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_UNISSUED_MINT_QUOTES
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_unissued_mint_quotes(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MELT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_melt_quote(uint64_t ptr, RustBuffer quote_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MELT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MELT_QUOTES
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_melt_quotes(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_KEYS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_keys(uint64_t ptr, RustBuffer id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_PROOFS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_proofs(uint64_t ptr, RustBuffer mint_url, RustBuffer unit, RustBuffer state, RustBuffer spending_conditions
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_PROOFS_BY_YS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_PROOFS_BY_YS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_proofs_by_ys(uint64_t ptr, RustBuffer ys
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_BALANCE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_BALANCE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_balance(uint64_t ptr, RustBuffer mint_url, RustBuffer unit, RustBuffer state
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_TRANSACTION
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_transaction(uint64_t ptr, RustBuffer transaction_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LIST_TRANSACTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LIST_TRANSACTIONS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_list_transactions(uint64_t ptr, RustBuffer mint_url, RustBuffer direction, RustBuffer unit
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_READ
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_READ
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_kv_read(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_LIST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_LIST
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_kv_list(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_P2PK_KEY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_P2PK_KEY
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_p2pk_key(uint64_t ptr, RustBuffer pubkey, RustBuffer derivation_path, uint32_t derivation_index
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_P2PK_KEY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_P2PK_KEY
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_p2pk_key(uint64_t ptr, RustBuffer pubkey
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LIST_P2PK_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LIST_P2PK_KEYS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_list_p2pk_keys(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LATEST_P2PK
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LATEST_P2PK
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_latest_p2pk(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_WRITE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_WRITE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_kv_write(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, RustBuffer value
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_REMOVE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_REMOVE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_kv_remove(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_PROOFS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_update_proofs(uint64_t ptr, RustBuffer added, RustBuffer removed_ys
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_PROOFS_STATE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_PROOFS_STATE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_update_proofs_state(uint64_t ptr, RustBuffer ys, RustBuffer state
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_TRANSACTION
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_transaction(uint64_t ptr, RustBuffer transaction
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_TRANSACTION
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_remove_transaction(uint64_t ptr, RustBuffer transaction_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_MINT_URL
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_MINT_URL
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_update_mint_url(uint64_t ptr, RustBuffer old_mint_url, RustBuffer new_mint_url
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_INCREMENT_KEYSET_COUNTER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_INCREMENT_KEYSET_COUNTER
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_increment_keyset_counter(uint64_t ptr, RustBuffer keyset_id, uint32_t count
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_INCREMENT_DERIVATION_COUNTER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_INCREMENT_DERIVATION_COUNTER
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_increment_derivation_counter(uint64_t ptr, RustBuffer namespace, uint32_t count
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_DERIVATION_INDEX
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_DERIVATION_INDEX
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_reserve_derivation_index(uint64_t ptr, RustBuffer namespace, uint32_t minimum_index
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_mint(uint64_t ptr, RustBuffer mint_url, RustBuffer mint_info
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MINT
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_remove_mint(uint64_t ptr, RustBuffer mint_url
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT_KEYSETS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT_KEYSETS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_mint_keysets(uint64_t ptr, RustBuffer mint_url, RustBuffer keysets
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_mint_quote(uint64_t ptr, RustBuffer quote
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MINT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_remove_mint_quote(uint64_t ptr, RustBuffer quote_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MELT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_melt_quote(uint64_t ptr, RustBuffer quote
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MELT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_remove_melt_quote(uint64_t ptr, RustBuffer quote_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_KEYS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_keys(uint64_t ptr, RustBuffer keyset
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_KEYS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_remove_keys(uint64_t ptr, RustBuffer id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_SAGA
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_saga(uint64_t ptr, RustBuffer saga_json
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_SAGA
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_saga(uint64_t ptr, RustBuffer id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_SAGA
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_update_saga(uint64_t ptr, RustBuffer saga_json
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_DELETE_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_DELETE_SAGA
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_delete_saga(uint64_t ptr, RustBuffer id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_INCOMPLETE_SAGAS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_INCOMPLETE_SAGAS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_incomplete_sagas(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_PROOFS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_reserve_proofs(uint64_t ptr, RustBuffer ys, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_PROOFS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_release_proofs(uint64_t ptr, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_RESERVED_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_RESERVED_PROOFS
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_reserved_proofs(uint64_t ptr, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_MELT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_reserve_melt_quote(uint64_t ptr, RustBuffer quote_id, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_MELT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_release_melt_quote(uint64_t ptr, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_MINT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_reserve_mint_quote(uint64_t ptr, RustBuffer quote_id, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_MINT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_release_mint_quote(uint64_t ptr, RustBuffer operation_id
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_NOSTRINBOX
@@ -1239,36 +1504,6 @@ void uniffi_cdk_ffi_fn_init_callback_vtable_nostrinboxlistener(UniffiVTableCallb
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRINBOXLISTENER_ON_EVENT
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRINBOXLISTENER_ON_EVENT
 void uniffi_cdk_ffi_fn_method_nostrinboxlistener_on_event(uint64_t ptr, RustBuffer event, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_NOSTRWAITINFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_NOSTRWAITINFO
-uint64_t uniffi_cdk_ffi_fn_clone_nostrwaitinfo(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_NOSTRWAITINFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_NOSTRWAITINFO
-void uniffi_cdk_ffi_fn_free_nostrwaitinfo(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_MINT_PREFERRED
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_MINT_PREFERRED
-RustBuffer uniffi_cdk_ffi_fn_method_nostrwaitinfo_mint_preferred(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_MINTS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_MINTS
-RustBuffer uniffi_cdk_ffi_fn_method_nostrwaitinfo_mints(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_PUBKEY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_PUBKEY
-RustBuffer uniffi_cdk_ffi_fn_method_nostrwaitinfo_pubkey(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_RELAYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_RELAYS
-RustBuffer uniffi_cdk_ffi_fn_method_nostrwaitinfo_relays(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_NPUBCASHCLIENT
@@ -1359,6 +1594,417 @@ uint64_t uniffi_cdk_ffi_fn_method_nwcservice_start(uint64_t ptr
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NWCSERVICE_STOP
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NWCSERVICE_STOP
 uint64_t uniffi_cdk_ffi_fn_method_nwcservice_stop(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_WALLETSQLITEDATABASE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_WALLETSQLITEDATABASE
+uint64_t uniffi_cdk_ffi_fn_clone_walletsqlitedatabase(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_WALLETSQLITEDATABASE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_WALLETSQLITEDATABASE
+void uniffi_cdk_ffi_fn_free_walletsqlitedatabase(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW
+uint64_t uniffi_cdk_ffi_fn_constructor_walletsqlitedatabase_new(RustBuffer file_path, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW_IN_MEMORY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW_IN_MEMORY
+uint64_t uniffi_cdk_ffi_fn_constructor_walletsqlitedatabase_new_in_memory(RustCallStatus *out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_KEYS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_keys(uint64_t ptr, RustBuffer keyset
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MELT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_melt_quote(uint64_t ptr, RustBuffer quote
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_mint(uint64_t ptr, RustBuffer mint_url, RustBuffer mint_info
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT_KEYSETS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT_KEYSETS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_mint_keysets(uint64_t ptr, RustBuffer mint_url, RustBuffer keysets
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_mint_quote(uint64_t ptr, RustBuffer quote
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_P2PK_KEY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_P2PK_KEY
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_p2pk_key(uint64_t ptr, RustBuffer pubkey, RustBuffer derivation_path, uint32_t derivation_index
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_SAGA
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_saga(uint64_t ptr, RustBuffer saga_json
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_transaction(uint64_t ptr, RustBuffer transaction
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_CLOSE_DATABASE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_CLOSE_DATABASE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_close_database(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_DELETE_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_DELETE_SAGA
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_delete_saga(uint64_t ptr, RustBuffer id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_BALANCE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_BALANCE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_balance(uint64_t ptr, RustBuffer mint_url, RustBuffer unit, RustBuffer state
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_INCOMPLETE_SAGAS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_INCOMPLETE_SAGAS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_incomplete_sagas(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_KEYS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_keys(uint64_t ptr, RustBuffer id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_KEYSET_BY_ID
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_KEYSET_BY_ID
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_keyset_by_id(uint64_t ptr, RustBuffer keyset_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_melt_quote(uint64_t ptr, RustBuffer quote_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTES
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_melt_quotes(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_mint(uint64_t ptr, RustBuffer mint_url
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_KEYSETS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_KEYSETS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_mint_keysets(uint64_t ptr, RustBuffer mint_url
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_mint_quote(uint64_t ptr, RustBuffer quote_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTES
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_mint_quotes(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINTS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINTS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_mints(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_P2PK_KEY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_P2PK_KEY
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_p2pk_key(uint64_t ptr, RustBuffer pubkey
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_PROOFS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_proofs(uint64_t ptr, RustBuffer mint_url, RustBuffer unit, RustBuffer state, RustBuffer spending_conditions
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_PROOFS_BY_YS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_PROOFS_BY_YS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_proofs_by_ys(uint64_t ptr, RustBuffer ys
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_RESERVED_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_RESERVED_PROOFS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_reserved_proofs(uint64_t ptr, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_SAGA
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_saga(uint64_t ptr, RustBuffer id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_TRANSACTION
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_transaction(uint64_t ptr, RustBuffer transaction_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_UNISSUED_MINT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_UNISSUED_MINT_QUOTES
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_unissued_mint_quotes(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_INCREMENT_DERIVATION_COUNTER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_INCREMENT_DERIVATION_COUNTER
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_increment_derivation_counter(uint64_t ptr, RustBuffer namespace, uint32_t count
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_INCREMENT_KEYSET_COUNTER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_INCREMENT_KEYSET_COUNTER
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_increment_keyset_counter(uint64_t ptr, RustBuffer keyset_id, uint32_t count
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_LIST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_LIST
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_kv_list(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_READ
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_READ
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_kv_read(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_REMOVE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_REMOVE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_kv_remove(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_WRITE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_WRITE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_kv_write(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, RustBuffer value
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LATEST_P2PK
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LATEST_P2PK
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_latest_p2pk(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LIST_P2PK_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LIST_P2PK_KEYS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_list_p2pk_keys(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LIST_TRANSACTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LIST_TRANSACTIONS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_list_transactions(uint64_t ptr, RustBuffer mint_url, RustBuffer direction, RustBuffer unit
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_MELT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_release_melt_quote(uint64_t ptr, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_MINT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_release_mint_quote(uint64_t ptr, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_PROOFS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_release_proofs(uint64_t ptr, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_KEYS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_keys(uint64_t ptr, RustBuffer id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MELT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_melt_quote(uint64_t ptr, RustBuffer quote_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_mint(uint64_t ptr, RustBuffer mint_url
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_mint_quote(uint64_t ptr, RustBuffer quote_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_TRANSACTION
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_transaction(uint64_t ptr, RustBuffer transaction_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_DERIVATION_INDEX
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_DERIVATION_INDEX
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_reserve_derivation_index(uint64_t ptr, RustBuffer namespace, uint32_t minimum_index
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_reserve_melt_quote(uint64_t ptr, RustBuffer quote_id, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_MINT_QUOTE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_reserve_mint_quote(uint64_t ptr, RustBuffer quote_id, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_PROOFS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_reserve_proofs(uint64_t ptr, RustBuffer ys, RustBuffer operation_id
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_MINT_URL
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_MINT_URL
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_update_mint_url(uint64_t ptr, RustBuffer old_mint_url, RustBuffer new_mint_url
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_update_proofs(uint64_t ptr, RustBuffer added, RustBuffer removed_ys
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS_STATE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS_STATE
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_update_proofs_state(uint64_t ptr, RustBuffer ys, RustBuffer state
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_SAGA
+uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_update_saga(uint64_t ptr, RustBuffer saga_json
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKEN
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKEN
+uint64_t uniffi_cdk_ffi_fn_clone_token(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKEN
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKEN
+void uniffi_cdk_ffi_fn_free_token(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_DECODE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_DECODE
+uint64_t uniffi_cdk_ffi_fn_constructor_token_decode(RustBuffer encoded_token, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_FROM_RAW_BYTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_FROM_RAW_BYTES
+uint64_t uniffi_cdk_ffi_fn_constructor_token_from_raw_bytes(RustBuffer bytes, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_FROM_STRING
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_FROM_STRING
+uint64_t uniffi_cdk_ffi_fn_constructor_token_from_string(RustBuffer encoded_token, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_ENCODE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_ENCODE
+RustBuffer uniffi_cdk_ffi_fn_method_token_encode(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_HTLC_HASHES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_HTLC_HASHES
+RustBuffer uniffi_cdk_ffi_fn_method_token_htlc_hashes(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_LOCKTIMES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_LOCKTIMES
+RustBuffer uniffi_cdk_ffi_fn_method_token_locktimes(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_MEMO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_MEMO
+RustBuffer uniffi_cdk_ffi_fn_method_token_memo(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_MINT_URL
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_MINT_URL
+RustBuffer uniffi_cdk_ffi_fn_method_token_mint_url(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_P2PK_PUBKEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_P2PK_PUBKEYS
+RustBuffer uniffi_cdk_ffi_fn_method_token_p2pk_pubkeys(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_P2PK_REFUND_PUBKEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_P2PK_REFUND_PUBKEYS
+RustBuffer uniffi_cdk_ffi_fn_method_token_p2pk_refund_pubkeys(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_PROOFS
+RustBuffer uniffi_cdk_ffi_fn_method_token_proofs(uint64_t ptr, RustBuffer mint_keysets, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_PROOFS_SIMPLE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_PROOFS_SIMPLE
+RustBuffer uniffi_cdk_ffi_fn_method_token_proofs_simple(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_SPENDING_CONDITIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_SPENDING_CONDITIONS
+RustBuffer uniffi_cdk_ffi_fn_method_token_spending_conditions(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_TO_RAW_BYTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_TO_RAW_BYTES
+RustBuffer uniffi_cdk_ffi_fn_method_token_to_raw_bytes(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_UNIT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_UNIT
+RustBuffer uniffi_cdk_ffi_fn_method_token_unit(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_UR_ENCODER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_UR_ENCODER
+uint64_t uniffi_cdk_ffi_fn_method_token_ur_encoder(uint64_t ptr, RustBuffer max_fragment_length, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_VALUE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_VALUE
+RustBuffer uniffi_cdk_ffi_fn_method_token_value(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_NOSTRWAITINFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_NOSTRWAITINFO
+uint64_t uniffi_cdk_ffi_fn_clone_nostrwaitinfo(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_NOSTRWAITINFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_NOSTRWAITINFO
+void uniffi_cdk_ffi_fn_free_nostrwaitinfo(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_MINT_PREFERRED
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_MINT_PREFERRED
+RustBuffer uniffi_cdk_ffi_fn_method_nostrwaitinfo_mint_preferred(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_MINTS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_MINTS
+RustBuffer uniffi_cdk_ffi_fn_method_nostrwaitinfo_mints(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_PUBKEY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_PUBKEY
+RustBuffer uniffi_cdk_ffi_fn_method_nostrwaitinfo_pubkey(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_RELAYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_NOSTRWAITINFO_RELAYS
+RustBuffer uniffi_cdk_ffi_fn_method_nostrwaitinfo_relays(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_PAYMENTREQUEST
@@ -1474,6 +2120,167 @@ RustBuffer uniffi_cdk_ffi_fn_method_paymentrequestpayload_proofs(uint64_t ptr, R
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PAYMENTREQUESTPAYLOAD_UNIT
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PAYMENTREQUESTPAYLOAD_UNIT
 RustBuffer uniffi_cdk_ffi_fn_method_paymentrequestpayload_unit(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_PREPAREDPAYMENTREQUEST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_PREPAREDPAYMENTREQUEST
+uint64_t uniffi_cdk_ffi_fn_clone_preparedpaymentrequest(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_PREPAREDPAYMENTREQUEST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_PREPAREDPAYMENTREQUEST
+void uniffi_cdk_ffi_fn_free_preparedpaymentrequest(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_CANCEL
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_CANCEL
+uint64_t uniffi_cdk_ffi_fn_method_preparedpaymentrequest_cancel(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_CONFIRM
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_CONFIRM
+uint64_t uniffi_cdk_ffi_fn_method_preparedpaymentrequest_confirm(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_INPUT_FEE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_INPUT_FEE
+RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_input_fee(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_METHOD
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_METHOD
+RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_method(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_METHOD_FEE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_METHOD_FEE
+RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_method_fee(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_MINT_URL
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_MINT_URL
+RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_mint_url(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_OPERATION_ID
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_OPERATION_ID
+RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_operation_id(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_PAYMENT_AMOUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_PAYMENT_AMOUNT
+RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_payment_amount(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_REQUESTED_AMOUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_REQUESTED_AMOUNT
+RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_requested_amount(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_TOTAL_AMOUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_TOTAL_AMOUNT
+RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_total_amount(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_UNIT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_UNIT
+RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_unit(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_ACTIVESUBSCRIPTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_ACTIVESUBSCRIPTION
+uint64_t uniffi_cdk_ffi_fn_clone_activesubscription(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_ACTIVESUBSCRIPTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_ACTIVESUBSCRIPTION
+void uniffi_cdk_ffi_fn_free_activesubscription(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_ID
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_ID
+RustBuffer uniffi_cdk_ffi_fn_method_activesubscription_id(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_RECV
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_RECV
+uint64_t uniffi_cdk_ffi_fn_method_activesubscription_recv(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_TRY_RECV
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_ACTIVESUBSCRIPTION_TRY_RECV
+uint64_t uniffi_cdk_ffi_fn_method_activesubscription_try_recv(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKENURDECODER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKENURDECODER
+uint64_t uniffi_cdk_ffi_fn_clone_tokenurdecoder(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKENURDECODER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKENURDECODER
+void uniffi_cdk_ffi_fn_free_tokenurdecoder(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKENURDECODER_NEW
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKENURDECODER_NEW
+uint64_t uniffi_cdk_ffi_fn_constructor_tokenurdecoder_new(RustCallStatus *out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_COMPLETE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_COMPLETE
+int8_t uniffi_cdk_ffi_fn_method_tokenurdecoder_complete(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_FRAGMENT_COUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_FRAGMENT_COUNT
+uint32_t uniffi_cdk_ffi_fn_method_tokenurdecoder_fragment_count(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_RECEIVE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_RECEIVE
+void uniffi_cdk_ffi_fn_method_tokenurdecoder_receive(uint64_t ptr, RustBuffer part, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_RESOLVED_FRAGMENT_COUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_RESOLVED_FRAGMENT_COUNT
+RustBuffer uniffi_cdk_ffi_fn_method_tokenurdecoder_resolved_fragment_count(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_TOKEN
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_TOKEN
+RustBuffer uniffi_cdk_ffi_fn_method_tokenurdecoder_token(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKENURENCODER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKENURENCODER
+uint64_t uniffi_cdk_ffi_fn_clone_tokenurencoder(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKENURENCODER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKENURENCODER
+void uniffi_cdk_ffi_fn_free_tokenurencoder(uint64_t handle, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_CURRENT_INDEX
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_CURRENT_INDEX
+uint32_t uniffi_cdk_ffi_fn_method_tokenurencoder_current_index(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_FRAGMENT_COUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_FRAGMENT_COUNT
+uint32_t uniffi_cdk_ffi_fn_method_tokenurencoder_fragment_count(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_IS_SINGLE_FRAGMENT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_IS_SINGLE_FRAGMENT
+int8_t uniffi_cdk_ffi_fn_method_tokenurencoder_is_single_fragment(uint64_t ptr, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_NEXT_PART
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_NEXT_PART
+RustBuffer uniffi_cdk_ffi_fn_method_tokenurencoder_next_part(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_PENDINGMELT
@@ -1596,71 +2403,6 @@ RustBuffer uniffi_cdk_ffi_fn_method_preparedmelt_total_fee(uint64_t ptr, RustCal
 RustBuffer uniffi_cdk_ffi_fn_method_preparedmelt_total_fee_with_swap(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_PREPAREDPAYMENTREQUEST
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_PREPAREDPAYMENTREQUEST
-uint64_t uniffi_cdk_ffi_fn_clone_preparedpaymentrequest(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_PREPAREDPAYMENTREQUEST
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_PREPAREDPAYMENTREQUEST
-void uniffi_cdk_ffi_fn_free_preparedpaymentrequest(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_CANCEL
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_CANCEL
-uint64_t uniffi_cdk_ffi_fn_method_preparedpaymentrequest_cancel(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_CONFIRM
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_CONFIRM
-uint64_t uniffi_cdk_ffi_fn_method_preparedpaymentrequest_confirm(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_INPUT_FEE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_INPUT_FEE
-RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_input_fee(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_METHOD
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_METHOD
-RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_method(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_METHOD_FEE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_METHOD_FEE
-RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_method_fee(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_MINT_URL
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_MINT_URL
-RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_mint_url(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_OPERATION_ID
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_OPERATION_ID
-RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_operation_id(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_PAYMENT_AMOUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_PAYMENT_AMOUNT
-RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_payment_amount(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_REQUESTED_AMOUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_REQUESTED_AMOUNT
-RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_requested_amount(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_TOTAL_AMOUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_TOTAL_AMOUNT
-RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_total_amount(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_UNIT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDPAYMENTREQUEST_UNIT
-RustBuffer uniffi_cdk_ffi_fn_method_preparedpaymentrequest_unit(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_PREPAREDSEND
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_PREPAREDSEND
 uint64_t uniffi_cdk_ffi_fn_clone_preparedsend(uint64_t handle, RustCallStatus *out_status
@@ -1699,172 +2441,6 @@ RustBuffer uniffi_cdk_ffi_fn_method_preparedsend_operation_id(uint64_t ptr, Rust
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDSEND_PROOFS
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_PREPAREDSEND_PROOFS
 RustBuffer uniffi_cdk_ffi_fn_method_preparedsend_proofs(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKEN
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKEN
-uint64_t uniffi_cdk_ffi_fn_clone_token(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKEN
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKEN
-void uniffi_cdk_ffi_fn_free_token(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_DECODE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_DECODE
-uint64_t uniffi_cdk_ffi_fn_constructor_token_decode(RustBuffer encoded_token, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_FROM_RAW_BYTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_FROM_RAW_BYTES
-uint64_t uniffi_cdk_ffi_fn_constructor_token_from_raw_bytes(RustBuffer bytes, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_FROM_STRING
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKEN_FROM_STRING
-uint64_t uniffi_cdk_ffi_fn_constructor_token_from_string(RustBuffer encoded_token, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_ENCODE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_ENCODE
-RustBuffer uniffi_cdk_ffi_fn_method_token_encode(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_HTLC_HASHES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_HTLC_HASHES
-RustBuffer uniffi_cdk_ffi_fn_method_token_htlc_hashes(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_LOCKTIMES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_LOCKTIMES
-RustBuffer uniffi_cdk_ffi_fn_method_token_locktimes(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_MEMO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_MEMO
-RustBuffer uniffi_cdk_ffi_fn_method_token_memo(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_MINT_URL
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_MINT_URL
-RustBuffer uniffi_cdk_ffi_fn_method_token_mint_url(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_P2PK_PUBKEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_P2PK_PUBKEYS
-RustBuffer uniffi_cdk_ffi_fn_method_token_p2pk_pubkeys(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_P2PK_REFUND_PUBKEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_P2PK_REFUND_PUBKEYS
-RustBuffer uniffi_cdk_ffi_fn_method_token_p2pk_refund_pubkeys(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_PROOFS
-RustBuffer uniffi_cdk_ffi_fn_method_token_proofs(uint64_t ptr, RustBuffer mint_keysets, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_PROOFS_SIMPLE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_PROOFS_SIMPLE
-RustBuffer uniffi_cdk_ffi_fn_method_token_proofs_simple(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_SPENDING_CONDITIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_SPENDING_CONDITIONS
-RustBuffer uniffi_cdk_ffi_fn_method_token_spending_conditions(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_TO_RAW_BYTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_TO_RAW_BYTES
-RustBuffer uniffi_cdk_ffi_fn_method_token_to_raw_bytes(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_UNIT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_UNIT
-RustBuffer uniffi_cdk_ffi_fn_method_token_unit(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_UR_ENCODER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_UR_ENCODER
-uint64_t uniffi_cdk_ffi_fn_method_token_ur_encoder(uint64_t ptr, RustBuffer max_fragment_length, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_VALUE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKEN_VALUE
-RustBuffer uniffi_cdk_ffi_fn_method_token_value(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKENURDECODER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKENURDECODER
-uint64_t uniffi_cdk_ffi_fn_clone_tokenurdecoder(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKENURDECODER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKENURDECODER
-void uniffi_cdk_ffi_fn_free_tokenurdecoder(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKENURDECODER_NEW
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_TOKENURDECODER_NEW
-uint64_t uniffi_cdk_ffi_fn_constructor_tokenurdecoder_new(RustCallStatus *out_status
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_COMPLETE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_COMPLETE
-int8_t uniffi_cdk_ffi_fn_method_tokenurdecoder_complete(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_FRAGMENT_COUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_FRAGMENT_COUNT
-uint32_t uniffi_cdk_ffi_fn_method_tokenurdecoder_fragment_count(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_RECEIVE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_RECEIVE
-void uniffi_cdk_ffi_fn_method_tokenurdecoder_receive(uint64_t ptr, RustBuffer part, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_RESOLVED_FRAGMENT_COUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_RESOLVED_FRAGMENT_COUNT
-RustBuffer uniffi_cdk_ffi_fn_method_tokenurdecoder_resolved_fragment_count(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_TOKEN
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURDECODER_TOKEN
-RustBuffer uniffi_cdk_ffi_fn_method_tokenurdecoder_token(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKENURENCODER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_TOKENURENCODER
-uint64_t uniffi_cdk_ffi_fn_clone_tokenurencoder(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKENURENCODER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_TOKENURENCODER
-void uniffi_cdk_ffi_fn_free_tokenurencoder(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_CURRENT_INDEX
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_CURRENT_INDEX
-uint32_t uniffi_cdk_ffi_fn_method_tokenurencoder_current_index(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_FRAGMENT_COUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_FRAGMENT_COUNT
-uint32_t uniffi_cdk_ffi_fn_method_tokenurencoder_fragment_count(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_IS_SINGLE_FRAGMENT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_IS_SINGLE_FRAGMENT
-int8_t uniffi_cdk_ffi_fn_method_tokenurencoder_is_single_fragment(uint64_t ptr, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_NEXT_PART
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_TOKENURENCODER_NEXT_PART
-RustBuffer uniffi_cdk_ffi_fn_method_tokenurencoder_next_part(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_WALLET
@@ -2102,9 +2678,19 @@ uint64_t uniffi_cdk_ffi_fn_method_wallet_prepare_melt(uint64_t ptr, RustBuffer q
 uint64_t uniffi_cdk_ffi_fn_method_wallet_prepare_melt_proofs(uint64_t ptr, RustBuffer quote_id, RustBuffer proofs
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_PROOFS_WITH_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_PROOFS_WITH_OPTIONS
+uint64_t uniffi_cdk_ffi_fn_method_wallet_prepare_melt_proofs_with_options(uint64_t ptr, RustBuffer quote_id, RustBuffer proofs, RustBuffer options
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_TOKEN
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_TOKEN
 uint64_t uniffi_cdk_ffi_fn_method_wallet_prepare_melt_token(uint64_t ptr, RustBuffer quote_id, RustBuffer encoded_token
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_TOKEN_WITH_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_MELT_TOKEN_WITH_OPTIONS
+uint64_t uniffi_cdk_ffi_fn_method_wallet_prepare_melt_token_with_options(uint64_t ptr, RustBuffer quote_id, RustBuffer encoded_token, RustBuffer options
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLET_PREPARE_PAY_REQUEST
@@ -2232,276 +2818,6 @@ RustBuffer uniffi_cdk_ffi_fn_method_wallet_unit(uint64_t ptr, RustCallStatus *ou
 uint64_t uniffi_cdk_ffi_fn_method_wallet_verify_token_dleq(uint64_t ptr, uint64_t token
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_WALLETDATABASE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_WALLETDATABASE
-uint64_t uniffi_cdk_ffi_fn_clone_walletdatabase(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_WALLETDATABASE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_WALLETDATABASE
-void uniffi_cdk_ffi_fn_free_walletdatabase(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_INIT_CALLBACK_VTABLE_WALLETDATABASE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_INIT_CALLBACK_VTABLE_WALLETDATABASE
-void uniffi_cdk_ffi_fn_init_callback_vtable_walletdatabase(UniffiVTableCallbackInterfaceWalletDatabase* vtable
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_mint(uint64_t ptr, RustBuffer mint_url
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINTS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINTS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_mints(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_KEYSETS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_KEYSETS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_mint_keysets(uint64_t ptr, RustBuffer mint_url
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_KEYSET_BY_ID
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_KEYSET_BY_ID
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_keyset_by_id(uint64_t ptr, RustBuffer keyset_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_mint_quote(uint64_t ptr, RustBuffer quote_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MINT_QUOTES
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_mint_quotes(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_UNISSUED_MINT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_UNISSUED_MINT_QUOTES
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_unissued_mint_quotes(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MELT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_melt_quote(uint64_t ptr, RustBuffer quote_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MELT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_MELT_QUOTES
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_melt_quotes(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_KEYS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_keys(uint64_t ptr, RustBuffer id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_PROOFS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_proofs(uint64_t ptr, RustBuffer mint_url, RustBuffer unit, RustBuffer state, RustBuffer spending_conditions
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_PROOFS_BY_YS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_PROOFS_BY_YS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_proofs_by_ys(uint64_t ptr, RustBuffer ys
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_BALANCE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_BALANCE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_balance(uint64_t ptr, RustBuffer mint_url, RustBuffer unit, RustBuffer state
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_TRANSACTION
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_transaction(uint64_t ptr, RustBuffer transaction_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LIST_TRANSACTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LIST_TRANSACTIONS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_list_transactions(uint64_t ptr, RustBuffer mint_url, RustBuffer direction, RustBuffer unit
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_READ
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_READ
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_kv_read(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_LIST
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_LIST
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_kv_list(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_P2PK_KEY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_P2PK_KEY
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_p2pk_key(uint64_t ptr, RustBuffer pubkey, RustBuffer derivation_path, uint32_t derivation_index
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_P2PK_KEY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_P2PK_KEY
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_p2pk_key(uint64_t ptr, RustBuffer pubkey
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LIST_P2PK_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LIST_P2PK_KEYS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_list_p2pk_keys(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LATEST_P2PK
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_LATEST_P2PK
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_latest_p2pk(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_WRITE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_WRITE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_kv_write(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, RustBuffer value
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_REMOVE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_KV_REMOVE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_kv_remove(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_PROOFS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_update_proofs(uint64_t ptr, RustBuffer added, RustBuffer removed_ys
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_PROOFS_STATE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_PROOFS_STATE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_update_proofs_state(uint64_t ptr, RustBuffer ys, RustBuffer state
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_TRANSACTION
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_transaction(uint64_t ptr, RustBuffer transaction
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_TRANSACTION
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_remove_transaction(uint64_t ptr, RustBuffer transaction_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_MINT_URL
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_MINT_URL
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_update_mint_url(uint64_t ptr, RustBuffer old_mint_url, RustBuffer new_mint_url
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_INCREMENT_KEYSET_COUNTER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_INCREMENT_KEYSET_COUNTER
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_increment_keyset_counter(uint64_t ptr, RustBuffer keyset_id, uint32_t count
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_INCREMENT_DERIVATION_COUNTER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_INCREMENT_DERIVATION_COUNTER
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_increment_derivation_counter(uint64_t ptr, RustBuffer namespace, uint32_t count
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_mint(uint64_t ptr, RustBuffer mint_url, RustBuffer mint_info
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MINT
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_remove_mint(uint64_t ptr, RustBuffer mint_url
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT_KEYSETS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT_KEYSETS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_mint_keysets(uint64_t ptr, RustBuffer mint_url, RustBuffer keysets
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MINT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_mint_quote(uint64_t ptr, RustBuffer quote
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MINT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_remove_mint_quote(uint64_t ptr, RustBuffer quote_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_MELT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_melt_quote(uint64_t ptr, RustBuffer quote
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_MELT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_remove_melt_quote(uint64_t ptr, RustBuffer quote_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_KEYS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_keys(uint64_t ptr, RustBuffer keyset
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_REMOVE_KEYS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_remove_keys(uint64_t ptr, RustBuffer id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_ADD_SAGA
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_add_saga(uint64_t ptr, RustBuffer saga_json
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_SAGA
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_saga(uint64_t ptr, RustBuffer id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_UPDATE_SAGA
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_update_saga(uint64_t ptr, RustBuffer saga_json
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_DELETE_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_DELETE_SAGA
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_delete_saga(uint64_t ptr, RustBuffer id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_INCOMPLETE_SAGAS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_INCOMPLETE_SAGAS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_incomplete_sagas(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_PROOFS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_reserve_proofs(uint64_t ptr, RustBuffer ys, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_PROOFS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_release_proofs(uint64_t ptr, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_RESERVED_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_GET_RESERVED_PROOFS
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_get_reserved_proofs(uint64_t ptr, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_MELT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_reserve_melt_quote(uint64_t ptr, RustBuffer quote_id, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_MELT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_release_melt_quote(uint64_t ptr, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RESERVE_MINT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_reserve_mint_quote(uint64_t ptr, RustBuffer quote_id, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETDATABASE_RELEASE_MINT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletdatabase_release_mint_quote(uint64_t ptr, RustBuffer operation_id
-);
-#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_WALLETREPOSITORY
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_WALLETREPOSITORY
 uint64_t uniffi_cdk_ffi_fn_clone_walletrepository(uint64_t handle, RustCallStatus *out_status
@@ -2532,6 +2848,11 @@ uint64_t uniffi_cdk_ffi_fn_constructor_walletrepository_new_with_proxy(RustBuffe
 uint64_t uniffi_cdk_ffi_fn_method_walletrepository_backup_mints(uint64_t ptr, RustBuffer relays, RustBuffer options
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_CREATE_REQUEST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_CREATE_REQUEST
+uint64_t uniffi_cdk_ffi_fn_method_walletrepository_create_request(uint64_t ptr, RustBuffer params
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_CREATE_WALLET
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_CREATE_WALLET
 uint64_t uniffi_cdk_ffi_fn_method_walletrepository_create_wallet(uint64_t ptr, RustBuffer mint_url, RustBuffer unit, RustBuffer target_proof_count
@@ -2550,6 +2871,11 @@ uint64_t uniffi_cdk_ffi_fn_method_walletrepository_flush_rate_limits(uint64_t pt
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_GET_BALANCES
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_GET_BALANCES
 uint64_t uniffi_cdk_ffi_fn_method_walletrepository_get_balances(uint64_t ptr
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_GET_BALANCES_FOR_UNIT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_GET_BALANCES_FOR_UNIT
+uint64_t uniffi_cdk_ffi_fn_method_walletrepository_get_balances_for_unit(uint64_t ptr, RustBuffer unit
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETREPOSITORY_GET_OR_CREATE_WALLET
@@ -2612,285 +2938,19 @@ uint64_t uniffi_cdk_ffi_fn_method_walletrepository_set_metadata_cache_ttl_for_mi
 void uniffi_cdk_ffi_fn_method_walletrepository_set_rate_limit(uint64_t ptr, RustBuffer rate_limit, RustCallStatus *out_status
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_WALLETSQLITEDATABASE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CLONE_WALLETSQLITEDATABASE
-uint64_t uniffi_cdk_ffi_fn_clone_walletsqlitedatabase(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_WALLETSQLITEDATABASE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FREE_WALLETSQLITEDATABASE
-void uniffi_cdk_ffi_fn_free_walletsqlitedatabase(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW
-uint64_t uniffi_cdk_ffi_fn_constructor_walletsqlitedatabase_new(RustBuffer file_path, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW_IN_MEMORY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW_IN_MEMORY
-uint64_t uniffi_cdk_ffi_fn_constructor_walletsqlitedatabase_new_in_memory(RustCallStatus *out_status
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_KEYS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_keys(uint64_t ptr, RustBuffer keyset
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MELT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_melt_quote(uint64_t ptr, RustBuffer quote
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_mint(uint64_t ptr, RustBuffer mint_url, RustBuffer mint_info
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT_KEYSETS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT_KEYSETS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_mint_keysets(uint64_t ptr, RustBuffer mint_url, RustBuffer keysets
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_MINT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_mint_quote(uint64_t ptr, RustBuffer quote
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_P2PK_KEY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_P2PK_KEY
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_p2pk_key(uint64_t ptr, RustBuffer pubkey, RustBuffer derivation_path, uint32_t derivation_index
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_SAGA
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_saga(uint64_t ptr, RustBuffer saga_json
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_add_transaction(uint64_t ptr, RustBuffer transaction
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_DELETE_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_DELETE_SAGA
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_delete_saga(uint64_t ptr, RustBuffer id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_BALANCE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_BALANCE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_balance(uint64_t ptr, RustBuffer mint_url, RustBuffer unit, RustBuffer state
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_INCOMPLETE_SAGAS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_INCOMPLETE_SAGAS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_incomplete_sagas(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_KEYS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_keys(uint64_t ptr, RustBuffer id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_KEYSET_BY_ID
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_KEYSET_BY_ID
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_keyset_by_id(uint64_t ptr, RustBuffer keyset_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_melt_quote(uint64_t ptr, RustBuffer quote_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTES
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_melt_quotes(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_mint(uint64_t ptr, RustBuffer mint_url
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_KEYSETS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_KEYSETS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_mint_keysets(uint64_t ptr, RustBuffer mint_url
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_mint_quote(uint64_t ptr, RustBuffer quote_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTES
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_mint_quotes(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINTS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_MINTS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_mints(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_P2PK_KEY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_P2PK_KEY
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_p2pk_key(uint64_t ptr, RustBuffer pubkey
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_PROOFS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_proofs(uint64_t ptr, RustBuffer mint_url, RustBuffer unit, RustBuffer state, RustBuffer spending_conditions
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_PROOFS_BY_YS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_PROOFS_BY_YS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_proofs_by_ys(uint64_t ptr, RustBuffer ys
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_RESERVED_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_RESERVED_PROOFS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_reserved_proofs(uint64_t ptr, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_SAGA
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_saga(uint64_t ptr, RustBuffer id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_TRANSACTION
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_transaction(uint64_t ptr, RustBuffer transaction_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_UNISSUED_MINT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_GET_UNISSUED_MINT_QUOTES
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_unissued_mint_quotes(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_INCREMENT_DERIVATION_COUNTER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_INCREMENT_DERIVATION_COUNTER
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_increment_derivation_counter(uint64_t ptr, RustBuffer namespace, uint32_t count
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_INCREMENT_KEYSET_COUNTER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_INCREMENT_KEYSET_COUNTER
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_increment_keyset_counter(uint64_t ptr, RustBuffer keyset_id, uint32_t count
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_LIST
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_LIST
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_kv_list(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_READ
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_READ
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_kv_read(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_REMOVE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_REMOVE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_kv_remove(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_WRITE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_KV_WRITE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_kv_write(uint64_t ptr, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, RustBuffer value
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LATEST_P2PK
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LATEST_P2PK
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_latest_p2pk(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LIST_P2PK_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LIST_P2PK_KEYS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_list_p2pk_keys(uint64_t ptr
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LIST_TRANSACTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_LIST_TRANSACTIONS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_list_transactions(uint64_t ptr, RustBuffer mint_url, RustBuffer direction, RustBuffer unit
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_MELT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_release_melt_quote(uint64_t ptr, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_MINT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_release_mint_quote(uint64_t ptr, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RELEASE_PROOFS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_release_proofs(uint64_t ptr, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_KEYS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_keys(uint64_t ptr, RustBuffer id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MELT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_melt_quote(uint64_t ptr, RustBuffer quote_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_mint(uint64_t ptr, RustBuffer mint_url
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_mint_quote(uint64_t ptr, RustBuffer quote_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_REMOVE_TRANSACTION
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_remove_transaction(uint64_t ptr, RustBuffer transaction_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_reserve_melt_quote(uint64_t ptr, RustBuffer quote_id, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_MINT_QUOTE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_reserve_mint_quote(uint64_t ptr, RustBuffer quote_id, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_RESERVE_PROOFS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_reserve_proofs(uint64_t ptr, RustBuffer ys, RustBuffer operation_id
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_MINT_URL
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_MINT_URL
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_update_mint_url(uint64_t ptr, RustBuffer old_mint_url, RustBuffer new_mint_url
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_update_proofs(uint64_t ptr, RustBuffer added, RustBuffer removed_ys
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS_STATE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS_STATE
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_update_proofs_state(uint64_t ptr, RustBuffer ys, RustBuffer state
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_METHOD_WALLETSQLITEDATABASE_UPDATE_SAGA
-uint64_t uniffi_cdk_ffi_fn_method_walletsqlitedatabase_update_saga(uint64_t ptr, RustBuffer saga_json
-);
-#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_CREATE_BIP321_URI
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_CREATE_BIP321_URI
 RustBuffer uniffi_cdk_ffi_fn_func_create_bip321_uri(RustBuffer creq, RustBuffer bolt11, RustBuffer bolt12, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_PARSE_BIP321_PAYMENT_INSTRUCTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_PARSE_BIP321_PAYMENT_INSTRUCTION
+uint64_t uniffi_cdk_ffi_fn_func_parse_bip321_payment_instruction(RustBuffer instruction, RustBuffer network
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_RESOLVE_BIP353_PAYMENT_INSTRUCTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_RESOLVE_BIP353_PAYMENT_INSTRUCTION
+uint64_t uniffi_cdk_ffi_fn_func_resolve_bip353_payment_instruction(uint64_t wallet, RustBuffer address, RustBuffer network
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_CREATE_WALLET_DB
@@ -2903,210 +2963,9 @@ uint64_t uniffi_cdk_ffi_fn_func_create_wallet_db(RustBuffer backend, RustCallSta
 RustBuffer uniffi_cdk_ffi_fn_func_custom_wallet_store(uint64_t db, RustCallStatus *out_status
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_AUTH_PROOF
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_AUTH_PROOF
-RustBuffer uniffi_cdk_ffi_fn_func_decode_auth_proof(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CONDITIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CONDITIONS
-RustBuffer uniffi_cdk_ffi_fn_func_decode_conditions(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CONTACT_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CONTACT_INFO
-RustBuffer uniffi_cdk_ffi_fn_func_decode_contact_info(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CREATE_REQUEST_PARAMS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CREATE_REQUEST_PARAMS
-RustBuffer uniffi_cdk_ffi_fn_func_decode_create_request_params(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_INVOICE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_INVOICE
-RustBuffer uniffi_cdk_ffi_fn_func_decode_invoice(RustBuffer invoice_str, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEY_SET
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEY_SET
-RustBuffer uniffi_cdk_ffi_fn_func_decode_key_set(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEY_SET_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEY_SET_INFO
-RustBuffer uniffi_cdk_ffi_fn_func_decode_key_set_info(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEYS
-RustBuffer uniffi_cdk_ffi_fn_func_decode_keys(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MELT_QUOTE
-RustBuffer uniffi_cdk_ffi_fn_func_decode_melt_quote(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_INFO
-RustBuffer uniffi_cdk_ffi_fn_func_decode_mint_info(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_QUOTE
-RustBuffer uniffi_cdk_ffi_fn_func_decode_mint_quote(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_VERSION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_VERSION
-RustBuffer uniffi_cdk_ffi_fn_func_decode_mint_version(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_NUTS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_NUTS
-RustBuffer uniffi_cdk_ffi_fn_func_decode_nuts(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PAYMENT_REQUEST
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PAYMENT_REQUEST
-uint64_t uniffi_cdk_ffi_fn_func_decode_payment_request(RustBuffer encoded, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PROOF_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PROOF_INFO
-RustBuffer uniffi_cdk_ffi_fn_func_decode_proof_info(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PROOF_STATE_UPDATE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PROOF_STATE_UPDATE
-RustBuffer uniffi_cdk_ffi_fn_func_decode_proof_state_update(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_RECEIVE_OPTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_RECEIVE_OPTIONS
-RustBuffer uniffi_cdk_ffi_fn_func_decode_receive_options(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SEND_MEMO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SEND_MEMO
-RustBuffer uniffi_cdk_ffi_fn_func_decode_send_memo(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SEND_OPTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SEND_OPTIONS
-RustBuffer uniffi_cdk_ffi_fn_func_decode_send_options(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SUBSCRIBE_PARAMS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SUBSCRIBE_PARAMS
-RustBuffer uniffi_cdk_ffi_fn_func_decode_subscribe_params(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_TRANSACTION
-RustBuffer uniffi_cdk_ffi_fn_func_decode_transaction(RustBuffer json, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_AUTH_PROOF
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_AUTH_PROOF
-RustBuffer uniffi_cdk_ffi_fn_func_encode_auth_proof(RustBuffer proof, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CONDITIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CONDITIONS
-RustBuffer uniffi_cdk_ffi_fn_func_encode_conditions(RustBuffer conditions, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CONTACT_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CONTACT_INFO
-RustBuffer uniffi_cdk_ffi_fn_func_encode_contact_info(RustBuffer info, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CREATE_REQUEST_PARAMS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CREATE_REQUEST_PARAMS
-RustBuffer uniffi_cdk_ffi_fn_func_encode_create_request_params(RustBuffer params, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEY_SET
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEY_SET
-RustBuffer uniffi_cdk_ffi_fn_func_encode_key_set(RustBuffer keyset, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEY_SET_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEY_SET_INFO
-RustBuffer uniffi_cdk_ffi_fn_func_encode_key_set_info(RustBuffer info, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEYS
-RustBuffer uniffi_cdk_ffi_fn_func_encode_keys(RustBuffer keys, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MELT_QUOTE
-RustBuffer uniffi_cdk_ffi_fn_func_encode_melt_quote(RustBuffer quote, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_INFO
-RustBuffer uniffi_cdk_ffi_fn_func_encode_mint_info(RustBuffer info, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_QUOTE
-RustBuffer uniffi_cdk_ffi_fn_func_encode_mint_quote(RustBuffer quote, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_VERSION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_VERSION
-RustBuffer uniffi_cdk_ffi_fn_func_encode_mint_version(RustBuffer version, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_NUTS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_NUTS
-RustBuffer uniffi_cdk_ffi_fn_func_encode_nuts(RustBuffer nuts, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_PROOF_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_PROOF_INFO
-RustBuffer uniffi_cdk_ffi_fn_func_encode_proof_info(RustBuffer info, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_PROOF_STATE_UPDATE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_PROOF_STATE_UPDATE
-RustBuffer uniffi_cdk_ffi_fn_func_encode_proof_state_update(RustBuffer update, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_RECEIVE_OPTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_RECEIVE_OPTIONS
-RustBuffer uniffi_cdk_ffi_fn_func_encode_receive_options(RustBuffer options, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SEND_MEMO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SEND_MEMO
-RustBuffer uniffi_cdk_ffi_fn_func_encode_send_memo(RustBuffer memo, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SEND_OPTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SEND_OPTIONS
-RustBuffer uniffi_cdk_ffi_fn_func_encode_send_options(RustBuffer options, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SUBSCRIBE_PARAMS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SUBSCRIBE_PARAMS
-RustBuffer uniffi_cdk_ffi_fn_func_encode_subscribe_params(RustBuffer params, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_TRANSACTION
-RustBuffer uniffi_cdk_ffi_fn_func_encode_transaction(RustBuffer transaction, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_GENERATE_MNEMONIC
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_GENERATE_MNEMONIC
-RustBuffer uniffi_cdk_ffi_fn_func_generate_mnemonic(RustCallStatus *out_status
-    
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_SQLITE_WALLET_STORE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_SQLITE_WALLET_STORE
+RustBuffer uniffi_cdk_ffi_fn_func_sqlite_wallet_store(RustBuffer path, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_INIT_DEFAULT_LOGGING
@@ -3118,26 +2977,6 @@ void uniffi_cdk_ffi_fn_func_init_default_logging(RustCallStatus *out_status
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_INIT_LOGGING
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_INIT_LOGGING
 void uniffi_cdk_ffi_fn_func_init_logging(RustBuffer level, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_AMOUNT_MINTABLE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_AMOUNT_MINTABLE
-RustBuffer uniffi_cdk_ffi_fn_func_mint_quote_amount_mintable(RustBuffer quote, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_IS_EXPIRED
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_IS_EXPIRED
-int8_t uniffi_cdk_ffi_fn_func_mint_quote_is_expired(RustBuffer quote, uint64_t current_time, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_TOTAL_AMOUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_TOTAL_AMOUNT
-RustBuffer uniffi_cdk_ffi_fn_func_mint_quote_total_amount(RustBuffer quote, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MNEMONIC_TO_ENTROPY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MNEMONIC_TO_ENTROPY
-RustBuffer uniffi_cdk_ffi_fn_func_mnemonic_to_entropy(RustBuffer mnemonic, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_NIP44_DECRYPT
@@ -3186,9 +3025,129 @@ RustBuffer uniffi_cdk_ffi_fn_func_nwc_derive_service_secret_key_from_seed(RustBu
 RustBuffer uniffi_cdk_ffi_fn_func_nwc_get_pubkey(RustBuffer nostr_secret_key, RustCallStatus *out_status
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_PARSE_BIP321_PAYMENT_INSTRUCTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_PARSE_BIP321_PAYMENT_INSTRUCTION
-uint64_t uniffi_cdk_ffi_fn_func_parse_bip321_payment_instruction(RustBuffer instruction, RustBuffer network
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_INVOICE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_INVOICE
+RustBuffer uniffi_cdk_ffi_fn_func_decode_invoice(RustBuffer invoice_str, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_VERIFY_BOLT11_PREIMAGE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_VERIFY_BOLT11_PREIMAGE
+int8_t uniffi_cdk_ffi_fn_func_verify_bolt11_preimage(RustBuffer invoice_str, RustBuffer preimage_hex, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEY_SET
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEY_SET
+RustBuffer uniffi_cdk_ffi_fn_func_decode_key_set(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEY_SET_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEY_SET_INFO
+RustBuffer uniffi_cdk_ffi_fn_func_decode_key_set_info(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_KEYS
+RustBuffer uniffi_cdk_ffi_fn_func_decode_keys(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEY_SET
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEY_SET
+RustBuffer uniffi_cdk_ffi_fn_func_encode_key_set(RustBuffer keyset, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEY_SET_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEY_SET_INFO
+RustBuffer uniffi_cdk_ffi_fn_func_encode_key_set_info(RustBuffer info, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_KEYS
+RustBuffer uniffi_cdk_ffi_fn_func_encode_keys(RustBuffer keys, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CONTACT_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CONTACT_INFO
+RustBuffer uniffi_cdk_ffi_fn_func_decode_contact_info(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_INFO
+RustBuffer uniffi_cdk_ffi_fn_func_decode_mint_info(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_VERSION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_VERSION
+RustBuffer uniffi_cdk_ffi_fn_func_decode_mint_version(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_NUTS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_NUTS
+RustBuffer uniffi_cdk_ffi_fn_func_decode_nuts(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CONTACT_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CONTACT_INFO
+RustBuffer uniffi_cdk_ffi_fn_func_encode_contact_info(RustBuffer info, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_INFO
+RustBuffer uniffi_cdk_ffi_fn_func_encode_mint_info(RustBuffer info, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_VERSION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_VERSION
+RustBuffer uniffi_cdk_ffi_fn_func_encode_mint_version(RustBuffer version, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_NUTS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_NUTS
+RustBuffer uniffi_cdk_ffi_fn_func_encode_nuts(RustBuffer nuts, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CREATE_REQUEST_PARAMS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CREATE_REQUEST_PARAMS
+RustBuffer uniffi_cdk_ffi_fn_func_decode_create_request_params(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PAYMENT_REQUEST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PAYMENT_REQUEST
+uint64_t uniffi_cdk_ffi_fn_func_decode_payment_request(RustBuffer encoded, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CREATE_REQUEST_PARAMS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CREATE_REQUEST_PARAMS
+RustBuffer uniffi_cdk_ffi_fn_func_encode_create_request_params(RustBuffer params, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CONDITIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_CONDITIONS
+RustBuffer uniffi_cdk_ffi_fn_func_decode_conditions(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PROOF_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PROOF_INFO
+RustBuffer uniffi_cdk_ffi_fn_func_decode_proof_info(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PROOF_STATE_UPDATE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_PROOF_STATE_UPDATE
+RustBuffer uniffi_cdk_ffi_fn_func_decode_proof_state_update(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CONDITIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_CONDITIONS
+RustBuffer uniffi_cdk_ffi_fn_func_encode_conditions(RustBuffer conditions, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_PROOF_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_PROOF_INFO
+RustBuffer uniffi_cdk_ffi_fn_func_encode_proof_info(RustBuffer info, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_PROOF_STATE_UPDATE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_PROOF_STATE_UPDATE
+RustBuffer uniffi_cdk_ffi_fn_func_encode_proof_state_update(RustBuffer update, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_PROOF_HAS_DLEQ
@@ -3226,19 +3185,125 @@ RustBuffer uniffi_cdk_ffi_fn_func_proof_y(RustBuffer proof, RustCallStatus *out_
 RustBuffer uniffi_cdk_ffi_fn_func_proofs_total_amount(RustBuffer proofs, RustCallStatus *out_status
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_RESOLVE_BIP353_PAYMENT_INSTRUCTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_RESOLVE_BIP353_PAYMENT_INSTRUCTION
-uint64_t uniffi_cdk_ffi_fn_func_resolve_bip353_payment_instruction(uint64_t wallet, RustBuffer address, RustBuffer network
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MELT_QUOTE
+RustBuffer uniffi_cdk_ffi_fn_func_decode_melt_quote(RustBuffer json, RustCallStatus *out_status
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_SQLITE_WALLET_STORE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_SQLITE_WALLET_STORE
-RustBuffer uniffi_cdk_ffi_fn_func_sqlite_wallet_store(RustBuffer path, RustCallStatus *out_status
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MINT_QUOTE
+RustBuffer uniffi_cdk_ffi_fn_func_decode_mint_quote(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MELT_QUOTE
+RustBuffer uniffi_cdk_ffi_fn_func_encode_melt_quote(RustBuffer quote, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MINT_QUOTE
+RustBuffer uniffi_cdk_ffi_fn_func_encode_mint_quote(RustBuffer quote, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_AMOUNT_MINTABLE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_AMOUNT_MINTABLE
+RustBuffer uniffi_cdk_ffi_fn_func_mint_quote_amount_mintable(RustBuffer quote, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_IS_EXPIRED
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_IS_EXPIRED
+int8_t uniffi_cdk_ffi_fn_func_mint_quote_is_expired(RustBuffer quote, uint64_t current_time, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_TOTAL_AMOUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MINT_QUOTE_TOTAL_AMOUNT
+RustBuffer uniffi_cdk_ffi_fn_func_mint_quote_total_amount(RustBuffer quote, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SUBSCRIBE_PARAMS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SUBSCRIBE_PARAMS
+RustBuffer uniffi_cdk_ffi_fn_func_decode_subscribe_params(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SUBSCRIBE_PARAMS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SUBSCRIBE_PARAMS
+RustBuffer uniffi_cdk_ffi_fn_func_encode_subscribe_params(RustBuffer params, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_AUTH_PROOF
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_AUTH_PROOF
+RustBuffer uniffi_cdk_ffi_fn_func_decode_auth_proof(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_TRANSACTION
+RustBuffer uniffi_cdk_ffi_fn_func_decode_transaction(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_AUTH_PROOF
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_AUTH_PROOF
+RustBuffer uniffi_cdk_ffi_fn_func_encode_auth_proof(RustBuffer proof, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_TRANSACTION
+RustBuffer uniffi_cdk_ffi_fn_func_encode_transaction(RustBuffer transaction, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_TRANSACTION_MATCHES_CONDITIONS
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_TRANSACTION_MATCHES_CONDITIONS
 int8_t uniffi_cdk_ffi_fn_func_transaction_matches_conditions(RustBuffer transaction, RustBuffer mint_url, RustBuffer direction, RustBuffer unit, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MELT_PREPARE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_MELT_PREPARE_OPTIONS
+RustBuffer uniffi_cdk_ffi_fn_func_decode_melt_prepare_options(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_RECEIVE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_RECEIVE_OPTIONS
+RustBuffer uniffi_cdk_ffi_fn_func_decode_receive_options(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SEND_MEMO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SEND_MEMO
+RustBuffer uniffi_cdk_ffi_fn_func_decode_send_memo(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SEND_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_DECODE_SEND_OPTIONS
+RustBuffer uniffi_cdk_ffi_fn_func_decode_send_options(RustBuffer json, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MELT_PREPARE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_MELT_PREPARE_OPTIONS
+RustBuffer uniffi_cdk_ffi_fn_func_encode_melt_prepare_options(RustBuffer options, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_RECEIVE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_RECEIVE_OPTIONS
+RustBuffer uniffi_cdk_ffi_fn_func_encode_receive_options(RustBuffer options, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SEND_MEMO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SEND_MEMO
+RustBuffer uniffi_cdk_ffi_fn_func_encode_send_memo(RustBuffer memo, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SEND_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_ENCODE_SEND_OPTIONS
+RustBuffer uniffi_cdk_ffi_fn_func_encode_send_options(RustBuffer options, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_GENERATE_MNEMONIC
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_GENERATE_MNEMONIC
+RustBuffer uniffi_cdk_ffi_fn_func_generate_mnemonic(RustCallStatus *out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MNEMONIC_TO_ENTROPY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_FN_FUNC_MNEMONIC_TO_ENTROPY
+RustBuffer uniffi_cdk_ffi_fn_func_mnemonic_to_entropy(RustBuffer mnemonic, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_FFI_CDK_FFI_RUSTBUFFER_ALLOC
@@ -3507,6 +3572,18 @@ uint16_t uniffi_cdk_ffi_checksum_func_create_bip321_uri(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_PARSE_BIP321_PAYMENT_INSTRUCTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_PARSE_BIP321_PAYMENT_INSTRUCTION
+uint16_t uniffi_cdk_ffi_checksum_func_parse_bip321_payment_instruction(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_RESOLVE_BIP353_PAYMENT_INSTRUCTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_RESOLVE_BIP353_PAYMENT_INSTRUCTION
+uint16_t uniffi_cdk_ffi_checksum_func_resolve_bip353_payment_instruction(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_CREATE_WALLET_DB
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_CREATE_WALLET_DB
 uint16_t uniffi_cdk_ffi_checksum_func_create_wallet_db(void
@@ -3519,249 +3596,9 @@ uint16_t uniffi_cdk_ffi_checksum_func_custom_wallet_store(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_AUTH_PROOF
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_AUTH_PROOF
-uint16_t uniffi_cdk_ffi_checksum_func_decode_auth_proof(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CONDITIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CONDITIONS
-uint16_t uniffi_cdk_ffi_checksum_func_decode_conditions(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CONTACT_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CONTACT_INFO
-uint16_t uniffi_cdk_ffi_checksum_func_decode_contact_info(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CREATE_REQUEST_PARAMS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CREATE_REQUEST_PARAMS
-uint16_t uniffi_cdk_ffi_checksum_func_decode_create_request_params(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_INVOICE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_INVOICE
-uint16_t uniffi_cdk_ffi_checksum_func_decode_invoice(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEY_SET
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEY_SET
-uint16_t uniffi_cdk_ffi_checksum_func_decode_key_set(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEY_SET_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEY_SET_INFO
-uint16_t uniffi_cdk_ffi_checksum_func_decode_key_set_info(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEYS
-uint16_t uniffi_cdk_ffi_checksum_func_decode_keys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_func_decode_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_INFO
-uint16_t uniffi_cdk_ffi_checksum_func_decode_mint_info(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_func_decode_mint_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_VERSION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_VERSION
-uint16_t uniffi_cdk_ffi_checksum_func_decode_mint_version(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_NUTS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_NUTS
-uint16_t uniffi_cdk_ffi_checksum_func_decode_nuts(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PAYMENT_REQUEST
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PAYMENT_REQUEST
-uint16_t uniffi_cdk_ffi_checksum_func_decode_payment_request(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PROOF_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PROOF_INFO
-uint16_t uniffi_cdk_ffi_checksum_func_decode_proof_info(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PROOF_STATE_UPDATE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PROOF_STATE_UPDATE
-uint16_t uniffi_cdk_ffi_checksum_func_decode_proof_state_update(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_RECEIVE_OPTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_RECEIVE_OPTIONS
-uint16_t uniffi_cdk_ffi_checksum_func_decode_receive_options(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SEND_MEMO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SEND_MEMO
-uint16_t uniffi_cdk_ffi_checksum_func_decode_send_memo(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SEND_OPTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SEND_OPTIONS
-uint16_t uniffi_cdk_ffi_checksum_func_decode_send_options(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SUBSCRIBE_PARAMS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SUBSCRIBE_PARAMS
-uint16_t uniffi_cdk_ffi_checksum_func_decode_subscribe_params(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_TRANSACTION
-uint16_t uniffi_cdk_ffi_checksum_func_decode_transaction(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_AUTH_PROOF
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_AUTH_PROOF
-uint16_t uniffi_cdk_ffi_checksum_func_encode_auth_proof(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CONDITIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CONDITIONS
-uint16_t uniffi_cdk_ffi_checksum_func_encode_conditions(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CONTACT_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CONTACT_INFO
-uint16_t uniffi_cdk_ffi_checksum_func_encode_contact_info(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CREATE_REQUEST_PARAMS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CREATE_REQUEST_PARAMS
-uint16_t uniffi_cdk_ffi_checksum_func_encode_create_request_params(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEY_SET
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEY_SET
-uint16_t uniffi_cdk_ffi_checksum_func_encode_key_set(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEY_SET_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEY_SET_INFO
-uint16_t uniffi_cdk_ffi_checksum_func_encode_key_set_info(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEYS
-uint16_t uniffi_cdk_ffi_checksum_func_encode_keys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_func_encode_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_INFO
-uint16_t uniffi_cdk_ffi_checksum_func_encode_mint_info(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_func_encode_mint_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_VERSION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_VERSION
-uint16_t uniffi_cdk_ffi_checksum_func_encode_mint_version(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_NUTS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_NUTS
-uint16_t uniffi_cdk_ffi_checksum_func_encode_nuts(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_PROOF_INFO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_PROOF_INFO
-uint16_t uniffi_cdk_ffi_checksum_func_encode_proof_info(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_PROOF_STATE_UPDATE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_PROOF_STATE_UPDATE
-uint16_t uniffi_cdk_ffi_checksum_func_encode_proof_state_update(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_RECEIVE_OPTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_RECEIVE_OPTIONS
-uint16_t uniffi_cdk_ffi_checksum_func_encode_receive_options(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SEND_MEMO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SEND_MEMO
-uint16_t uniffi_cdk_ffi_checksum_func_encode_send_memo(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SEND_OPTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SEND_OPTIONS
-uint16_t uniffi_cdk_ffi_checksum_func_encode_send_options(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SUBSCRIBE_PARAMS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SUBSCRIBE_PARAMS
-uint16_t uniffi_cdk_ffi_checksum_func_encode_subscribe_params(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_TRANSACTION
-uint16_t uniffi_cdk_ffi_checksum_func_encode_transaction(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_GENERATE_MNEMONIC
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_GENERATE_MNEMONIC
-uint16_t uniffi_cdk_ffi_checksum_func_generate_mnemonic(void
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_SQLITE_WALLET_STORE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_SQLITE_WALLET_STORE
+uint16_t uniffi_cdk_ffi_checksum_func_sqlite_wallet_store(void
     
 );
 #endif
@@ -3774,30 +3611,6 @@ uint16_t uniffi_cdk_ffi_checksum_func_init_default_logging(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_INIT_LOGGING
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_INIT_LOGGING
 uint16_t uniffi_cdk_ffi_checksum_func_init_logging(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_AMOUNT_MINTABLE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_AMOUNT_MINTABLE
-uint16_t uniffi_cdk_ffi_checksum_func_mint_quote_amount_mintable(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_IS_EXPIRED
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_IS_EXPIRED
-uint16_t uniffi_cdk_ffi_checksum_func_mint_quote_is_expired(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_TOTAL_AMOUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_TOTAL_AMOUNT
-uint16_t uniffi_cdk_ffi_checksum_func_mint_quote_total_amount(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MNEMONIC_TO_ENTROPY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MNEMONIC_TO_ENTROPY
-uint16_t uniffi_cdk_ffi_checksum_func_mnemonic_to_entropy(void
     
 );
 #endif
@@ -3855,9 +3668,153 @@ uint16_t uniffi_cdk_ffi_checksum_func_nwc_get_pubkey(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_PARSE_BIP321_PAYMENT_INSTRUCTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_PARSE_BIP321_PAYMENT_INSTRUCTION
-uint16_t uniffi_cdk_ffi_checksum_func_parse_bip321_payment_instruction(void
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_INVOICE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_INVOICE
+uint16_t uniffi_cdk_ffi_checksum_func_decode_invoice(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_VERIFY_BOLT11_PREIMAGE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_VERIFY_BOLT11_PREIMAGE
+uint16_t uniffi_cdk_ffi_checksum_func_verify_bolt11_preimage(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEY_SET
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEY_SET
+uint16_t uniffi_cdk_ffi_checksum_func_decode_key_set(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEY_SET_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEY_SET_INFO
+uint16_t uniffi_cdk_ffi_checksum_func_decode_key_set_info(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_KEYS
+uint16_t uniffi_cdk_ffi_checksum_func_decode_keys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEY_SET
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEY_SET
+uint16_t uniffi_cdk_ffi_checksum_func_encode_key_set(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEY_SET_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEY_SET_INFO
+uint16_t uniffi_cdk_ffi_checksum_func_encode_key_set_info(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_KEYS
+uint16_t uniffi_cdk_ffi_checksum_func_encode_keys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CONTACT_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CONTACT_INFO
+uint16_t uniffi_cdk_ffi_checksum_func_decode_contact_info(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_INFO
+uint16_t uniffi_cdk_ffi_checksum_func_decode_mint_info(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_VERSION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_VERSION
+uint16_t uniffi_cdk_ffi_checksum_func_decode_mint_version(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_NUTS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_NUTS
+uint16_t uniffi_cdk_ffi_checksum_func_decode_nuts(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CONTACT_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CONTACT_INFO
+uint16_t uniffi_cdk_ffi_checksum_func_encode_contact_info(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_INFO
+uint16_t uniffi_cdk_ffi_checksum_func_encode_mint_info(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_VERSION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_VERSION
+uint16_t uniffi_cdk_ffi_checksum_func_encode_mint_version(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_NUTS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_NUTS
+uint16_t uniffi_cdk_ffi_checksum_func_encode_nuts(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CREATE_REQUEST_PARAMS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CREATE_REQUEST_PARAMS
+uint16_t uniffi_cdk_ffi_checksum_func_decode_create_request_params(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PAYMENT_REQUEST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PAYMENT_REQUEST
+uint16_t uniffi_cdk_ffi_checksum_func_decode_payment_request(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CREATE_REQUEST_PARAMS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CREATE_REQUEST_PARAMS
+uint16_t uniffi_cdk_ffi_checksum_func_encode_create_request_params(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CONDITIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_CONDITIONS
+uint16_t uniffi_cdk_ffi_checksum_func_decode_conditions(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PROOF_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PROOF_INFO
+uint16_t uniffi_cdk_ffi_checksum_func_decode_proof_info(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PROOF_STATE_UPDATE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_PROOF_STATE_UPDATE
+uint16_t uniffi_cdk_ffi_checksum_func_decode_proof_state_update(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CONDITIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_CONDITIONS
+uint16_t uniffi_cdk_ffi_checksum_func_encode_conditions(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_PROOF_INFO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_PROOF_INFO
+uint16_t uniffi_cdk_ffi_checksum_func_encode_proof_info(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_PROOF_STATE_UPDATE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_PROOF_STATE_UPDATE
+uint16_t uniffi_cdk_ffi_checksum_func_encode_proof_state_update(void
     
 );
 #endif
@@ -3903,15 +3860,81 @@ uint16_t uniffi_cdk_ffi_checksum_func_proofs_total_amount(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_RESOLVE_BIP353_PAYMENT_INSTRUCTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_RESOLVE_BIP353_PAYMENT_INSTRUCTION
-uint16_t uniffi_cdk_ffi_checksum_func_resolve_bip353_payment_instruction(void
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_func_decode_melt_quote(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_SQLITE_WALLET_STORE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_SQLITE_WALLET_STORE
-uint16_t uniffi_cdk_ffi_checksum_func_sqlite_wallet_store(void
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_func_decode_mint_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_func_encode_melt_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_func_encode_mint_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_AMOUNT_MINTABLE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_AMOUNT_MINTABLE
+uint16_t uniffi_cdk_ffi_checksum_func_mint_quote_amount_mintable(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_IS_EXPIRED
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_IS_EXPIRED
+uint16_t uniffi_cdk_ffi_checksum_func_mint_quote_is_expired(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_TOTAL_AMOUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MINT_QUOTE_TOTAL_AMOUNT
+uint16_t uniffi_cdk_ffi_checksum_func_mint_quote_total_amount(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SUBSCRIBE_PARAMS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SUBSCRIBE_PARAMS
+uint16_t uniffi_cdk_ffi_checksum_func_decode_subscribe_params(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SUBSCRIBE_PARAMS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SUBSCRIBE_PARAMS
+uint16_t uniffi_cdk_ffi_checksum_func_encode_subscribe_params(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_AUTH_PROOF
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_AUTH_PROOF
+uint16_t uniffi_cdk_ffi_checksum_func_decode_auth_proof(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_TRANSACTION
+uint16_t uniffi_cdk_ffi_checksum_func_decode_transaction(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_AUTH_PROOF
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_AUTH_PROOF
+uint16_t uniffi_cdk_ffi_checksum_func_encode_auth_proof(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_TRANSACTION
+uint16_t uniffi_cdk_ffi_checksum_func_encode_transaction(void
     
 );
 #endif
@@ -3921,21 +3944,375 @@ uint16_t uniffi_cdk_ffi_checksum_func_transaction_matches_conditions(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_ID
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_ID
-uint16_t uniffi_cdk_ffi_checksum_method_activesubscription_id(void
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MELT_PREPARE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_MELT_PREPARE_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_func_decode_melt_prepare_options(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_RECV
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_RECV
-uint16_t uniffi_cdk_ffi_checksum_method_activesubscription_recv(void
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_RECEIVE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_RECEIVE_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_func_decode_receive_options(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_TRY_RECV
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_TRY_RECV
-uint16_t uniffi_cdk_ffi_checksum_method_activesubscription_try_recv(void
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SEND_MEMO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SEND_MEMO
+uint16_t uniffi_cdk_ffi_checksum_func_decode_send_memo(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SEND_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_DECODE_SEND_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_func_decode_send_options(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MELT_PREPARE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_MELT_PREPARE_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_func_encode_melt_prepare_options(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_RECEIVE_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_RECEIVE_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_func_encode_receive_options(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SEND_MEMO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SEND_MEMO
+uint16_t uniffi_cdk_ffi_checksum_func_encode_send_memo(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SEND_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_ENCODE_SEND_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_func_encode_send_options(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_GENERATE_MNEMONIC
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_GENERATE_MNEMONIC
+uint16_t uniffi_cdk_ffi_checksum_func_generate_mnemonic(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MNEMONIC_TO_ENTROPY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_FUNC_MNEMONIC_TO_ENTROPY
+uint16_t uniffi_cdk_ffi_checksum_func_mnemonic_to_entropy(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINTS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINTS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_mints(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_KEYSETS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_KEYSETS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_keysets(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_KEYSET_BY_ID
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_KEYSET_BY_ID
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_keyset_by_id(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_QUOTES
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_quotes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_UNISSUED_MINT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_UNISSUED_MINT_QUOTES
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_unissued_mint_quotes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_melt_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MELT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MELT_QUOTES
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_melt_quotes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_KEYS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_keys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_PROOFS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_proofs(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_PROOFS_BY_YS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_PROOFS_BY_YS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_proofs_by_ys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_BALANCE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_BALANCE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_balance(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_TRANSACTION
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_transaction(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LIST_TRANSACTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LIST_TRANSACTIONS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_list_transactions(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_READ
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_READ
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_kv_read(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_LIST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_LIST
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_kv_list(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_P2PK_KEY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_P2PK_KEY
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_p2pk_key(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_P2PK_KEY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_P2PK_KEY
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_p2pk_key(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LIST_P2PK_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LIST_P2PK_KEYS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_list_p2pk_keys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LATEST_P2PK
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LATEST_P2PK
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_latest_p2pk(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_WRITE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_WRITE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_kv_write(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_REMOVE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_REMOVE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_kv_remove(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_PROOFS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_update_proofs(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_PROOFS_STATE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_PROOFS_STATE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_update_proofs_state(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_TRANSACTION
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_transaction(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_TRANSACTION
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_remove_transaction(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_MINT_URL
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_MINT_URL
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_update_mint_url(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_INCREMENT_KEYSET_COUNTER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_INCREMENT_KEYSET_COUNTER
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_increment_keyset_counter(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_INCREMENT_DERIVATION_COUNTER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_INCREMENT_DERIVATION_COUNTER
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_increment_derivation_counter(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_DERIVATION_INDEX
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_DERIVATION_INDEX
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_derivation_index(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MINT
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT_KEYSETS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT_KEYSETS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_keysets(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_melt_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_remove_melt_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_KEYS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_keys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_KEYS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_remove_keys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_SAGA
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_saga(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_SAGA
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_saga(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_SAGA
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_update_saga(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_DELETE_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_DELETE_SAGA
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_delete_saga(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_INCOMPLETE_SAGAS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_INCOMPLETE_SAGAS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_incomplete_sagas(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_PROOFS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_proofs(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_PROOFS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_release_proofs(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_RESERVED_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_RESERVED_PROOFS
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_reserved_proofs(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_melt_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_release_melt_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_mint_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_release_mint_quote(void
     
 );
 #endif
@@ -3960,30 +4337,6 @@ uint16_t uniffi_cdk_ffi_checksum_method_nostrinbox_stop(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRINBOXLISTENER_ON_EVENT
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRINBOXLISTENER_ON_EVENT
 uint16_t uniffi_cdk_ffi_checksum_method_nostrinboxlistener_on_event(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_MINT_PREFERRED
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_MINT_PREFERRED
-uint16_t uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mint_preferred(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_MINTS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_MINTS
-uint16_t uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mints(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_PUBKEY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_PUBKEY
-uint16_t uniffi_cdk_ffi_checksum_method_nostrwaitinfo_pubkey(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_RELAYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_RELAYS
-uint16_t uniffi_cdk_ffi_checksum_method_nostrwaitinfo_relays(void
     
 );
 #endif
@@ -4050,6 +4403,432 @@ uint16_t uniffi_cdk_ffi_checksum_method_nwcservice_start(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NWCSERVICE_STOP
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NWCSERVICE_STOP
 uint16_t uniffi_cdk_ffi_checksum_method_nwcservice_stop(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_KEYS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_keys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_melt_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT_KEYSETS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT_KEYSETS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint_keysets(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_P2PK_KEY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_P2PK_KEY
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_p2pk_key(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_SAGA
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_saga(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_transaction(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_CLOSE_DATABASE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_CLOSE_DATABASE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_close_database(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_DELETE_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_DELETE_SAGA
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_delete_saga(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_BALANCE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_BALANCE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_balance(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_INCOMPLETE_SAGAS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_INCOMPLETE_SAGAS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_incomplete_sagas(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_KEYS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_keys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_KEYSET_BY_ID
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_KEYSET_BY_ID
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_keyset_by_id(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_melt_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTES
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_melt_quotes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_KEYSETS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_KEYSETS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_keysets(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTES
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_quotes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINTS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINTS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mints(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_P2PK_KEY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_P2PK_KEY
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_p2pk_key(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_PROOFS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_proofs(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_PROOFS_BY_YS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_PROOFS_BY_YS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_proofs_by_ys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_RESERVED_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_RESERVED_PROOFS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_reserved_proofs(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_SAGA
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_saga(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_TRANSACTION
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_transaction(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_UNISSUED_MINT_QUOTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_UNISSUED_MINT_QUOTES
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_unissued_mint_quotes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_INCREMENT_DERIVATION_COUNTER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_INCREMENT_DERIVATION_COUNTER
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_increment_derivation_counter(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_INCREMENT_KEYSET_COUNTER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_INCREMENT_KEYSET_COUNTER
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_increment_keyset_counter(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_LIST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_LIST
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_list(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_READ
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_READ
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_read(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_REMOVE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_REMOVE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_remove(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_WRITE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_WRITE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_write(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LATEST_P2PK
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LATEST_P2PK
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_latest_p2pk(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LIST_P2PK_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LIST_P2PK_KEYS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_list_p2pk_keys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LIST_TRANSACTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LIST_TRANSACTIONS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_list_transactions(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_melt_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_mint_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_PROOFS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_proofs(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_KEYS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_keys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_melt_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_mint(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_mint_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_TRANSACTION
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_TRANSACTION
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_transaction(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_DERIVATION_INDEX
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_DERIVATION_INDEX
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_derivation_index(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_melt_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_MINT_QUOTE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_MINT_QUOTE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_mint_quote(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_PROOFS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_proofs(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_MINT_URL
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_MINT_URL
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_mint_url(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_proofs(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS_STATE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS_STATE
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_proofs_state(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_SAGA
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_SAGA
+uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_saga(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_ENCODE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_ENCODE
+uint16_t uniffi_cdk_ffi_checksum_method_token_encode(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_HTLC_HASHES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_HTLC_HASHES
+uint16_t uniffi_cdk_ffi_checksum_method_token_htlc_hashes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_LOCKTIMES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_LOCKTIMES
+uint16_t uniffi_cdk_ffi_checksum_method_token_locktimes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_MEMO
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_MEMO
+uint16_t uniffi_cdk_ffi_checksum_method_token_memo(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_MINT_URL
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_MINT_URL
+uint16_t uniffi_cdk_ffi_checksum_method_token_mint_url(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_P2PK_PUBKEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_P2PK_PUBKEYS
+uint16_t uniffi_cdk_ffi_checksum_method_token_p2pk_pubkeys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_P2PK_REFUND_PUBKEYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_P2PK_REFUND_PUBKEYS
+uint16_t uniffi_cdk_ffi_checksum_method_token_p2pk_refund_pubkeys(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_PROOFS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_PROOFS
+uint16_t uniffi_cdk_ffi_checksum_method_token_proofs(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_PROOFS_SIMPLE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_PROOFS_SIMPLE
+uint16_t uniffi_cdk_ffi_checksum_method_token_proofs_simple(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_SPENDING_CONDITIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_SPENDING_CONDITIONS
+uint16_t uniffi_cdk_ffi_checksum_method_token_spending_conditions(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_TO_RAW_BYTES
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_TO_RAW_BYTES
+uint16_t uniffi_cdk_ffi_checksum_method_token_to_raw_bytes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_UNIT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_UNIT
+uint16_t uniffi_cdk_ffi_checksum_method_token_unit(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_UR_ENCODER
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_UR_ENCODER
+uint16_t uniffi_cdk_ffi_checksum_method_token_ur_encoder(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_VALUE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_VALUE
+uint16_t uniffi_cdk_ffi_checksum_method_token_value(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_MINT_PREFERRED
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_MINT_PREFERRED
+uint16_t uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mint_preferred(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_MINTS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_MINTS
+uint16_t uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mints(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_PUBKEY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_PUBKEY
+uint16_t uniffi_cdk_ffi_checksum_method_nostrwaitinfo_pubkey(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_RELAYS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_NOSTRWAITINFO_RELAYS
+uint16_t uniffi_cdk_ffi_checksum_method_nostrwaitinfo_relays(void
     
 );
 #endif
@@ -4152,6 +4931,144 @@ uint16_t uniffi_cdk_ffi_checksum_method_paymentrequestpayload_proofs(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PAYMENTREQUESTPAYLOAD_UNIT
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PAYMENTREQUESTPAYLOAD_UNIT
 uint16_t uniffi_cdk_ffi_checksum_method_paymentrequestpayload_unit(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_CANCEL
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_CANCEL
+uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_cancel(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_CONFIRM
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_CONFIRM
+uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_confirm(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_INPUT_FEE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_INPUT_FEE
+uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_input_fee(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_METHOD
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_METHOD
+uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_METHOD_FEE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_METHOD_FEE
+uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method_fee(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_MINT_URL
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_MINT_URL
+uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_mint_url(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_OPERATION_ID
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_OPERATION_ID
+uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_operation_id(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_PAYMENT_AMOUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_PAYMENT_AMOUNT
+uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_payment_amount(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_REQUESTED_AMOUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_REQUESTED_AMOUNT
+uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_requested_amount(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_TOTAL_AMOUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_TOTAL_AMOUNT
+uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_total_amount(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_UNIT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_UNIT
+uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_unit(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_ID
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_ID
+uint16_t uniffi_cdk_ffi_checksum_method_activesubscription_id(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_RECV
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_RECV
+uint16_t uniffi_cdk_ffi_checksum_method_activesubscription_recv(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_TRY_RECV
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_ACTIVESUBSCRIPTION_TRY_RECV
+uint16_t uniffi_cdk_ffi_checksum_method_activesubscription_try_recv(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_COMPLETE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_COMPLETE
+uint16_t uniffi_cdk_ffi_checksum_method_tokenurdecoder_complete(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_FRAGMENT_COUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_FRAGMENT_COUNT
+uint16_t uniffi_cdk_ffi_checksum_method_tokenurdecoder_fragment_count(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_RECEIVE
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_RECEIVE
+uint16_t uniffi_cdk_ffi_checksum_method_tokenurdecoder_receive(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_RESOLVED_FRAGMENT_COUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_RESOLVED_FRAGMENT_COUNT
+uint16_t uniffi_cdk_ffi_checksum_method_tokenurdecoder_resolved_fragment_count(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_TOKEN
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_TOKEN
+uint16_t uniffi_cdk_ffi_checksum_method_tokenurdecoder_token(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_CURRENT_INDEX
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_CURRENT_INDEX
+uint16_t uniffi_cdk_ffi_checksum_method_tokenurencoder_current_index(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_FRAGMENT_COUNT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_FRAGMENT_COUNT
+uint16_t uniffi_cdk_ffi_checksum_method_tokenurencoder_fragment_count(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_IS_SINGLE_FRAGMENT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_IS_SINGLE_FRAGMENT
+uint16_t uniffi_cdk_ffi_checksum_method_tokenurencoder_is_single_fragment(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_NEXT_PART
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_NEXT_PART
+uint16_t uniffi_cdk_ffi_checksum_method_tokenurencoder_next_part(void
     
 );
 #endif
@@ -4275,72 +5192,6 @@ uint16_t uniffi_cdk_ffi_checksum_method_preparedmelt_total_fee_with_swap(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_CANCEL
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_CANCEL
-uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_cancel(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_CONFIRM
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_CONFIRM
-uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_confirm(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_INPUT_FEE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_INPUT_FEE
-uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_input_fee(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_METHOD
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_METHOD
-uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_METHOD_FEE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_METHOD_FEE
-uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method_fee(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_MINT_URL
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_MINT_URL
-uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_mint_url(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_OPERATION_ID
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_OPERATION_ID
-uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_operation_id(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_PAYMENT_AMOUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_PAYMENT_AMOUNT
-uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_payment_amount(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_REQUESTED_AMOUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_REQUESTED_AMOUNT
-uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_requested_amount(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_TOTAL_AMOUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_TOTAL_AMOUNT
-uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_total_amount(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_UNIT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDPAYMENTREQUEST_UNIT
-uint16_t uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_unit(void
-    
-);
-#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDSEND_AMOUNT
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDSEND_AMOUNT
 uint16_t uniffi_cdk_ffi_checksum_method_preparedsend_amount(void
@@ -4374,144 +5225,6 @@ uint16_t uniffi_cdk_ffi_checksum_method_preparedsend_operation_id(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDSEND_PROOFS
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_PREPAREDSEND_PROOFS
 uint16_t uniffi_cdk_ffi_checksum_method_preparedsend_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_ENCODE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_ENCODE
-uint16_t uniffi_cdk_ffi_checksum_method_token_encode(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_HTLC_HASHES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_HTLC_HASHES
-uint16_t uniffi_cdk_ffi_checksum_method_token_htlc_hashes(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_LOCKTIMES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_LOCKTIMES
-uint16_t uniffi_cdk_ffi_checksum_method_token_locktimes(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_MEMO
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_MEMO
-uint16_t uniffi_cdk_ffi_checksum_method_token_memo(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_MINT_URL
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_MINT_URL
-uint16_t uniffi_cdk_ffi_checksum_method_token_mint_url(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_P2PK_PUBKEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_P2PK_PUBKEYS
-uint16_t uniffi_cdk_ffi_checksum_method_token_p2pk_pubkeys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_P2PK_REFUND_PUBKEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_P2PK_REFUND_PUBKEYS
-uint16_t uniffi_cdk_ffi_checksum_method_token_p2pk_refund_pubkeys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_PROOFS
-uint16_t uniffi_cdk_ffi_checksum_method_token_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_PROOFS_SIMPLE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_PROOFS_SIMPLE
-uint16_t uniffi_cdk_ffi_checksum_method_token_proofs_simple(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_SPENDING_CONDITIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_SPENDING_CONDITIONS
-uint16_t uniffi_cdk_ffi_checksum_method_token_spending_conditions(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_TO_RAW_BYTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_TO_RAW_BYTES
-uint16_t uniffi_cdk_ffi_checksum_method_token_to_raw_bytes(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_UNIT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_UNIT
-uint16_t uniffi_cdk_ffi_checksum_method_token_unit(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_UR_ENCODER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_UR_ENCODER
-uint16_t uniffi_cdk_ffi_checksum_method_token_ur_encoder(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_VALUE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKEN_VALUE
-uint16_t uniffi_cdk_ffi_checksum_method_token_value(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_COMPLETE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_COMPLETE
-uint16_t uniffi_cdk_ffi_checksum_method_tokenurdecoder_complete(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_FRAGMENT_COUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_FRAGMENT_COUNT
-uint16_t uniffi_cdk_ffi_checksum_method_tokenurdecoder_fragment_count(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_RECEIVE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_RECEIVE
-uint16_t uniffi_cdk_ffi_checksum_method_tokenurdecoder_receive(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_RESOLVED_FRAGMENT_COUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_RESOLVED_FRAGMENT_COUNT
-uint16_t uniffi_cdk_ffi_checksum_method_tokenurdecoder_resolved_fragment_count(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_TOKEN
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURDECODER_TOKEN
-uint16_t uniffi_cdk_ffi_checksum_method_tokenurdecoder_token(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_CURRENT_INDEX
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_CURRENT_INDEX
-uint16_t uniffi_cdk_ffi_checksum_method_tokenurencoder_current_index(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_FRAGMENT_COUNT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_FRAGMENT_COUNT
-uint16_t uniffi_cdk_ffi_checksum_method_tokenurencoder_fragment_count(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_IS_SINGLE_FRAGMENT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_IS_SINGLE_FRAGMENT
-uint16_t uniffi_cdk_ffi_checksum_method_tokenurencoder_is_single_fragment(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_NEXT_PART
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_TOKENURENCODER_NEXT_PART
-uint16_t uniffi_cdk_ffi_checksum_method_tokenurencoder_next_part(void
     
 );
 #endif
@@ -4779,9 +5492,21 @@ uint16_t uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_PROOFS_WITH_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_PROOFS_WITH_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs_with_options(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_TOKEN
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_TOKEN
 uint16_t uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_TOKEN_WITH_OPTIONS
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLET_PREPARE_MELT_TOKEN_WITH_OPTIONS
+uint16_t uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token_with_options(void
     
 );
 #endif
@@ -4935,315 +5660,15 @@ uint16_t uniffi_cdk_ffi_checksum_method_wallet_verify_token_dleq(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINTS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINTS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_mints(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_KEYSETS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_KEYSETS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_keysets(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_KEYSET_BY_ID
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_KEYSET_BY_ID
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_keyset_by_id(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MINT_QUOTES
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_quotes(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_UNISSUED_MINT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_UNISSUED_MINT_QUOTES
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_unissued_mint_quotes(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MELT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_MELT_QUOTES
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_melt_quotes(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_KEYS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_keys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_PROOFS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_PROOFS_BY_YS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_PROOFS_BY_YS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_proofs_by_ys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_BALANCE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_BALANCE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_balance(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_TRANSACTION
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_transaction(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LIST_TRANSACTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LIST_TRANSACTIONS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_list_transactions(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_READ
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_READ
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_kv_read(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_LIST
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_LIST
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_kv_list(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_P2PK_KEY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_P2PK_KEY
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_p2pk_key(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_P2PK_KEY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_P2PK_KEY
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_p2pk_key(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LIST_P2PK_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LIST_P2PK_KEYS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_list_p2pk_keys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LATEST_P2PK
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_LATEST_P2PK
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_latest_p2pk(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_WRITE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_WRITE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_kv_write(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_REMOVE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_KV_REMOVE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_kv_remove(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_PROOFS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_update_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_PROOFS_STATE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_PROOFS_STATE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_update_proofs_state(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_TRANSACTION
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_transaction(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_TRANSACTION
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_remove_transaction(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_MINT_URL
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_MINT_URL
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_update_mint_url(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_INCREMENT_KEYSET_COUNTER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_INCREMENT_KEYSET_COUNTER
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_increment_keyset_counter(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_INCREMENT_DERIVATION_COUNTER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_INCREMENT_DERIVATION_COUNTER
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_increment_derivation_counter(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MINT
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT_KEYSETS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT_KEYSETS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_keysets(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_remove_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_KEYS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_keys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_REMOVE_KEYS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_remove_keys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_ADD_SAGA
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_add_saga(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_SAGA
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_saga(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_UPDATE_SAGA
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_update_saga(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_DELETE_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_DELETE_SAGA
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_delete_saga(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_INCOMPLETE_SAGAS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_INCOMPLETE_SAGAS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_incomplete_sagas(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_PROOFS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_PROOFS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_release_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_RESERVED_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_GET_RESERVED_PROOFS
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_get_reserved_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_release_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RESERVE_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_mint_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETDATABASE_RELEASE_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletdatabase_release_mint_quote(void
-    
-);
-#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_BACKUP_MINTS
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_BACKUP_MINTS
 uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_backup_mints(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_CREATE_REQUEST
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_CREATE_REQUEST
+uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_create_request(void
     
 );
 #endif
@@ -5268,6 +5693,12 @@ uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_flush_rate_limits(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_GET_BALANCES
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_GET_BALANCES
 uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_get_balances(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_GET_BALANCES_FOR_UNIT
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETREPOSITORY_GET_BALANCES_FOR_UNIT
+uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_get_balances_for_unit(void
     
 );
 #endif
@@ -5343,312 +5774,6 @@ uint16_t uniffi_cdk_ffi_checksum_method_walletrepository_set_rate_limit(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_KEYS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_keys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT_KEYSETS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT_KEYSETS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint_keysets(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_P2PK_KEY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_P2PK_KEY
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_p2pk_key(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_SAGA
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_saga(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_ADD_TRANSACTION
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_transaction(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_DELETE_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_DELETE_SAGA
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_delete_saga(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_BALANCE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_BALANCE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_balance(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_INCOMPLETE_SAGAS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_INCOMPLETE_SAGAS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_incomplete_sagas(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_KEYS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_keys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_KEYSET_BY_ID
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_KEYSET_BY_ID
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_keyset_by_id(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MELT_QUOTES
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_melt_quotes(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_KEYSETS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_KEYSETS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_keysets(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINT_QUOTES
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_quotes(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINTS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_MINTS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mints(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_P2PK_KEY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_P2PK_KEY
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_p2pk_key(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_PROOFS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_PROOFS_BY_YS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_PROOFS_BY_YS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_proofs_by_ys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_RESERVED_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_RESERVED_PROOFS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_reserved_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_SAGA
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_saga(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_TRANSACTION
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_transaction(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_UNISSUED_MINT_QUOTES
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_GET_UNISSUED_MINT_QUOTES
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_unissued_mint_quotes(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_INCREMENT_DERIVATION_COUNTER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_INCREMENT_DERIVATION_COUNTER
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_increment_derivation_counter(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_INCREMENT_KEYSET_COUNTER
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_INCREMENT_KEYSET_COUNTER
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_increment_keyset_counter(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_LIST
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_LIST
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_list(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_READ
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_READ
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_read(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_REMOVE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_REMOVE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_remove(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_WRITE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_KV_WRITE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_write(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LATEST_P2PK
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LATEST_P2PK
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_latest_p2pk(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LIST_P2PK_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LIST_P2PK_KEYS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_list_p2pk_keys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LIST_TRANSACTIONS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_LIST_TRANSACTIONS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_list_transactions(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_mint_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RELEASE_PROOFS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_KEYS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_KEYS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_keys(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_mint(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_mint_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_TRANSACTION
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_REMOVE_TRANSACTION
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_transaction(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_MELT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_melt_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_MINT_QUOTE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_MINT_QUOTE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_mint_quote(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_RESERVE_PROOFS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_MINT_URL
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_MINT_URL
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_mint_url(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_proofs(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS_STATE
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_PROOFS_STATE
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_proofs_state(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_SAGA
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_METHOD_WALLETSQLITEDATABASE_UPDATE_SAGA
-uint16_t uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_saga(void
-    
-);
-#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_NOSTRINBOX_NEW
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_NOSTRINBOX_NEW
 uint16_t uniffi_cdk_ffi_checksum_constructor_nostrinbox_new(void
@@ -5673,15 +5798,15 @@ uint16_t uniffi_cdk_ffi_checksum_constructor_nwcservice_restore(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_PAYMENTREQUEST_FROM_STRING
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_PAYMENTREQUEST_FROM_STRING
-uint16_t uniffi_cdk_ffi_checksum_constructor_paymentrequest_from_string(void
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW
+uint16_t uniffi_cdk_ffi_checksum_constructor_walletsqlitedatabase_new(void
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_PAYMENTREQUESTPAYLOAD_FROM_STRING
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_PAYMENTREQUESTPAYLOAD_FROM_STRING
-uint16_t uniffi_cdk_ffi_checksum_constructor_paymentrequestpayload_from_string(void
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW_IN_MEMORY
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW_IN_MEMORY
+uint16_t uniffi_cdk_ffi_checksum_constructor_walletsqlitedatabase_new_in_memory(void
     
 );
 #endif
@@ -5700,6 +5825,18 @@ uint16_t uniffi_cdk_ffi_checksum_constructor_token_from_raw_bytes(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_TOKEN_FROM_STRING
 #define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_TOKEN_FROM_STRING
 uint16_t uniffi_cdk_ffi_checksum_constructor_token_from_string(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_PAYMENTREQUEST_FROM_STRING
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_PAYMENTREQUEST_FROM_STRING
+uint16_t uniffi_cdk_ffi_checksum_constructor_paymentrequest_from_string(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_PAYMENTREQUESTPAYLOAD_FROM_STRING
+#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_PAYMENTREQUESTPAYLOAD_FROM_STRING
+uint16_t uniffi_cdk_ffi_checksum_constructor_paymentrequestpayload_from_string(void
     
 );
 #endif
@@ -5733,18 +5870,6 @@ uint16_t uniffi_cdk_ffi_checksum_constructor_walletrepository_new_with_proxy(voi
     
 );
 #endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW
-uint16_t uniffi_cdk_ffi_checksum_constructor_walletsqlitedatabase_new(void
-    
-);
-#endif
-#ifndef UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW_IN_MEMORY
-#define UNIFFI_FFIDEF_UNIFFI_CDK_FFI_CHECKSUM_CONSTRUCTOR_WALLETSQLITEDATABASE_NEW_IN_MEMORY
-uint16_t uniffi_cdk_ffi_checksum_constructor_walletsqlitedatabase_new_in_memory(void
-    
-);
-#endif
 #ifndef UNIFFI_FFIDEF_FFI_CDK_FFI_UNIFFI_CONTRACT_VERSION
 #define UNIFFI_FFIDEF_FFI_CDK_FFI_UNIFFI_CONTRACT_VERSION
 uint32_t ffi_cdk_ffi_uniffi_contract_version(void
@@ -5752,62 +5877,63 @@ uint32_t ffi_cdk_ffi_uniffi_contract_version(void
 );
 #endif
 
- void cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerMethod0(uint64_t uniffi_handle, RustBuffer event, void* uniffi_out_return, RustCallStatus* callStatus );
- void cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerFree(uint64_t handle);
-uint64_t cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerClone(uint64_t handle);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod0(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod1(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod2(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod3(uint64_t uniffi_handle, RustBuffer keyset_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod4(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod5(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod6(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod7(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod8(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod9(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod10(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer unit, RustBuffer state, RustBuffer spending_conditions, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod11(uint64_t uniffi_handle, RustBuffer ys, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod12(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer unit, RustBuffer state, UniffiForeignFutureCompleteU64 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod13(uint64_t uniffi_handle, RustBuffer transaction_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod14(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer direction, RustBuffer unit, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod15(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod16(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod17(uint64_t uniffi_handle, RustBuffer pubkey, RustBuffer derivation_path, uint32_t derivation_index, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod18(uint64_t uniffi_handle, RustBuffer pubkey, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod19(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod20(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod21(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, RustBuffer value, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod22(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod23(uint64_t uniffi_handle, RustBuffer added, RustBuffer removed_ys, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod24(uint64_t uniffi_handle, RustBuffer ys, RustBuffer state, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod25(uint64_t uniffi_handle, RustBuffer transaction, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod26(uint64_t uniffi_handle, RustBuffer transaction_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod27(uint64_t uniffi_handle, RustBuffer old_mint_url, RustBuffer new_mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod28(uint64_t uniffi_handle, RustBuffer keyset_id, uint32_t count, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29(uint64_t uniffi_handle, RustBuffer namespace, uint32_t count, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37(uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44(uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
- void cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseFree(uint64_t handle);
-uint64_t cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseClone(uint64_t handle);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod0(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod1(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod2(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod3(uint64_t uniffi_handle, RustBuffer keyset_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod4(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod5(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod6(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod7(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod8(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod9(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod10(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer unit, RustBuffer state, RustBuffer spending_conditions, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod11(uint64_t uniffi_handle, RustBuffer ys, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod12(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer unit, RustBuffer state, UniffiForeignFutureCompleteU64 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod13(uint64_t uniffi_handle, RustBuffer transaction_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod14(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer direction, RustBuffer unit, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod15(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod16(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod17(uint64_t uniffi_handle, RustBuffer pubkey, RustBuffer derivation_path, uint32_t derivation_index, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod18(uint64_t uniffi_handle, RustBuffer pubkey, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod19(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod20(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod21(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, RustBuffer value, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod22(uint64_t uniffi_handle, RustBuffer primary_namespace, RustBuffer secondary_namespace, RustBuffer key, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod23(uint64_t uniffi_handle, RustBuffer added, RustBuffer removed_ys, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod24(uint64_t uniffi_handle, RustBuffer ys, RustBuffer state, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod25(uint64_t uniffi_handle, RustBuffer transaction, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod26(uint64_t uniffi_handle, RustBuffer transaction_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod27(uint64_t uniffi_handle, RustBuffer old_mint_url, RustBuffer new_mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod28(uint64_t uniffi_handle, RustBuffer keyset_id, uint32_t count, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29(uint64_t uniffi_handle, RustBuffer namespace, uint32_t count, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30(uint64_t uniffi_handle, RustBuffer namespace, uint32_t minimum_index, UniffiForeignFutureCompleteU32 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer mint_info, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32(uint64_t uniffi_handle, RustBuffer mint_url, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33(uint64_t uniffi_handle, RustBuffer mint_url, RustBuffer keysets, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36(uint64_t uniffi_handle, RustBuffer quote, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37(uint64_t uniffi_handle, RustBuffer quote_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38(uint64_t uniffi_handle, RustBuffer keyset, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42(uint64_t uniffi_handle, RustBuffer saga_json, UniffiForeignFutureCompleteI8 uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43(uint64_t uniffi_handle, RustBuffer id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44(uint64_t uniffi_handle, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45(uint64_t uniffi_handle, RustBuffer ys, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50(uint64_t uniffi_handle, RustBuffer quote_id, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod51(uint64_t uniffi_handle, RustBuffer operation_id, UniffiForeignFutureCompleteVoid uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
+ void cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseFree(uint64_t handle);
+uint64_t cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseClone(uint64_t handle);
+ void cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerMethod0(uint64_t uniffi_handle, RustBuffer event, void* uniffi_out_return, RustCallStatus* callStatus );
+ void cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerFree(uint64_t handle);
+uint64_t cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerClone(uint64_t handle);
 
 void cdkffi_uniffiFutureContinuationCallback(uint64_t, int8_t);
 void cdkffi_uniffiFreeGorutine(uint64_t);
