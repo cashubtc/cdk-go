@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"math"
+	"reflect"
 	"runtime"
 	"runtime/cgo"
 	"sync"
@@ -378,16 +379,34 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_create_bip321_uri()
 		})
-		if checksum != 2479 {
+		if checksum != 25941 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_create_bip321_uri: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_parse_bip321_payment_instruction()
+		})
+		if checksum != 20547 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_parse_bip321_payment_instruction: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_resolve_bip353_payment_instruction()
+		})
+		if checksum != 28559 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_resolve_bip353_payment_instruction: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_create_wallet_db()
 		})
-		if checksum != 38981 {
+		if checksum != 40352 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_create_wallet_db: UniFFI API checksum mismatch")
 		}
@@ -396,385 +415,25 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_custom_wallet_store()
 		})
-		if checksum != 34973 {
+		if checksum != 43812 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_custom_wallet_store: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_auth_proof()
+			return C.uniffi_cdk_ffi_checksum_func_sqlite_wallet_store()
 		})
-		if checksum != 22357 {
+		if checksum != 39131 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_auth_proof: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_conditions()
-		})
-		if checksum != 18453 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_conditions: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_contact_info()
-		})
-		if checksum != 40231 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_contact_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_create_request_params()
-		})
-		if checksum != 8102 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_create_request_params: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_invoice()
-		})
-		if checksum != 20311 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_invoice: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_key_set()
-		})
-		if checksum != 64139 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_key_set: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_key_set_info()
-		})
-		if checksum != 26774 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_key_set_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_keys()
-		})
-		if checksum != 38114 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_keys: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_melt_quote()
-		})
-		if checksum != 31843 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_melt_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_mint_info()
-		})
-		if checksum != 4255 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_mint_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_mint_quote()
-		})
-		if checksum != 12595 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_mint_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_mint_version()
-		})
-		if checksum != 54734 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_mint_version: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_nuts()
-		})
-		if checksum != 23702 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_nuts: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_payment_request()
-		})
-		if checksum != 36715 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_payment_request: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_proof_info()
-		})
-		if checksum != 19899 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_proof_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_proof_state_update()
-		})
-		if checksum != 25192 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_proof_state_update: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_receive_options()
-		})
-		if checksum != 46457 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_receive_options: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_send_memo()
-		})
-		if checksum != 6016 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_send_memo: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_send_options()
-		})
-		if checksum != 43827 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_send_options: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_subscribe_params()
-		})
-		if checksum != 6793 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_subscribe_params: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_decode_transaction()
-		})
-		if checksum != 48687 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_transaction: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_auth_proof()
-		})
-		if checksum != 15755 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_auth_proof: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_conditions()
-		})
-		if checksum != 48516 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_conditions: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_contact_info()
-		})
-		if checksum != 44629 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_contact_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_create_request_params()
-		})
-		if checksum != 21001 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_create_request_params: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_key_set()
-		})
-		if checksum != 10879 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_key_set: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_key_set_info()
-		})
-		if checksum != 18895 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_key_set_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_keys()
-		})
-		if checksum != 20045 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_keys: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_melt_quote()
-		})
-		if checksum != 25080 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_melt_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_mint_info()
-		})
-		if checksum != 31825 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_mint_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_mint_quote()
-		})
-		if checksum != 52375 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_mint_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_mint_version()
-		})
-		if checksum != 3369 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_mint_version: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_nuts()
-		})
-		if checksum != 30942 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_nuts: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_proof_info()
-		})
-		if checksum != 32664 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_proof_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_proof_state_update()
-		})
-		if checksum != 62126 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_proof_state_update: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_receive_options()
-		})
-		if checksum != 34534 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_receive_options: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_send_memo()
-		})
-		if checksum != 10559 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_send_memo: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_send_options()
-		})
-		if checksum != 12512 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_send_options: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_subscribe_params()
-		})
-		if checksum != 58897 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_subscribe_params: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_encode_transaction()
-		})
-		if checksum != 38295 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_transaction: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_generate_mnemonic()
-		})
-		if checksum != 17512 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_generate_mnemonic: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_sqlite_wallet_store: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_init_default_logging()
 		})
-		if checksum != 4192 {
+		if checksum != 39827 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_init_default_logging: UniFFI API checksum mismatch")
 		}
@@ -783,52 +442,16 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_init_logging()
 		})
-		if checksum != 13465 {
+		if checksum != 25106 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_init_logging: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_mint_quote_amount_mintable()
-		})
-		if checksum != 6913 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_mint_quote_amount_mintable: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_mint_quote_is_expired()
-		})
-		if checksum != 6685 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_mint_quote_is_expired: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_mint_quote_total_amount()
-		})
-		if checksum != 34269 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_mint_quote_total_amount: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_mnemonic_to_entropy()
-		})
-		if checksum != 58572 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_mnemonic_to_entropy: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_nip44_decrypt()
 		})
-		if checksum != 39962 {
+		if checksum != 47355 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_nip44_decrypt: UniFFI API checksum mismatch")
 		}
@@ -837,7 +460,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_nip44_encrypt()
 		})
-		if checksum != 485 {
+		if checksum != 5580 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_nip44_encrypt: UniFFI API checksum mismatch")
 		}
@@ -846,7 +469,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_nostr_generate_secret_key()
 		})
-		if checksum != 13275 {
+		if checksum != 32666 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_nostr_generate_secret_key: UniFFI API checksum mismatch")
 		}
@@ -855,7 +478,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_nostr_get_pubkey()
 		})
-		if checksum != 3969 {
+		if checksum != 27124 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_nostr_get_pubkey: UniFFI API checksum mismatch")
 		}
@@ -864,7 +487,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_npubcash_derive_secret_key_from_seed()
 		})
-		if checksum != 6473 {
+		if checksum != 6397 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_npubcash_derive_secret_key_from_seed: UniFFI API checksum mismatch")
 		}
@@ -873,7 +496,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_npubcash_get_pubkey()
 		})
-		if checksum != 28438 {
+		if checksum != 40886 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_npubcash_get_pubkey: UniFFI API checksum mismatch")
 		}
@@ -882,7 +505,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_npubcash_quote_to_mint_quote()
 		})
-		if checksum != 58675 {
+		if checksum != 12813 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_npubcash_quote_to_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -891,7 +514,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_nwc_derive_service_secret_key_from_seed()
 		})
-		if checksum != 58335 {
+		if checksum != 60394 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_nwc_derive_service_secret_key_from_seed: UniFFI API checksum mismatch")
 		}
@@ -900,25 +523,241 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_nwc_get_pubkey()
 		})
-		if checksum != 3708 {
+		if checksum != 31806 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_nwc_get_pubkey: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_parse_bip321_payment_instruction()
+			return C.uniffi_cdk_ffi_checksum_func_decode_invoice()
 		})
-		if checksum != 49418 {
+		if checksum != 40194 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_parse_bip321_payment_instruction: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_invoice: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_verify_bolt11_preimage()
+		})
+		if checksum != 64480 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_verify_bolt11_preimage: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_key_set()
+		})
+		if checksum != 8219 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_key_set: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_key_set_info()
+		})
+		if checksum != 49812 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_key_set_info: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_keys()
+		})
+		if checksum != 37019 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_keys: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_key_set()
+		})
+		if checksum != 15571 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_key_set: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_key_set_info()
+		})
+		if checksum != 14439 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_key_set_info: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_keys()
+		})
+		if checksum != 6432 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_keys: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_contact_info()
+		})
+		if checksum != 33670 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_contact_info: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_mint_info()
+		})
+		if checksum != 51024 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_mint_info: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_mint_version()
+		})
+		if checksum != 15914 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_mint_version: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_nuts()
+		})
+		if checksum != 31153 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_nuts: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_contact_info()
+		})
+		if checksum != 34801 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_contact_info: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_mint_info()
+		})
+		if checksum != 33423 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_mint_info: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_mint_version()
+		})
+		if checksum != 12354 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_mint_version: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_nuts()
+		})
+		if checksum != 15584 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_nuts: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_create_request_params()
+		})
+		if checksum != 23117 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_create_request_params: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_payment_request()
+		})
+		if checksum != 25012 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_payment_request: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_create_request_params()
+		})
+		if checksum != 43855 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_create_request_params: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_conditions()
+		})
+		if checksum != 3254 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_conditions: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_proof_info()
+		})
+		if checksum != 48053 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_proof_info: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_proof_state_update()
+		})
+		if checksum != 31838 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_proof_state_update: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_conditions()
+		})
+		if checksum != 31320 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_conditions: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_proof_info()
+		})
+		if checksum != 26745 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_proof_info: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_proof_state_update()
+		})
+		if checksum != 6403 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_proof_state_update: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_proof_has_dleq()
 		})
-		if checksum != 56072 {
+		if checksum != 40193 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_proof_has_dleq: UniFFI API checksum mismatch")
 		}
@@ -927,7 +766,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_proof_is_active()
 		})
-		if checksum != 26064 {
+		if checksum != 52775 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_proof_is_active: UniFFI API checksum mismatch")
 		}
@@ -936,7 +775,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_proof_sign_p2pk()
 		})
-		if checksum != 61649 {
+		if checksum != 24644 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_proof_sign_p2pk: UniFFI API checksum mismatch")
 		}
@@ -945,7 +784,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_proof_verify_dleq()
 		})
-		if checksum != 1267 {
+		if checksum != 53134 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_proof_verify_dleq: UniFFI API checksum mismatch")
 		}
@@ -954,7 +793,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_proof_verify_htlc()
 		})
-		if checksum != 24106 {
+		if checksum != 62904 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_proof_verify_htlc: UniFFI API checksum mismatch")
 		}
@@ -963,7 +802,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_proof_y()
 		})
-		if checksum != 55958 {
+		if checksum != 10235 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_proof_y: UniFFI API checksum mismatch")
 		}
@@ -972,1564 +811,232 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_proofs_total_amount()
 		})
-		if checksum != 58202 {
+		if checksum != 17477 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_proofs_total_amount: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_resolve_bip353_payment_instruction()
+			return C.uniffi_cdk_ffi_checksum_func_decode_melt_quote()
 		})
-		if checksum != 39566 {
+		if checksum != 12859 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_resolve_bip353_payment_instruction: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_melt_quote: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_func_sqlite_wallet_store()
+			return C.uniffi_cdk_ffi_checksum_func_decode_mint_quote()
 		})
-		if checksum != 59270 {
+		if checksum != 40369 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_sqlite_wallet_store: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_mint_quote: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_melt_quote()
+		})
+		if checksum != 24858 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_melt_quote: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_mint_quote()
+		})
+		if checksum != 22608 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_mint_quote: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_mint_quote_amount_mintable()
+		})
+		if checksum != 29355 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_mint_quote_amount_mintable: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_mint_quote_is_expired()
+		})
+		if checksum != 3058 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_mint_quote_is_expired: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_mint_quote_total_amount()
+		})
+		if checksum != 10957 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_mint_quote_total_amount: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_subscribe_params()
+		})
+		if checksum != 44029 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_subscribe_params: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_subscribe_params()
+		})
+		if checksum != 53842 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_subscribe_params: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_auth_proof()
+		})
+		if checksum != 17865 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_auth_proof: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_decode_transaction()
+		})
+		if checksum != 8251 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_transaction: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_auth_proof()
+		})
+		if checksum != 46526 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_auth_proof: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_func_encode_transaction()
+		})
+		if checksum != 6703 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_transaction: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_func_transaction_matches_conditions()
 		})
-		if checksum != 45503 {
+		if checksum != 46645 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_transaction_matches_conditions: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_activesubscription_id()
+			return C.uniffi_cdk_ffi_checksum_func_decode_melt_prepare_options()
 		})
-		if checksum != 53295 {
+		if checksum != 6273 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_activesubscription_id: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_melt_prepare_options: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_activesubscription_recv()
+			return C.uniffi_cdk_ffi_checksum_func_decode_receive_options()
 		})
-		if checksum != 1020 {
+		if checksum != 19865 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_activesubscription_recv: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_receive_options: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_activesubscription_try_recv()
+			return C.uniffi_cdk_ffi_checksum_func_decode_send_memo()
 		})
-		if checksum != 39356 {
+		if checksum != 15491 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_activesubscription_try_recv: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_send_memo: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nostrinbox_pubkey()
+			return C.uniffi_cdk_ffi_checksum_func_decode_send_options()
 		})
-		if checksum != 9918 {
+		if checksum != 1790 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrinbox_pubkey: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_decode_send_options: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nostrinbox_start()
+			return C.uniffi_cdk_ffi_checksum_func_encode_melt_prepare_options()
 		})
-		if checksum != 36353 {
+		if checksum != 26166 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrinbox_start: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_melt_prepare_options: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nostrinbox_stop()
+			return C.uniffi_cdk_ffi_checksum_func_encode_receive_options()
 		})
-		if checksum != 16312 {
+		if checksum != 50937 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrinbox_stop: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_receive_options: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nostrinboxlistener_on_event()
+			return C.uniffi_cdk_ffi_checksum_func_encode_send_memo()
 		})
-		if checksum != 50983 {
+		if checksum != 56215 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrinboxlistener_on_event: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_send_memo: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mint_preferred()
+			return C.uniffi_cdk_ffi_checksum_func_encode_send_options()
 		})
-		if checksum != 11066 {
+		if checksum != 32096 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mint_preferred: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_encode_send_options: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mints()
+			return C.uniffi_cdk_ffi_checksum_func_generate_mnemonic()
 		})
-		if checksum != 4177 {
+		if checksum != 17789 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mints: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_generate_mnemonic: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nostrwaitinfo_pubkey()
+			return C.uniffi_cdk_ffi_checksum_func_mnemonic_to_entropy()
 		})
-		if checksum != 8372 {
+		if checksum != 13614 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrwaitinfo_pubkey: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nostrwaitinfo_relays()
-		})
-		if checksum != 40910 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrwaitinfo_relays: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_npubcashclient_get_missing_quotes()
-		})
-		if checksum != 31413 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_npubcashclient_get_missing_quotes: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_npubcashclient_get_quotes()
-		})
-		if checksum != 64169 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_npubcashclient_get_quotes: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_npubcashclient_get_user_info()
-		})
-		if checksum != 31487 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_npubcashclient_get_user_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_npubcashclient_set_mint_url()
-		})
-		if checksum != 8738 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_npubcashclient_set_mint_url: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_npubcashclient_set_quote_locking()
-		})
-		if checksum != 61660 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_npubcashclient_set_quote_locking: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nwcservice_client_pubkey()
-		})
-		if checksum != 1577 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_client_pubkey: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nwcservice_connection_uri()
-		})
-		if checksum != 23241 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_connection_uri: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nwcservice_is_running()
-		})
-		if checksum != 55514 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_is_running: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nwcservice_service_pubkey()
-		})
-		if checksum != 21181 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_service_pubkey: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nwcservice_start()
-		})
-		if checksum != 29349 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_start: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_nwcservice_stop()
-		})
-		if checksum != 4827 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_stop: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_amount()
-		})
-		if checksum != 17196 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_amount: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_description()
-		})
-		if checksum != 30652 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_description: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_mint_preferred()
-		})
-		if checksum != 18301 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_mint_preferred: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_mints()
-		})
-		if checksum != 17730 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_mints: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_payment_id()
-		})
-		if checksum != 12834 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_payment_id: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_single_use()
-		})
-		if checksum != 17480 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_single_use: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_supported_methods()
-		})
-		if checksum != 2914 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_supported_methods: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_to_bech32_string()
-		})
-		if checksum != 10557 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_to_bech32_string: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_to_bip321()
-		})
-		if checksum != 42766 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_to_bip321: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_to_string_encoded()
-		})
-		if checksum != 63792 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_to_string_encoded: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_transports()
-		})
-		if checksum != 60834 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_transports: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_unit()
-		})
-		if checksum != 31184 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_unit: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequestpayload_id()
-		})
-		if checksum != 27515 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequestpayload_id: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequestpayload_memo()
-		})
-		if checksum != 56685 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequestpayload_memo: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequestpayload_mint()
-		})
-		if checksum != 42962 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequestpayload_mint: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequestpayload_proofs()
-		})
-		if checksum != 56354 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequestpayload_proofs: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_paymentrequestpayload_unit()
-		})
-		if checksum != 9118 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequestpayload_unit: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_pendingmelt_operation_id()
-		})
-		if checksum != 42211 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_pendingmelt_operation_id: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_pendingmelt_quote_id()
-		})
-		if checksum != 57764 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_pendingmelt_quote_id: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_pendingmelt_wait()
-		})
-		if checksum != 38621 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_pendingmelt_wait: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_amount()
-		})
-		if checksum != 25790 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_amount: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_cancel()
-		})
-		if checksum != 14185 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_cancel: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_change_amount_without_swap()
-		})
-		if checksum != 59536 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_change_amount_without_swap: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_confirm()
-		})
-		if checksum != 44853 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_confirm: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_confirm_prefer_async()
-		})
-		if checksum != 50879 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_confirm_prefer_async: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_confirm_with_options()
-		})
-		if checksum != 32808 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_confirm_with_options: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_fee_reserve()
-		})
-		if checksum != 24820 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_fee_reserve: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_fee_savings_without_swap()
-		})
-		if checksum != 13657 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_fee_savings_without_swap: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_input_fee()
-		})
-		if checksum != 22331 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_input_fee: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_input_fee_without_swap()
-		})
-		if checksum != 59303 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_input_fee_without_swap: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_operation_id()
-		})
-		if checksum != 52002 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_operation_id: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_proofs()
-		})
-		if checksum != 22010 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_proofs: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_quote_id()
-		})
-		if checksum != 54442 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_quote_id: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_requires_swap()
-		})
-		if checksum != 26720 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_requires_swap: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_swap_fee()
-		})
-		if checksum != 15287 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_swap_fee: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_total_fee()
-		})
-		if checksum != 37542 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_total_fee: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_total_fee_with_swap()
-		})
-		if checksum != 44787 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_total_fee_with_swap: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_cancel()
-		})
-		if checksum != 42398 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_cancel: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_confirm()
-		})
-		if checksum != 39918 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_confirm: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_input_fee()
-		})
-		if checksum != 29609 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_input_fee: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method()
-		})
-		if checksum != 560 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method_fee()
-		})
-		if checksum != 56458 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method_fee: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_mint_url()
-		})
-		if checksum != 40661 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_mint_url: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_operation_id()
-		})
-		if checksum != 27901 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_operation_id: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_payment_amount()
-		})
-		if checksum != 26016 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_payment_amount: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_requested_amount()
-		})
-		if checksum != 46200 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_requested_amount: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_total_amount()
-		})
-		if checksum != 63155 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_total_amount: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_unit()
-		})
-		if checksum != 44174 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_unit: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedsend_amount()
-		})
-		if checksum != 62180 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_amount: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedsend_cancel()
-		})
-		if checksum != 48000 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_cancel: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedsend_confirm()
-		})
-		if checksum != 5962 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_confirm: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedsend_fee()
-		})
-		if checksum != 37119 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_fee: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedsend_operation_id()
-		})
-		if checksum != 33181 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_operation_id: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_preparedsend_proofs()
-		})
-		if checksum != 87 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_proofs: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_encode()
-		})
-		if checksum != 53245 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_encode: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_htlc_hashes()
-		})
-		if checksum != 14335 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_htlc_hashes: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_locktimes()
-		})
-		if checksum != 44524 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_locktimes: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_memo()
-		})
-		if checksum != 28883 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_memo: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_mint_url()
-		})
-		if checksum != 16820 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_mint_url: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_p2pk_pubkeys()
-		})
-		if checksum != 56348 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_p2pk_pubkeys: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_p2pk_refund_pubkeys()
-		})
-		if checksum != 16072 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_p2pk_refund_pubkeys: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_proofs()
-		})
-		if checksum != 60002 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_proofs: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_proofs_simple()
-		})
-		if checksum != 23555 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_proofs_simple: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_spending_conditions()
-		})
-		if checksum != 55293 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_spending_conditions: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_to_raw_bytes()
-		})
-		if checksum != 25396 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_to_raw_bytes: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_unit()
-		})
-		if checksum != 55723 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_unit: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_ur_encoder()
-		})
-		if checksum != 54523 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_ur_encoder: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_token_value()
-		})
-		if checksum != 22223 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_value: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_tokenurdecoder_complete()
-		})
-		if checksum != 1656 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurdecoder_complete: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_tokenurdecoder_fragment_count()
-		})
-		if checksum != 46834 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurdecoder_fragment_count: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_tokenurdecoder_receive()
-		})
-		if checksum != 26404 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurdecoder_receive: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_tokenurdecoder_resolved_fragment_count()
-		})
-		if checksum != 50324 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurdecoder_resolved_fragment_count: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_tokenurdecoder_token()
-		})
-		if checksum != 34297 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurdecoder_token: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_tokenurencoder_current_index()
-		})
-		if checksum != 47175 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurencoder_current_index: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_tokenurencoder_fragment_count()
-		})
-		if checksum != 40473 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurencoder_fragment_count: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_tokenurencoder_is_single_fragment()
-		})
-		if checksum != 17184 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurencoder_is_single_fragment: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_tokenurencoder_next_part()
-		})
-		if checksum != 49133 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurencoder_next_part: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_active_keyset()
-		})
-		if checksum != 21888 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_active_keyset: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_calculate_fee()
-		})
-		if checksum != 1751 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_calculate_fee: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_check_all_pending_proofs()
-		})
-		if checksum != 29982 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_all_pending_proofs: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_check_melt_quote_status()
-		})
-		if checksum != 53868 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_melt_quote_status: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_check_mint_quote()
-		})
-		if checksum != 13747 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_mint_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_check_mint_quote_status()
-		})
-		if checksum != 47393 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_mint_quote_status: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_check_proofs_spent()
-		})
-		if checksum != 31942 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_proofs_spent: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_check_send_status()
-		})
-		if checksum != 48245 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_send_status: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_claim_npubcash_quotes()
-		})
-		if checksum != 50606 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_claim_npubcash_quotes: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_cross_mint_transfer_quote_max()
-		})
-		if checksum != 41141 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_cross_mint_transfer_quote_max: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_enable_npubcash()
-		})
-		if checksum != 16091 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_enable_npubcash: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_info()
-		})
-		if checksum != 41951 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_quote()
-		})
-		if checksum != 36215 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_quote_with_key_search()
-		})
-		if checksum != 7587 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_quote_with_key_search: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_finalize_pending_melts()
-		})
-		if checksum != 37779 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_finalize_pending_melts: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_flush_rate_limits()
-		})
-		if checksum != 8300 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_flush_rate_limits: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_get_keyset_count_fee()
-		})
-		if checksum != 4726 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_keyset_count_fee: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_and_amounts()
-		})
-		if checksum != 39483 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_and_amounts: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_and_amounts_by_id()
-		})
-		if checksum != 51885 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_and_amounts_by_id: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_by_id()
-		})
-		if checksum != 51180 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_by_id: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_get_npubcash_user_info()
-		})
-		if checksum != 28646 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_npubcash_user_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_get_pending_sends()
-		})
-		if checksum != 56442 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_pending_sends: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_get_proofs_by_states()
-		})
-		if checksum != 49189 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_proofs_by_states: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_get_proofs_for_transaction()
-		})
-		if checksum != 4480 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_proofs_for_transaction: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_get_transaction()
-		})
-		if checksum != 62811 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_transaction: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_get_unspent_auth_proofs()
-		})
-		if checksum != 31137 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_unspent_auth_proofs: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_is_rate_limited()
-		})
-		if checksum != 18806 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_is_rate_limited: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_keyset()
-		})
-		if checksum != 20245 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_keyset: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_keysets()
-		})
-		if checksum != 6059 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_keysets: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_list_transactions()
-		})
-		if checksum != 20673 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_list_transactions: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_load_mint_info()
-		})
-		if checksum != 12995 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_load_mint_info: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_melt_bip353_quote()
-		})
-		if checksum != 1058 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_melt_bip353_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_melt_human_readable()
-		})
-		if checksum != 32210 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_melt_human_readable: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_melt_human_readable_quote()
-		})
-		if checksum != 20299 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_melt_human_readable_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_melt_lightning_address_quote()
-		})
-		if checksum != 35934 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_melt_lightning_address_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_melt_quote()
-		})
-		if checksum != 14346 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_melt_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_mint()
-		})
-		if checksum != 15825 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_mint_blind_auth()
-		})
-		if checksum != 16547 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint_blind_auth: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_mint_quote()
-		})
-		if checksum != 4487 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_mint_unified()
-		})
-		if checksum != 41106 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint_unified: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_mint_unissued_quotes()
-		})
-		if checksum != 50549 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint_unissued_quotes: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_mint_url()
-		})
-		if checksum != 6804 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint_url: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_melt()
-		})
-		if checksum != 18573 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_melt: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs()
-		})
-		if checksum != 47387 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token()
-		})
-		if checksum != 3555 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_pay_request()
-		})
-		if checksum != 31967 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_pay_request: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_send()
-		})
-		if checksum != 18579 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_send: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_quote_onchain_melt_options()
-		})
-		if checksum != 54895 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_quote_onchain_melt_options: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_receive()
-		})
-		if checksum != 14004 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_receive: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_receive_proofs()
-		})
-		if checksum != 31628 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_receive_proofs: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_recover_incomplete_sagas()
-		})
-		if checksum != 619 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_recover_incomplete_sagas: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_refresh_access_token()
-		})
-		if checksum != 63251 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_refresh_access_token: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_restore()
-		})
-		if checksum != 15985 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_restore: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_restore_with_opts()
-		})
-		if checksum != 61743 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_restore_with_opts: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_revert_transaction()
-		})
-		if checksum != 31115 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_revert_transaction: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_revoke_send()
-		})
-		if checksum != 52137 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_revoke_send: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_select_onchain_melt_quote()
-		})
-		if checksum != 64446 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_select_onchain_melt_quote: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_set_cat()
-		})
-		if checksum != 29016 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_set_cat: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_set_metadata_cache_ttl()
-		})
-		if checksum != 24324 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_set_metadata_cache_ttl: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_set_rate_limit()
-		})
-		if checksum != 59693 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_set_rate_limit: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_set_refresh_token()
-		})
-		if checksum != 28616 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_set_refresh_token: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_subscribe()
-		})
-		if checksum != 18414 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_subscribe: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_subscribe_mint_quote_state()
-		})
-		if checksum != 33402 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_subscribe_mint_quote_state: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_swap()
-		})
-		if checksum != 45250 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_swap: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_sync_missing_npubcash_quotes()
-		})
-		if checksum != 17258 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_sync_missing_npubcash_quotes: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_total_balance()
-		})
-		if checksum != 37325 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_total_balance: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_total_pending_balance()
-		})
-		if checksum != 26959 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_total_pending_balance: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_total_reserved_balance()
-		})
-		if checksum != 65325 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_total_reserved_balance: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_unit()
-		})
-		if checksum != 33359 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_unit: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_wallet_verify_token_dleq()
-		})
-		if checksum != 53589 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_verify_token_dleq: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_func_mnemonic_to_entropy: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint()
 		})
-		if checksum != 55827 {
+		if checksum != 52124 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint: UniFFI API checksum mismatch")
 		}
@@ -2538,7 +1045,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_mints()
 		})
-		if checksum != 42422 {
+		if checksum != 34652 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_mints: UniFFI API checksum mismatch")
 		}
@@ -2547,7 +1054,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_keysets()
 		})
-		if checksum != 65074 {
+		if checksum != 19544 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_keysets: UniFFI API checksum mismatch")
 		}
@@ -2556,7 +1063,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_keyset_by_id()
 		})
-		if checksum != 48623 {
+		if checksum != 44752 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_keyset_by_id: UniFFI API checksum mismatch")
 		}
@@ -2565,7 +1072,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_quote()
 		})
-		if checksum != 27503 {
+		if checksum != 33200 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -2574,7 +1081,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_quotes()
 		})
-		if checksum != 1247 {
+		if checksum != 62651 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_mint_quotes: UniFFI API checksum mismatch")
 		}
@@ -2583,7 +1090,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_unissued_mint_quotes()
 		})
-		if checksum != 14181 {
+		if checksum != 45848 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_unissued_mint_quotes: UniFFI API checksum mismatch")
 		}
@@ -2592,7 +1099,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_melt_quote()
 		})
-		if checksum != 58705 {
+		if checksum != 40829 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -2601,7 +1108,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_melt_quotes()
 		})
-		if checksum != 27131 {
+		if checksum != 27396 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_melt_quotes: UniFFI API checksum mismatch")
 		}
@@ -2610,7 +1117,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_keys()
 		})
-		if checksum != 15412 {
+		if checksum != 36321 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_keys: UniFFI API checksum mismatch")
 		}
@@ -2619,7 +1126,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_proofs()
 		})
-		if checksum != 2478 {
+		if checksum != 34631 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_proofs: UniFFI API checksum mismatch")
 		}
@@ -2628,7 +1135,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_proofs_by_ys()
 		})
-		if checksum != 63784 {
+		if checksum != 20507 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_proofs_by_ys: UniFFI API checksum mismatch")
 		}
@@ -2637,7 +1144,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_balance()
 		})
-		if checksum != 34149 {
+		if checksum != 26913 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_balance: UniFFI API checksum mismatch")
 		}
@@ -2646,7 +1153,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_transaction()
 		})
-		if checksum != 56818 {
+		if checksum != 60310 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_transaction: UniFFI API checksum mismatch")
 		}
@@ -2655,7 +1162,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_list_transactions()
 		})
-		if checksum != 46759 {
+		if checksum != 758 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_list_transactions: UniFFI API checksum mismatch")
 		}
@@ -2664,7 +1171,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_kv_read()
 		})
-		if checksum != 55817 {
+		if checksum != 32757 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_kv_read: UniFFI API checksum mismatch")
 		}
@@ -2673,7 +1180,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_kv_list()
 		})
-		if checksum != 45446 {
+		if checksum != 48906 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_kv_list: UniFFI API checksum mismatch")
 		}
@@ -2682,7 +1189,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_p2pk_key()
 		})
-		if checksum != 6104 {
+		if checksum != 20248 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_p2pk_key: UniFFI API checksum mismatch")
 		}
@@ -2691,7 +1198,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_p2pk_key()
 		})
-		if checksum != 52967 {
+		if checksum != 33162 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_p2pk_key: UniFFI API checksum mismatch")
 		}
@@ -2700,7 +1207,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_list_p2pk_keys()
 		})
-		if checksum != 12612 {
+		if checksum != 18819 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_list_p2pk_keys: UniFFI API checksum mismatch")
 		}
@@ -2709,7 +1216,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_latest_p2pk()
 		})
-		if checksum != 20908 {
+		if checksum != 52579 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_latest_p2pk: UniFFI API checksum mismatch")
 		}
@@ -2718,7 +1225,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_kv_write()
 		})
-		if checksum != 49900 {
+		if checksum != 33148 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_kv_write: UniFFI API checksum mismatch")
 		}
@@ -2727,7 +1234,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_kv_remove()
 		})
-		if checksum != 41738 {
+		if checksum != 29285 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_kv_remove: UniFFI API checksum mismatch")
 		}
@@ -2736,7 +1243,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_update_proofs()
 		})
-		if checksum != 8968 {
+		if checksum != 45251 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_update_proofs: UniFFI API checksum mismatch")
 		}
@@ -2745,7 +1252,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_update_proofs_state()
 		})
-		if checksum != 36889 {
+		if checksum != 6288 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_update_proofs_state: UniFFI API checksum mismatch")
 		}
@@ -2754,7 +1261,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_transaction()
 		})
-		if checksum != 29739 {
+		if checksum != 16905 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_transaction: UniFFI API checksum mismatch")
 		}
@@ -2763,7 +1270,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_remove_transaction()
 		})
-		if checksum != 42313 {
+		if checksum != 55145 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_remove_transaction: UniFFI API checksum mismatch")
 		}
@@ -2772,7 +1279,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_update_mint_url()
 		})
-		if checksum != 46882 {
+		if checksum != 51644 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_update_mint_url: UniFFI API checksum mismatch")
 		}
@@ -2781,25 +1288,43 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_increment_keyset_counter()
 		})
-		if checksum != 1421 {
+		if checksum != 8461 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_increment_keyset_counter: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_advance_keyset_counter()
+		})
+		if checksum != 9916 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_advance_keyset_counter: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_increment_derivation_counter()
 		})
-		if checksum != 44160 {
+		if checksum != 15513 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_increment_derivation_counter: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_derivation_index()
+		})
+		if checksum != 20553 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_derivation_index: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint()
 		})
-		if checksum != 16094 {
+		if checksum != 29132 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint: UniFFI API checksum mismatch")
 		}
@@ -2808,7 +1333,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint()
 		})
-		if checksum != 53917 {
+		if checksum != 36642 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint: UniFFI API checksum mismatch")
 		}
@@ -2817,7 +1342,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_keysets()
 		})
-		if checksum != 52020 {
+		if checksum != 34507 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_keysets: UniFFI API checksum mismatch")
 		}
@@ -2826,7 +1351,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_quote()
 		})
-		if checksum != 16039 {
+		if checksum != 64796 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -2835,7 +1360,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint_quote()
 		})
-		if checksum != 13037 {
+		if checksum != 8978 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_remove_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -2844,7 +1369,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_melt_quote()
 		})
-		if checksum != 53379 {
+		if checksum != 63229 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -2853,7 +1378,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_remove_melt_quote()
 		})
-		if checksum != 26890 {
+		if checksum != 53912 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_remove_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -2862,7 +1387,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_keys()
 		})
-		if checksum != 45970 {
+		if checksum != 25859 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_keys: UniFFI API checksum mismatch")
 		}
@@ -2871,7 +1396,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_remove_keys()
 		})
-		if checksum != 20072 {
+		if checksum != 45950 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_remove_keys: UniFFI API checksum mismatch")
 		}
@@ -2880,7 +1405,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_add_saga()
 		})
-		if checksum != 14140 {
+		if checksum != 46219 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_add_saga: UniFFI API checksum mismatch")
 		}
@@ -2889,7 +1414,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_saga()
 		})
-		if checksum != 36270 {
+		if checksum != 60494 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_saga: UniFFI API checksum mismatch")
 		}
@@ -2898,7 +1423,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_update_saga()
 		})
-		if checksum != 13131 {
+		if checksum != 43202 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_update_saga: UniFFI API checksum mismatch")
 		}
@@ -2907,7 +1432,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_delete_saga()
 		})
-		if checksum != 17895 {
+		if checksum != 10566 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_delete_saga: UniFFI API checksum mismatch")
 		}
@@ -2916,7 +1441,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_incomplete_sagas()
 		})
-		if checksum != 38480 {
+		if checksum != 29640 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_incomplete_sagas: UniFFI API checksum mismatch")
 		}
@@ -2925,7 +1450,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_proofs()
 		})
-		if checksum != 48472 {
+		if checksum != 1831 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_proofs: UniFFI API checksum mismatch")
 		}
@@ -2934,7 +1459,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_release_proofs()
 		})
-		if checksum != 63052 {
+		if checksum != 34810 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_release_proofs: UniFFI API checksum mismatch")
 		}
@@ -2943,7 +1468,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_get_reserved_proofs()
 		})
-		if checksum != 63318 {
+		if checksum != 33018 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_get_reserved_proofs: UniFFI API checksum mismatch")
 		}
@@ -2952,7 +1477,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_melt_quote()
 		})
-		if checksum != 32706 {
+		if checksum != 23183 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -2961,7 +1486,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_release_melt_quote()
 		})
-		if checksum != 43239 {
+		if checksum != 56195 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_release_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -2970,7 +1495,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_mint_quote()
 		})
-		if checksum != 44403 {
+		if checksum != 10703 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_reserve_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -2979,169 +1504,151 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletdatabase_release_mint_quote()
 		})
-		if checksum != 10655 {
+		if checksum != 33853 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletdatabase_release_mint_quote: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_backup_mints()
+			return C.uniffi_cdk_ffi_checksum_method_nostrinbox_pubkey()
 		})
-		if checksum != 56268 {
+		if checksum != 21693 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_backup_mints: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrinbox_pubkey: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_create_wallet()
+			return C.uniffi_cdk_ffi_checksum_method_nostrinbox_start()
 		})
-		if checksum != 32021 {
+		if checksum != 49104 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_create_wallet: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrinbox_start: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_fetch_mint_backup()
+			return C.uniffi_cdk_ffi_checksum_method_nostrinbox_stop()
 		})
-		if checksum != 24968 {
+		if checksum != 414 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_fetch_mint_backup: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrinbox_stop: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_flush_rate_limits()
+			return C.uniffi_cdk_ffi_checksum_method_nostrinboxlistener_on_event()
 		})
-		if checksum != 60820 {
+		if checksum != 46601 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_flush_rate_limits: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrinboxlistener_on_event: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_balances()
+			return C.uniffi_cdk_ffi_checksum_method_npubcashclient_get_missing_quotes()
 		})
-		if checksum != 25632 {
+		if checksum != 33115 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_balances: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_npubcashclient_get_missing_quotes: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_or_create_wallet()
+			return C.uniffi_cdk_ffi_checksum_method_npubcashclient_get_quotes()
 		})
-		if checksum != 32359 {
+		if checksum != 446 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_or_create_wallet: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_npubcashclient_get_quotes: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_token_data()
+			return C.uniffi_cdk_ffi_checksum_method_npubcashclient_get_user_info()
 		})
-		if checksum != 37831 {
+		if checksum != 62702 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_token_data: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_npubcashclient_get_user_info: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_wallet()
+			return C.uniffi_cdk_ffi_checksum_method_npubcashclient_set_mint_url()
 		})
-		if checksum != 57352 {
+		if checksum != 49282 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_wallet: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_npubcashclient_set_mint_url: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_wallets()
+			return C.uniffi_cdk_ffi_checksum_method_npubcashclient_set_quote_locking()
 		})
-		if checksum != 2280 {
+		if checksum != 64323 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_wallets: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_npubcashclient_set_quote_locking: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_has_mint()
+			return C.uniffi_cdk_ffi_checksum_method_nwcservice_client_pubkey()
 		})
-		if checksum != 64747 {
+		if checksum != 49417 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_has_mint: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_client_pubkey: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_is_rate_limited()
+			return C.uniffi_cdk_ffi_checksum_method_nwcservice_connection_uri()
 		})
-		if checksum != 46384 {
+		if checksum != 36079 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_is_rate_limited: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_connection_uri: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_mint_backup_public_key()
+			return C.uniffi_cdk_ffi_checksum_method_nwcservice_is_running()
 		})
-		if checksum != 19486 {
+		if checksum != 25557 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_mint_backup_public_key: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_is_running: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_remove_wallet()
+			return C.uniffi_cdk_ffi_checksum_method_nwcservice_service_pubkey()
 		})
-		if checksum != 57714 {
+		if checksum != 24930 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_remove_wallet: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_service_pubkey: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_restore_mints()
+			return C.uniffi_cdk_ffi_checksum_method_nwcservice_start()
 		})
-		if checksum != 31371 {
+		if checksum != 45179 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_restore_mints: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_start: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_set_metadata_cache_ttl_for_all_mints()
+			return C.uniffi_cdk_ffi_checksum_method_nwcservice_stop()
 		})
-		if checksum != 27302 {
+		if checksum != 46953 {
 			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_set_metadata_cache_ttl_for_all_mints: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_set_metadata_cache_ttl_for_mint()
-		})
-		if checksum != 23477 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_set_metadata_cache_ttl_for_mint: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_method_walletrepository_set_rate_limit()
-		})
-		if checksum != 165 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_set_rate_limit: UniFFI API checksum mismatch")
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nwcservice_stop: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_keys()
 		})
-		if checksum != 5879 {
+		if checksum != 39029 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_keys: UniFFI API checksum mismatch")
 		}
@@ -3150,7 +1657,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_melt_quote()
 		})
-		if checksum != 34892 {
+		if checksum != 35879 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -3159,7 +1666,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint()
 		})
-		if checksum != 44674 {
+		if checksum != 29286 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint: UniFFI API checksum mismatch")
 		}
@@ -3168,7 +1675,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint_keysets()
 		})
-		if checksum != 13932 {
+		if checksum != 49067 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint_keysets: UniFFI API checksum mismatch")
 		}
@@ -3177,7 +1684,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint_quote()
 		})
-		if checksum != 62077 {
+		if checksum != 41024 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -3186,7 +1693,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_p2pk_key()
 		})
-		if checksum != 51558 {
+		if checksum != 50750 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_p2pk_key: UniFFI API checksum mismatch")
 		}
@@ -3195,7 +1702,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_saga()
 		})
-		if checksum != 31549 {
+		if checksum != 10086 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_saga: UniFFI API checksum mismatch")
 		}
@@ -3204,16 +1711,34 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_transaction()
 		})
-		if checksum != 26193 {
+		if checksum != 30628 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_add_transaction: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_advance_keyset_counter()
+		})
+		if checksum != 59970 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_advance_keyset_counter: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_close_database()
+		})
+		if checksum != 50335 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_close_database: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_delete_saga()
 		})
-		if checksum != 25611 {
+		if checksum != 31060 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_delete_saga: UniFFI API checksum mismatch")
 		}
@@ -3222,7 +1747,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_balance()
 		})
-		if checksum != 3300 {
+		if checksum != 4608 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_balance: UniFFI API checksum mismatch")
 		}
@@ -3231,7 +1756,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_incomplete_sagas()
 		})
-		if checksum != 49190 {
+		if checksum != 18185 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_incomplete_sagas: UniFFI API checksum mismatch")
 		}
@@ -3240,7 +1765,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_keys()
 		})
-		if checksum != 41498 {
+		if checksum != 45732 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_keys: UniFFI API checksum mismatch")
 		}
@@ -3249,7 +1774,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_keyset_by_id()
 		})
-		if checksum != 37425 {
+		if checksum != 210 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_keyset_by_id: UniFFI API checksum mismatch")
 		}
@@ -3258,7 +1783,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_melt_quote()
 		})
-		if checksum != 31302 {
+		if checksum != 54795 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -3267,7 +1792,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_melt_quotes()
 		})
-		if checksum != 1543 {
+		if checksum != 12205 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_melt_quotes: UniFFI API checksum mismatch")
 		}
@@ -3276,7 +1801,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint()
 		})
-		if checksum != 23917 {
+		if checksum != 35498 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint: UniFFI API checksum mismatch")
 		}
@@ -3285,7 +1810,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_keysets()
 		})
-		if checksum != 13541 {
+		if checksum != 53329 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_keysets: UniFFI API checksum mismatch")
 		}
@@ -3294,7 +1819,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_quote()
 		})
-		if checksum != 57388 {
+		if checksum != 11304 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -3303,7 +1828,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_quotes()
 		})
-		if checksum != 50536 {
+		if checksum != 44638 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mint_quotes: UniFFI API checksum mismatch")
 		}
@@ -3312,7 +1837,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mints()
 		})
-		if checksum != 14065 {
+		if checksum != 35448 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_mints: UniFFI API checksum mismatch")
 		}
@@ -3321,7 +1846,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_p2pk_key()
 		})
-		if checksum != 60367 {
+		if checksum != 26557 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_p2pk_key: UniFFI API checksum mismatch")
 		}
@@ -3330,7 +1855,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_proofs()
 		})
-		if checksum != 48231 {
+		if checksum != 48204 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_proofs: UniFFI API checksum mismatch")
 		}
@@ -3339,7 +1864,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_proofs_by_ys()
 		})
-		if checksum != 13344 {
+		if checksum != 45970 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_proofs_by_ys: UniFFI API checksum mismatch")
 		}
@@ -3348,7 +1873,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_reserved_proofs()
 		})
-		if checksum != 55044 {
+		if checksum != 63897 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_reserved_proofs: UniFFI API checksum mismatch")
 		}
@@ -3357,7 +1882,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_saga()
 		})
-		if checksum != 59736 {
+		if checksum != 17749 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_saga: UniFFI API checksum mismatch")
 		}
@@ -3366,7 +1891,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_transaction()
 		})
-		if checksum != 52949 {
+		if checksum != 62222 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_transaction: UniFFI API checksum mismatch")
 		}
@@ -3375,7 +1900,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_unissued_mint_quotes()
 		})
-		if checksum != 21540 {
+		if checksum != 30251 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_get_unissued_mint_quotes: UniFFI API checksum mismatch")
 		}
@@ -3384,7 +1909,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_increment_derivation_counter()
 		})
-		if checksum != 48532 {
+		if checksum != 14778 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_increment_derivation_counter: UniFFI API checksum mismatch")
 		}
@@ -3393,7 +1918,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_increment_keyset_counter()
 		})
-		if checksum != 61780 {
+		if checksum != 54762 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_increment_keyset_counter: UniFFI API checksum mismatch")
 		}
@@ -3402,7 +1927,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_list()
 		})
-		if checksum != 61619 {
+		if checksum != 44206 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_list: UniFFI API checksum mismatch")
 		}
@@ -3411,7 +1936,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_read()
 		})
-		if checksum != 16906 {
+		if checksum != 58925 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_read: UniFFI API checksum mismatch")
 		}
@@ -3420,7 +1945,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_remove()
 		})
-		if checksum != 63132 {
+		if checksum != 28664 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_remove: UniFFI API checksum mismatch")
 		}
@@ -3429,7 +1954,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_write()
 		})
-		if checksum != 37177 {
+		if checksum != 42064 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_kv_write: UniFFI API checksum mismatch")
 		}
@@ -3438,7 +1963,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_latest_p2pk()
 		})
-		if checksum != 31994 {
+		if checksum != 35706 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_latest_p2pk: UniFFI API checksum mismatch")
 		}
@@ -3447,7 +1972,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_list_p2pk_keys()
 		})
-		if checksum != 6462 {
+		if checksum != 52623 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_list_p2pk_keys: UniFFI API checksum mismatch")
 		}
@@ -3456,7 +1981,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_list_transactions()
 		})
-		if checksum != 22793 {
+		if checksum != 32069 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_list_transactions: UniFFI API checksum mismatch")
 		}
@@ -3465,7 +1990,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_melt_quote()
 		})
-		if checksum != 7347 {
+		if checksum != 256 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -3474,7 +1999,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_mint_quote()
 		})
-		if checksum != 48218 {
+		if checksum != 27591 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -3483,7 +2008,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_proofs()
 		})
-		if checksum != 3426 {
+		if checksum != 210 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_release_proofs: UniFFI API checksum mismatch")
 		}
@@ -3492,7 +2017,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_keys()
 		})
-		if checksum != 64071 {
+		if checksum != 421 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_keys: UniFFI API checksum mismatch")
 		}
@@ -3501,7 +2026,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_melt_quote()
 		})
-		if checksum != 16969 {
+		if checksum != 2271 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -3510,7 +2035,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_mint()
 		})
-		if checksum != 32740 {
+		if checksum != 23854 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_mint: UniFFI API checksum mismatch")
 		}
@@ -3519,7 +2044,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_mint_quote()
 		})
-		if checksum != 55358 {
+		if checksum != 27340 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -3528,16 +2053,25 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_transaction()
 		})
-		if checksum != 38835 {
+		if checksum != 23267 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_remove_transaction: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_derivation_index()
+		})
+		if checksum != 17201 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_derivation_index: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_melt_quote()
 		})
-		if checksum != 17298 {
+		if checksum != 34562 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_melt_quote: UniFFI API checksum mismatch")
 		}
@@ -3546,7 +2080,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_mint_quote()
 		})
-		if checksum != 22470 {
+		if checksum != 34023 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_mint_quote: UniFFI API checksum mismatch")
 		}
@@ -3555,7 +2089,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_proofs()
 		})
-		if checksum != 20833 {
+		if checksum != 60264 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_reserve_proofs: UniFFI API checksum mismatch")
 		}
@@ -3564,7 +2098,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_mint_url()
 		})
-		if checksum != 2109 {
+		if checksum != 48320 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_mint_url: UniFFI API checksum mismatch")
 		}
@@ -3573,7 +2107,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_proofs()
 		})
-		if checksum != 23133 {
+		if checksum != 51999 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_proofs: UniFFI API checksum mismatch")
 		}
@@ -3582,7 +2116,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_proofs_state()
 		})
-		if checksum != 51402 {
+		if checksum != 26312 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_proofs_state: UniFFI API checksum mismatch")
 		}
@@ -3591,16 +2125,1609 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_saga()
 		})
-		if checksum != 32010 {
+		if checksum != 59365 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletsqlitedatabase_update_saga: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_encode()
+		})
+		if checksum != 29269 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_encode: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_htlc_hashes()
+		})
+		if checksum != 64671 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_htlc_hashes: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_locktimes()
+		})
+		if checksum != 6070 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_locktimes: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_memo()
+		})
+		if checksum != 44627 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_memo: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_mint_url()
+		})
+		if checksum != 53510 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_mint_url: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_p2pk_pubkeys()
+		})
+		if checksum != 63289 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_p2pk_pubkeys: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_p2pk_refund_pubkeys()
+		})
+		if checksum != 60255 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_p2pk_refund_pubkeys: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_proofs()
+		})
+		if checksum != 13472 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_proofs: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_proofs_simple()
+		})
+		if checksum != 32838 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_proofs_simple: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_spending_conditions()
+		})
+		if checksum != 49853 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_spending_conditions: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_to_raw_bytes()
+		})
+		if checksum != 55242 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_to_raw_bytes: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_unit()
+		})
+		if checksum != 27723 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_unit: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_ur_encoder()
+		})
+		if checksum != 36674 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_ur_encoder: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_token_value()
+		})
+		if checksum != 5435 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_token_value: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mint_preferred()
+		})
+		if checksum != 14017 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mint_preferred: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mints()
+		})
+		if checksum != 30113 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrwaitinfo_mints: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_nostrwaitinfo_pubkey()
+		})
+		if checksum != 54589 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrwaitinfo_pubkey: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_nostrwaitinfo_relays()
+		})
+		if checksum != 11483 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_nostrwaitinfo_relays: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_amount()
+		})
+		if checksum != 24820 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_amount: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_description()
+		})
+		if checksum != 27077 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_description: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_mint_preferred()
+		})
+		if checksum != 9094 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_mint_preferred: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_mints()
+		})
+		if checksum != 59149 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_mints: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_payment_id()
+		})
+		if checksum != 31592 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_payment_id: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_single_use()
+		})
+		if checksum != 32633 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_single_use: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_supported_methods()
+		})
+		if checksum != 20798 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_supported_methods: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_to_bech32_string()
+		})
+		if checksum != 46486 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_to_bech32_string: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_to_bip321()
+		})
+		if checksum != 37050 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_to_bip321: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_to_string_encoded()
+		})
+		if checksum != 60892 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_to_string_encoded: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_transports()
+		})
+		if checksum != 42304 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_transports: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequest_unit()
+		})
+		if checksum != 4970 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequest_unit: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequestpayload_id()
+		})
+		if checksum != 49442 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequestpayload_id: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequestpayload_memo()
+		})
+		if checksum != 64423 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequestpayload_memo: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequestpayload_mint()
+		})
+		if checksum != 42632 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequestpayload_mint: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequestpayload_proofs()
+		})
+		if checksum != 39900 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequestpayload_proofs: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_paymentrequestpayload_unit()
+		})
+		if checksum != 32623 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_paymentrequestpayload_unit: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_cancel()
+		})
+		if checksum != 61238 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_cancel: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_confirm()
+		})
+		if checksum != 40613 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_confirm: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_input_fee()
+		})
+		if checksum != 5354 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_input_fee: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method()
+		})
+		if checksum != 4483 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method_fee()
+		})
+		if checksum != 46782 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_method_fee: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_mint_url()
+		})
+		if checksum != 43781 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_mint_url: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_operation_id()
+		})
+		if checksum != 52569 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_operation_id: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_payment_amount()
+		})
+		if checksum != 22971 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_payment_amount: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_requested_amount()
+		})
+		if checksum != 37971 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_requested_amount: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_total_amount()
+		})
+		if checksum != 48144 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_total_amount: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_unit()
+		})
+		if checksum != 51570 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedpaymentrequest_unit: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_activesubscription_id()
+		})
+		if checksum != 1347 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_activesubscription_id: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_activesubscription_recv()
+		})
+		if checksum != 53399 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_activesubscription_recv: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_activesubscription_try_recv()
+		})
+		if checksum != 33688 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_activesubscription_try_recv: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_tokenurdecoder_complete()
+		})
+		if checksum != 5854 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurdecoder_complete: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_tokenurdecoder_fragment_count()
+		})
+		if checksum != 57113 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurdecoder_fragment_count: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_tokenurdecoder_receive()
+		})
+		if checksum != 65304 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurdecoder_receive: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_tokenurdecoder_resolved_fragment_count()
+		})
+		if checksum != 53499 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurdecoder_resolved_fragment_count: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_tokenurdecoder_token()
+		})
+		if checksum != 31764 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurdecoder_token: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_tokenurencoder_current_index()
+		})
+		if checksum != 37987 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurencoder_current_index: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_tokenurencoder_fragment_count()
+		})
+		if checksum != 46898 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurencoder_fragment_count: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_tokenurencoder_is_single_fragment()
+		})
+		if checksum != 52695 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurencoder_is_single_fragment: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_tokenurencoder_next_part()
+		})
+		if checksum != 31210 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_tokenurencoder_next_part: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_pendingmelt_operation_id()
+		})
+		if checksum != 14037 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_pendingmelt_operation_id: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_pendingmelt_quote_id()
+		})
+		if checksum != 39864 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_pendingmelt_quote_id: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_pendingmelt_wait()
+		})
+		if checksum != 60880 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_pendingmelt_wait: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_amount()
+		})
+		if checksum != 32584 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_amount: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_cancel()
+		})
+		if checksum != 42215 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_cancel: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_change_amount_without_swap()
+		})
+		if checksum != 41359 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_change_amount_without_swap: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_confirm()
+		})
+		if checksum != 46417 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_confirm: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_confirm_prefer_async()
+		})
+		if checksum != 58321 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_confirm_prefer_async: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_confirm_with_options()
+		})
+		if checksum != 61616 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_confirm_with_options: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_fee_reserve()
+		})
+		if checksum != 19192 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_fee_reserve: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_fee_savings_without_swap()
+		})
+		if checksum != 40681 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_fee_savings_without_swap: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_input_fee()
+		})
+		if checksum != 63296 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_input_fee: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_input_fee_without_swap()
+		})
+		if checksum != 28599 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_input_fee_without_swap: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_operation_id()
+		})
+		if checksum != 3747 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_operation_id: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_proofs()
+		})
+		if checksum != 48574 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_proofs: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_quote_id()
+		})
+		if checksum != 33600 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_quote_id: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_requires_swap()
+		})
+		if checksum != 24146 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_requires_swap: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_swap_fee()
+		})
+		if checksum != 28777 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_swap_fee: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_total_fee()
+		})
+		if checksum != 35146 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_total_fee: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedmelt_total_fee_with_swap()
+		})
+		if checksum != 22163 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedmelt_total_fee_with_swap: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedsend_amount()
+		})
+		if checksum != 28571 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_amount: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedsend_cancel()
+		})
+		if checksum != 20276 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_cancel: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedsend_confirm()
+		})
+		if checksum != 55215 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_confirm: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedsend_fee()
+		})
+		if checksum != 17281 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_fee: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedsend_operation_id()
+		})
+		if checksum != 15080 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_operation_id: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_preparedsend_proofs()
+		})
+		if checksum != 42461 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_preparedsend_proofs: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_active_keyset()
+		})
+		if checksum != 56158 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_active_keyset: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_calculate_fee()
+		})
+		if checksum != 43406 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_calculate_fee: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_check_all_pending_proofs()
+		})
+		if checksum != 61774 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_all_pending_proofs: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_check_melt_quote_status()
+		})
+		if checksum != 16149 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_melt_quote_status: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_check_mint_quote()
+		})
+		if checksum != 54464 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_mint_quote: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_check_mint_quote_status()
+		})
+		if checksum != 26406 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_mint_quote_status: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_check_proofs_spent()
+		})
+		if checksum != 9848 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_proofs_spent: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_check_send_status()
+		})
+		if checksum != 29883 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_check_send_status: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_claim_npubcash_quotes()
+		})
+		if checksum != 16633 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_claim_npubcash_quotes: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_cross_mint_transfer_quote_max()
+		})
+		if checksum != 41542 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_cross_mint_transfer_quote_max: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_enable_npubcash()
+		})
+		if checksum != 54763 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_enable_npubcash: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_info()
+		})
+		if checksum != 51402 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_info: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_quote()
+		})
+		if checksum != 25219 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_quote: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_quote_with_key_search()
+		})
+		if checksum != 39677 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_fetch_mint_quote_with_key_search: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_finalize_pending_melts()
+		})
+		if checksum != 61218 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_finalize_pending_melts: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_flush_rate_limits()
+		})
+		if checksum != 36417 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_flush_rate_limits: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_get_all_proofs_by_states()
+		})
+		if checksum != 32603 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_all_proofs_by_states: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_get_keyset_count_fee()
+		})
+		if checksum != 27059 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_keyset_count_fee: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_and_amounts()
+		})
+		if checksum != 2084 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_and_amounts: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_and_amounts_by_id()
+		})
+		if checksum != 37962 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_and_amounts_by_id: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_by_id()
+		})
+		if checksum != 61220 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_keyset_fees_by_id: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_get_npubcash_user_info()
+		})
+		if checksum != 22389 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_npubcash_user_info: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_get_pending_sends()
+		})
+		if checksum != 35657 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_pending_sends: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_get_proofs_by_states()
+		})
+		if checksum != 37846 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_proofs_by_states: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_get_proofs_for_transaction()
+		})
+		if checksum != 19338 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_proofs_for_transaction: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_get_transaction()
+		})
+		if checksum != 41564 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_transaction: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_get_unspent_auth_proofs()
+		})
+		if checksum != 50581 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_get_unspent_auth_proofs: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_is_rate_limited()
+		})
+		if checksum != 59440 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_is_rate_limited: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_keyset()
+		})
+		if checksum != 19946 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_keyset: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_keysets()
+		})
+		if checksum != 5388 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_keysets: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_list_transactions()
+		})
+		if checksum != 20438 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_list_transactions: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_load_mint_info()
+		})
+		if checksum != 57538 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_load_mint_info: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_melt_bip353_quote()
+		})
+		if checksum != 43749 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_melt_bip353_quote: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_melt_human_readable()
+		})
+		if checksum != 43847 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_melt_human_readable: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_melt_human_readable_quote()
+		})
+		if checksum != 15462 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_melt_human_readable_quote: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_melt_lightning_address_quote()
+		})
+		if checksum != 22959 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_melt_lightning_address_quote: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_melt_quote()
+		})
+		if checksum != 41411 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_melt_quote: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_mint()
+		})
+		if checksum != 5996 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_mint_blind_auth()
+		})
+		if checksum != 2164 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint_blind_auth: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_mint_quote()
+		})
+		if checksum != 36918 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint_quote: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_mint_unified()
+		})
+		if checksum != 53044 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint_unified: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_mint_unissued_quotes()
+		})
+		if checksum != 36622 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint_unissued_quotes: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_mint_url()
+		})
+		if checksum != 13162 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_mint_url: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_melt()
+		})
+		if checksum != 1325 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_melt: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs()
+		})
+		if checksum != 56003 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs_with_options()
+		})
+		if checksum != 40640 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_proofs_with_options: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token()
+		})
+		if checksum != 38988 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token_with_options()
+		})
+		if checksum != 55429 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_melt_token_with_options: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_pay_request()
+		})
+		if checksum != 27880 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_pay_request: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_prepare_send()
+		})
+		if checksum != 64781 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_prepare_send: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_quote_onchain_melt_options()
+		})
+		if checksum != 30050 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_quote_onchain_melt_options: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_receive()
+		})
+		if checksum != 629 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_receive: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_receive_proofs()
+		})
+		if checksum != 10736 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_receive_proofs: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_recover_incomplete_sagas()
+		})
+		if checksum != 14996 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_recover_incomplete_sagas: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_refresh_access_token()
+		})
+		if checksum != 55403 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_refresh_access_token: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_restore()
+		})
+		if checksum != 53784 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_restore: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_restore_with_opts()
+		})
+		if checksum != 4439 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_restore_with_opts: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_revert_transaction()
+		})
+		if checksum != 36260 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_revert_transaction: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_revoke_send()
+		})
+		if checksum != 56618 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_revoke_send: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_select_onchain_melt_quote()
+		})
+		if checksum != 3196 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_select_onchain_melt_quote: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_set_cat()
+		})
+		if checksum != 46068 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_set_cat: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_set_metadata_cache_ttl()
+		})
+		if checksum != 49328 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_set_metadata_cache_ttl: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_set_rate_limit()
+		})
+		if checksum != 58172 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_set_rate_limit: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_set_refresh_token()
+		})
+		if checksum != 2540 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_set_refresh_token: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_subscribe()
+		})
+		if checksum != 32377 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_subscribe: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_subscribe_mint_quote_state()
+		})
+		if checksum != 13787 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_subscribe_mint_quote_state: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_swap()
+		})
+		if checksum != 17750 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_swap: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_sync_missing_npubcash_quotes()
+		})
+		if checksum != 58512 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_sync_missing_npubcash_quotes: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_total_balance()
+		})
+		if checksum != 62476 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_total_balance: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_total_expired_balance()
+		})
+		if checksum != 29901 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_total_expired_balance: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_total_pending_balance()
+		})
+		if checksum != 32876 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_total_pending_balance: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_total_reserved_balance()
+		})
+		if checksum != 37603 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_total_reserved_balance: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_unit()
+		})
+		if checksum != 32023 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_unit: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_wallet_verify_token_dleq()
+		})
+		if checksum != 42067 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_wallet_verify_token_dleq: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_backup_mints()
+		})
+		if checksum != 32372 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_backup_mints: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_create_request()
+		})
+		if checksum != 27621 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_create_request: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_create_wallet()
+		})
+		if checksum != 15092 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_create_wallet: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_fetch_mint_backup()
+		})
+		if checksum != 40858 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_fetch_mint_backup: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_flush_rate_limits()
+		})
+		if checksum != 10358 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_flush_rate_limits: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_balances()
+		})
+		if checksum != 14171 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_balances: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_balances_for_unit()
+		})
+		if checksum != 44529 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_balances_for_unit: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_or_create_wallet()
+		})
+		if checksum != 56777 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_or_create_wallet: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_token_data()
+		})
+		if checksum != 23678 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_token_data: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_wallet()
+		})
+		if checksum != 54760 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_wallet: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_get_wallets()
+		})
+		if checksum != 26967 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_get_wallets: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_has_mint()
+		})
+		if checksum != 18592 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_has_mint: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_is_rate_limited()
+		})
+		if checksum != 24367 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_is_rate_limited: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_mint_backup_public_key()
+		})
+		if checksum != 28123 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_mint_backup_public_key: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_remove_wallet()
+		})
+		if checksum != 28662 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_remove_wallet: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_restore_mints()
+		})
+		if checksum != 19611 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_restore_mints: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_set_metadata_cache_ttl_for_all_mints()
+		})
+		if checksum != 6581 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_set_metadata_cache_ttl_for_all_mints: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_set_metadata_cache_ttl_for_mint()
+		})
+		if checksum != 16070 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_set_metadata_cache_ttl_for_mint: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_method_walletrepository_set_rate_limit()
+		})
+		if checksum != 51196 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_method_walletrepository_set_rate_limit: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_constructor_nostrinbox_new()
 		})
-		if checksum != 44300 {
+		if checksum != 15690 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_nostrinbox_new: UniFFI API checksum mismatch")
 		}
@@ -3609,7 +3736,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_constructor_npubcashclient_new()
 		})
-		if checksum != 49637 {
+		if checksum != 20376 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_npubcashclient_new: UniFFI API checksum mismatch")
 		}
@@ -3618,7 +3745,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_constructor_nwcservice_create()
 		})
-		if checksum != 38371 {
+		if checksum != 5590 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_nwcservice_create: UniFFI API checksum mismatch")
 		}
@@ -3627,106 +3754,16 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_constructor_nwcservice_restore()
 		})
-		if checksum != 58630 {
+		if checksum != 29728 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_nwcservice_restore: UniFFI API checksum mismatch")
 		}
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_constructor_paymentrequest_from_string()
-		})
-		if checksum != 4890 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_paymentrequest_from_string: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_constructor_paymentrequestpayload_from_string()
-		})
-		if checksum != 31548 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_paymentrequestpayload_from_string: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_constructor_token_decode()
-		})
-		if checksum != 17843 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_token_decode: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_constructor_token_from_raw_bytes()
-		})
-		if checksum != 53011 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_token_from_raw_bytes: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_constructor_token_from_string()
-		})
-		if checksum != 43724 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_token_from_string: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_constructor_tokenurdecoder_new()
-		})
-		if checksum != 59837 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_tokenurdecoder_new: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_constructor_wallet_new()
-		})
-		if checksum != 21828 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_wallet_new: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_constructor_walletrepository_new()
-		})
-		if checksum != 35127 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_walletrepository_new: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_constructor_walletrepository_new_with_config()
-		})
-		if checksum != 44668 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_walletrepository_new_with_config: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
-			return C.uniffi_cdk_ffi_checksum_constructor_walletrepository_new_with_proxy()
-		})
-		if checksum != 18844 {
-			// If this happens try cleaning and rebuilding your project
-			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_walletrepository_new_with_proxy: UniFFI API checksum mismatch")
-		}
-	}
-	{
-		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_constructor_walletsqlitedatabase_new()
 		})
-		if checksum != 57227 {
+		if checksum != 60627 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_walletsqlitedatabase_new: UniFFI API checksum mismatch")
 		}
@@ -3735,9 +3772,99 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_cdk_ffi_checksum_constructor_walletsqlitedatabase_new_in_memory()
 		})
-		if checksum != 41747 {
+		if checksum != 45844 {
 			// If this happens try cleaning and rebuilding your project
 			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_walletsqlitedatabase_new_in_memory: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_constructor_token_decode()
+		})
+		if checksum != 28733 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_token_decode: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_constructor_token_from_raw_bytes()
+		})
+		if checksum != 59890 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_token_from_raw_bytes: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_constructor_token_from_string()
+		})
+		if checksum != 43700 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_token_from_string: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_constructor_paymentrequest_from_string()
+		})
+		if checksum != 33807 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_paymentrequest_from_string: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_constructor_paymentrequestpayload_from_string()
+		})
+		if checksum != 4116 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_paymentrequestpayload_from_string: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_constructor_tokenurdecoder_new()
+		})
+		if checksum != 33199 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_tokenurdecoder_new: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_constructor_wallet_new()
+		})
+		if checksum != 2513 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_wallet_new: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_constructor_walletrepository_new()
+		})
+		if checksum != 64662 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_walletrepository_new: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_constructor_walletrepository_new_with_config()
+		})
+		if checksum != 11022 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_walletrepository_new_with_config: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_cdk_ffi_checksum_constructor_walletrepository_new_with_proxy()
+		})
+		if checksum != 39114 {
+			// If this happens try cleaning and rebuilding your project
+			panic("cdk_ffi: uniffi_cdk_ffi_checksum_constructor_walletrepository_new_with_proxy: UniFFI API checksum mismatch")
 		}
 	}
 }
@@ -4547,8 +4674,8 @@ func (cm *concurrentHandleMap[T]) tryGet(handle uint64) (T, bool) {
 	return val, ok
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerMethod0
-func cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerMethod0(uniffiHandle C.uint64_t, event C.RustBuffer, uniffiOutReturn *C.void, callStatus *C.RustCallStatus) {
+//export cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerMethod0
+func cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerMethod0(uniffiHandle C.uint64_t, event C.RustBuffer, uniffiOutReturn *C.void, callStatus *C.RustCallStatus) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterNostrInboxListenerINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -4564,18 +4691,18 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerMethod0(uniffiHandle
 }
 
 var UniffiVTableCallbackInterfaceNostrInboxListenerINSTANCE = C.UniffiVTableCallbackInterfaceNostrInboxListener{
-	uniffiFree:  (C.UniffiCallbackInterfaceFree)(C.cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerFree),
-	uniffiClone: (C.UniffiCallbackInterfaceClone)(C.cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerClone),
-	onEvent:     (C.UniffiCallbackInterfaceNostrInboxListenerMethod0)(C.cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerMethod0),
+	uniffiFree:  (C.UniffiCallbackInterfaceFree)(C.cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerFree),
+	uniffiClone: (C.UniffiCallbackInterfaceClone)(C.cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerClone),
+	onEvent:     (C.UniffiCallbackInterfaceNostrInboxListenerMethod0)(C.cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerMethod0),
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerFree
-func cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerFree(handle C.uint64_t) {
+//export cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerFree
+func cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerFree(handle C.uint64_t) {
 	FfiConverterNostrInboxListenerINSTANCE.handleMap.remove(uint64(handle))
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerClone
-func cdk_ffi_cgo_dispatchCallbackInterfaceNostrInboxListenerClone(handle C.uint64_t) C.uint64_t {
+//export cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerClone
+func cdk_ffi_nostr_cgo_dispatchCallbackInterfaceNostrInboxListenerClone(handle C.uint64_t) C.uint64_t {
 	val, ok := FfiConverterNostrInboxListenerINSTANCE.handleMap.tryGet(uint64(handle))
 	if !ok {
 		panic(fmt.Errorf("no callback in handle map: %d", handle))
@@ -4589,7 +4716,7 @@ func (c FfiConverterNostrInboxListener) register() {
 
 // Information needed to wait for an incoming Nostr payment
 //
-// Returned by `create_request` when the transport is `nostr`. Pass this to
+// Returned by `create_request` for an ephemeral Nostr identity. Pass this to
 // `wait_for_nostr_payment` to connect, subscribe, and receive the incoming
 // payment on the specified relays.
 type NostrWaitInfoInterface interface {
@@ -4605,7 +4732,7 @@ type NostrWaitInfoInterface interface {
 
 // Information needed to wait for an incoming Nostr payment
 //
-// Returned by `create_request` when the transport is `nostr`. Pass this to
+// Returned by `create_request` for an ephemeral Nostr identity. Pass this to
 // `wait_for_nostr_payment` to connect, subscribe, and receive the incoming
 // payment on the specified relays.
 type NostrWaitInfo struct {
@@ -7640,6 +7767,9 @@ type WalletInterface interface {
 	// * `payment_method` - The payment method for the quote. Required if the quote
 	// is not already stored locally. If the quote exists locally, the stored
 	// payment method will be used and this parameter is ignored.
+	//
+	// # Errors
+	// Returns an error for a mismatched response quote ID before storing the quote.
 	FetchMintQuote(quoteId string, paymentMethod *PaymentMethod) (MintQuote, error)
 	// Fetch a mint quote and try to recover its NUT-20 signing key from the seed.
 	//
@@ -7664,6 +7794,12 @@ type WalletInterface interface {
 	// persistence is best effort and a rebuild can outrun the detached writer,
 	// so the rebuilt wallet starts with a full burst against the mint's cap.
 	FlushRateLimits()
+	// Get proofs by states, including proofs on expired keysets
+	//
+	// CDK excludes expired-keyset proofs from `get_proofs_by_states`.
+	// `total_expired_balance` sums expired proofs in the unspent, pending and
+	// reserved states.
+	GetAllProofsByStates(states []ProofState) ([]Proof, error)
 	// Get fee for count of proofs in a keyset
 	GetKeysetCountFee(keysetId string, count uint64) (Amount, error)
 	// Get fees and amounts for all keysets
@@ -7793,6 +7929,23 @@ type WalletInterface interface {
 	//
 	// A `PreparedMelt` that can be confirmed or cancelled
 	PrepareMeltProofs(quoteId string, proofs []Proof) (*PreparedMelt, error)
+	// Prepare a melt operation with specific proofs and additional options
+	//
+	// Same as `prepare_melt_proofs`, with P2PK/HTLC-locked proofs signed
+	// using `options.p2pk_signing_keys` plus any signing keys known to the
+	// wallet, and HTLC preimages from `options.preimages` attached, before
+	// the proofs are reserved.
+	//
+	// # Arguments
+	//
+	// * `quote_id` - The melt quote ID (obtained from `melt_quote`)
+	// * `proofs` - The proofs to melt (can be external proofs not in the wallet's database)
+	// * `options` - Signing keys, preimages, and metadata for the prepare step
+	//
+	// # Returns
+	//
+	// A `PreparedMelt` that can be confirmed or cancelled
+	PrepareMeltProofsWithOptions(quoteId string, proofs []Proof, options MeltPrepareOptions) (*PreparedMelt, error)
 	// Prepare a melt operation from an encoded token
 	//
 	// Decodes the token internally (handling keyset state for v2 keysets),
@@ -7807,6 +7960,21 @@ type WalletInterface interface {
 	//
 	// A `PreparedMelt` that can be confirmed or cancelled
 	PrepareMeltToken(quoteId string, encodedToken string) (*PreparedMelt, error)
+	// Prepare a melt operation from an encoded token with additional options
+	//
+	// Same as `prepare_melt_token`, with locked inputs handled as described
+	// in `prepare_melt_proofs_with_options`.
+	//
+	// # Arguments
+	//
+	// * `quote_id` - The melt quote ID (obtained from `melt_quote`)
+	// * `encoded_token` - The encoded token string (cashuA or cashuB format)
+	// * `options` - Signing keys, preimages, and metadata for the prepare step
+	//
+	// # Returns
+	//
+	// A `PreparedMelt` that can be confirmed or cancelled
+	PrepareMeltTokenWithOptions(quoteId string, encodedToken string, options MeltPrepareOptions) (*PreparedMelt, error)
 	// Prepare a NUT-18 payment request so its method and input fees can be reviewed.
 	//
 	// Call `confirm` or `cancel` on the returned object to complete the flow.
@@ -7827,6 +7995,7 @@ type WalletInterface interface {
 	Receive(token *Token, options ReceiveOptions) (Amount, error)
 	// Receive proofs directly.
 	//
+	// Duplicate proof identifiers are rejected before mint requests or storage writes.
 	// This verifies and persists received proofs in the local store. Mobile
 	// hosts should avoid starting it during app background transitions unless
 	// background network and storage activity is intended.
@@ -7844,7 +8013,15 @@ type WalletInterface interface {
 	RefreshAccessToken() error
 	// Restore wallet from seed
 	Restore() (Restored, error)
-	// Restore wallet from seed with custom NUT-13 options
+	// Restore wallet from seed with a starting mode and custom NUT-13 options.
+	//
+	// On success, `Restored.next_keyset_indices` reports the next index to
+	// scan for each keyset in this wallet. If an error interrupts the scan
+	// after completing at least one batch, `FfiError::RestoreInterrupted`
+	// carries the partial result and per-keyset positions that can be passed
+	// to `RestoreStart::KeysetIndices`. Stored counters track secret
+	// allocation, not completed recovery work; lookback does not reliably
+	// resume an interrupted scan.
 	RestoreWithOpts(opts Nut13Options) (Restored, error)
 	// Revert a transaction
 	RevertTransaction(id TransactionId) error
@@ -7928,6 +8105,12 @@ type WalletInterface interface {
 	SyncMissingNpubcashQuotes() ([]MintQuote, error)
 	// Get total balance
 	TotalBalance() (Amount, error)
+	// Get total balance held on expired keysets
+	//
+	// The mint is no longer obliged to redeem these proofs. CDK reports their
+	// value separately from the unspent, pending and reserved balances.
+	// This sum covers proofs in those three states.
+	TotalExpiredBalance() (Amount, error)
 	// Get total pending balance
 	TotalPendingBalance() (Amount, error)
 	// Get total reserved balance
@@ -8480,6 +8663,9 @@ func (_self *Wallet) FetchMintInfo() (*MintInfo, error) {
 // * `payment_method` - The payment method for the quote. Required if the quote
 // is not already stored locally. If the quote exists locally, the stored
 // payment method will be used and this parameter is ignored.
+//
+// # Errors
+// Returns an error for a mismatched response quote ID before storing the quote.
 func (_self *Wallet) FetchMintQuote(quoteId string, paymentMethod *PaymentMethod) (MintQuote, error) {
 	_pointer := _self.ffiObject.incrementPointer("*Wallet")
 	defer _self.ffiObject.decrementPointer()
@@ -8629,6 +8815,46 @@ func (_self *Wallet) FlushRateLimits() {
 		},
 	)
 
+}
+
+// Get proofs by states, including proofs on expired keysets
+//
+// CDK excludes expired-keyset proofs from `get_proofs_by_states`.
+// `total_expired_balance` sums expired proofs in the unspent, pending and
+// reserved states.
+func (_self *Wallet) GetAllProofsByStates(states []ProofState) ([]Proof, error) {
+	_pointer := _self.ffiObject.incrementPointer("*Wallet")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) RustBufferI {
+			res := C.ffi_cdk_ffi_rust_future_complete_rust_buffer(handle, status)
+			return GoRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi RustBufferI) []Proof {
+			return FfiConverterSequenceProofINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_wallet_get_all_proofs_by_states(
+			_pointer, FfiConverterSequenceProofStateINSTANCE.Lower(states)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
 }
 
 // Get fee for count of proofs in a keyset
@@ -9656,6 +9882,55 @@ func (_self *Wallet) PrepareMeltProofs(quoteId string, proofs []Proof) (*Prepare
 	return res, err
 }
 
+// Prepare a melt operation with specific proofs and additional options
+//
+// Same as `prepare_melt_proofs`, with P2PK/HTLC-locked proofs signed
+// using `options.p2pk_signing_keys` plus any signing keys known to the
+// wallet, and HTLC preimages from `options.preimages` attached, before
+// the proofs are reserved.
+//
+// # Arguments
+//
+// * `quote_id` - The melt quote ID (obtained from `melt_quote`)
+// * `proofs` - The proofs to melt (can be external proofs not in the wallet's database)
+// * `options` - Signing keys, preimages, and metadata for the prepare step
+//
+// # Returns
+//
+// A `PreparedMelt` that can be confirmed or cancelled
+func (_self *Wallet) PrepareMeltProofsWithOptions(quoteId string, proofs []Proof, options MeltPrepareOptions) (*PreparedMelt, error) {
+	_pointer := _self.ffiObject.incrementPointer("*Wallet")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) C.uint64_t {
+			res := C.ffi_cdk_ffi_rust_future_complete_u64(handle, status)
+			return res
+		},
+		// liftFn
+		func(ffi C.uint64_t) *PreparedMelt {
+			return FfiConverterPreparedMeltINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_wallet_prepare_melt_proofs_with_options(
+			_pointer, FfiConverterStringINSTANCE.Lower(quoteId), FfiConverterSequenceProofINSTANCE.Lower(proofs), FfiConverterMeltPrepareOptionsINSTANCE.Lower(options)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_u64(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_u64(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
 // Prepare a melt operation from an encoded token
 //
 // Decodes the token internally (handling keyset state for v2 keysets),
@@ -9685,6 +9960,53 @@ func (_self *Wallet) PrepareMeltToken(quoteId string, encodedToken string) (*Pre
 		},
 		C.uniffi_cdk_ffi_fn_method_wallet_prepare_melt_token(
 			_pointer, FfiConverterStringINSTANCE.Lower(quoteId), FfiConverterStringINSTANCE.Lower(encodedToken)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_u64(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_u64(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Prepare a melt operation from an encoded token with additional options
+//
+// Same as `prepare_melt_token`, with locked inputs handled as described
+// in `prepare_melt_proofs_with_options`.
+//
+// # Arguments
+//
+// * `quote_id` - The melt quote ID (obtained from `melt_quote`)
+// * `encoded_token` - The encoded token string (cashuA or cashuB format)
+// * `options` - Signing keys, preimages, and metadata for the prepare step
+//
+// # Returns
+//
+// A `PreparedMelt` that can be confirmed or cancelled
+func (_self *Wallet) PrepareMeltTokenWithOptions(quoteId string, encodedToken string, options MeltPrepareOptions) (*PreparedMelt, error) {
+	_pointer := _self.ffiObject.incrementPointer("*Wallet")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) C.uint64_t {
+			res := C.ffi_cdk_ffi_rust_future_complete_u64(handle, status)
+			return res
+		},
+		// liftFn
+		func(ffi C.uint64_t) *PreparedMelt {
+			return FfiConverterPreparedMeltINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_wallet_prepare_melt_token_with_options(
+			_pointer, FfiConverterStringINSTANCE.Lower(quoteId), FfiConverterStringINSTANCE.Lower(encodedToken), FfiConverterMeltPrepareOptionsINSTANCE.Lower(options)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_cdk_ffi_rust_future_poll_u64(handle, continuation, data)
@@ -9854,6 +10176,7 @@ func (_self *Wallet) Receive(token *Token, options ReceiveOptions) (Amount, erro
 
 // Receive proofs directly.
 //
+// Duplicate proof identifiers are rejected before mint requests or storage writes.
 // This verifies and persists received proofs in the local store. Mobile
 // hosts should avoid starting it during app background transitions unless
 // background network and storage activity is intended.
@@ -10003,7 +10326,15 @@ func (_self *Wallet) Restore() (Restored, error) {
 	return res, err
 }
 
-// Restore wallet from seed with custom NUT-13 options
+// Restore wallet from seed with a starting mode and custom NUT-13 options.
+//
+// On success, `Restored.next_keyset_indices` reports the next index to
+// scan for each keyset in this wallet. If an error interrupts the scan
+// after completing at least one batch, `FfiError::RestoreInterrupted`
+// carries the partial result and per-keyset positions that can be passed
+// to `RestoreStart::KeysetIndices`. Stored counters track secret
+// allocation, not completed recovery work; lookback does not reliably
+// resume an interrupted scan.
 func (_self *Wallet) RestoreWithOpts(opts Nut13Options) (Restored, error) {
 	_pointer := _self.ffiObject.incrementPointer("*Wallet")
 	defer _self.ffiObject.decrementPointer()
@@ -10464,6 +10795,46 @@ func (_self *Wallet) TotalBalance() (Amount, error) {
 	return res, err
 }
 
+// Get total balance held on expired keysets
+//
+// The mint is no longer obliged to redeem these proofs. CDK reports their
+// value separately from the unspent, pending and reserved balances.
+// This sum covers proofs in those three states.
+func (_self *Wallet) TotalExpiredBalance() (Amount, error) {
+	_pointer := _self.ffiObject.incrementPointer("*Wallet")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) RustBufferI {
+			res := C.ffi_cdk_ffi_rust_future_complete_rust_buffer(handle, status)
+			return GoRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi RustBufferI) Amount {
+			return FfiConverterAmountINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_wallet_total_expired_balance(
+			_pointer),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
 // Get total pending balance
 func (_self *Wallet) TotalPendingBalance() (Amount, error) {
 	_pointer := _self.ffiObject.incrementPointer("*Wallet")
@@ -10663,8 +11034,17 @@ type WalletDatabase interface {
 	GetProofs(mintUrl *MintUrl, unit *CurrencyUnit, state *[]ProofState, spendingConditions *[]SpendingConditions) ([]ProofInfo, error)
 	// Get proofs by Y values
 	GetProofsByYs(ys []PublicKey) ([]ProofInfo, error)
-	// Get balance efficiently using SQL aggregation
-	GetBalance(mintUrl *MintUrl, unit *CurrencyUnit, state *[]ProofState) (uint64, error)
+	// Get balance, optionally filtered by keyset IDs
+	//
+	// The wallet relies on this filter to keep proofs from expired keysets
+	// out of the spendable balance, so implementations must apply it:
+	//
+	// - `Include` counts only proofs on the listed keysets. An empty list
+	// matches nothing and returns zero.
+	// - `Exclude` counts every proof except those on the listed keysets. An
+	// empty list excludes nothing and behaves like no filter.
+	// - Duplicate IDs in either list must not change the result.
+	GetBalance(mintUrl *MintUrl, unit *CurrencyUnit, state *[]ProofState, keysetFilter *BalanceKeysetFilter) (uint64, error)
 	// Get transaction from storage
 	GetTransaction(transactionId TransactionId) (*Transaction, error)
 	// List transactions from storage
@@ -10697,8 +11077,24 @@ type WalletDatabase interface {
 	UpdateMintUrl(oldMintUrl MintUrl, newMintUrl MintUrl) error
 	// Atomically increment Keyset counter and return new value
 	IncrementKeysetCounter(keysetId Id, count uint32) (uint32, error)
+	// Atomically advance Keyset counter to at least `minimum_counter` and return its new value.
+	//
+	// In one atomic operation, store `max(counter, minimum_counter)` and return
+	// the stored value without decreasing an existing counter. A read followed
+	// by a separate increment does not satisfy this contract, because concurrent
+	// callers can observe the same counter and over-increment it.
+	AdvanceKeysetCounter(keysetId Id, minimumCounter uint32) (uint32, error)
 	// Atomically increment a namespaced derivation counter and return its new value.
 	IncrementDerivationCounter(namespace string, count uint32) (uint32, error)
+	// Atomically reserve and return an unused derivation index at least `minimum_index`.
+	//
+	// In one atomic operation, advance the namespaced counter to
+	// `max(counter, minimum_index) + 1` and return `max(counter, minimum_index)`.
+	// If that next value cannot be represented as a `u32`, return an error
+	// without modifying the counter. A read followed by a separate increment
+	// does not satisfy this contract, because concurrent callers can observe
+	// the same counter.
+	ReserveDerivationIndex(namespace string, minimumIndex uint32) (uint32, error)
 	// Add Mint to storage
 	AddMint(mintUrl MintUrl, mintInfo *MintInfo) error
 	// Remove Mint from storage
@@ -11189,8 +11585,17 @@ func (_self *WalletDatabaseImpl) GetProofsByYs(ys []PublicKey) ([]ProofInfo, err
 	return res, err
 }
 
-// Get balance efficiently using SQL aggregation
-func (_self *WalletDatabaseImpl) GetBalance(mintUrl *MintUrl, unit *CurrencyUnit, state *[]ProofState) (uint64, error) {
+// Get balance, optionally filtered by keyset IDs
+//
+// The wallet relies on this filter to keep proofs from expired keysets
+// out of the spendable balance, so implementations must apply it:
+//
+// - `Include` counts only proofs on the listed keysets. An empty list
+// matches nothing and returns zero.
+// - `Exclude` counts every proof except those on the listed keysets. An
+// empty list excludes nothing and behaves like no filter.
+// - Duplicate IDs in either list must not change the result.
+func (_self *WalletDatabaseImpl) GetBalance(mintUrl *MintUrl, unit *CurrencyUnit, state *[]ProofState, keysetFilter *BalanceKeysetFilter) (uint64, error) {
 	_pointer := _self.ffiObject.incrementPointer("WalletDatabase")
 	defer _self.ffiObject.decrementPointer()
 	res, err := uniffiRustCallAsync[*FfiError](
@@ -11205,7 +11610,7 @@ func (_self *WalletDatabaseImpl) GetBalance(mintUrl *MintUrl, unit *CurrencyUnit
 			return FfiConverterUint64INSTANCE.Lift(ffi)
 		},
 		C.uniffi_cdk_ffi_fn_method_walletdatabase_get_balance(
-			_pointer, FfiConverterOptionalMintUrlINSTANCE.Lower(mintUrl), FfiConverterOptionalCurrencyUnitINSTANCE.Lower(unit), FfiConverterOptionalSequenceProofStateINSTANCE.Lower(state)),
+			_pointer, FfiConverterOptionalMintUrlINSTANCE.Lower(mintUrl), FfiConverterOptionalCurrencyUnitINSTANCE.Lower(unit), FfiConverterOptionalSequenceProofStateINSTANCE.Lower(state), FfiConverterOptionalBalanceKeysetFilterINSTANCE.Lower(keysetFilter)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_cdk_ffi_rust_future_poll_u64(handle, continuation, data)
@@ -11765,6 +12170,45 @@ func (_self *WalletDatabaseImpl) IncrementKeysetCounter(keysetId Id, count uint3
 	return res, err
 }
 
+// Atomically advance Keyset counter to at least `minimum_counter` and return its new value.
+//
+// In one atomic operation, store `max(counter, minimum_counter)` and return
+// the stored value without decreasing an existing counter. A read followed
+// by a separate increment does not satisfy this contract, because concurrent
+// callers can observe the same counter and over-increment it.
+func (_self *WalletDatabaseImpl) AdvanceKeysetCounter(keysetId Id, minimumCounter uint32) (uint32, error) {
+	_pointer := _self.ffiObject.incrementPointer("WalletDatabase")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) C.uint32_t {
+			res := C.ffi_cdk_ffi_rust_future_complete_u32(handle, status)
+			return res
+		},
+		// liftFn
+		func(ffi C.uint32_t) uint32 {
+			return FfiConverterUint32INSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_walletdatabase_advance_keyset_counter(
+			_pointer, FfiConverterIdINSTANCE.Lower(keysetId), FfiConverterUint32INSTANCE.Lower(minimumCounter)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_u32(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_u32(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
 // Atomically increment a namespaced derivation counter and return its new value.
 func (_self *WalletDatabaseImpl) IncrementDerivationCounter(namespace string, count uint32) (uint32, error) {
 	_pointer := _self.ffiObject.incrementPointer("WalletDatabase")
@@ -11782,6 +12226,47 @@ func (_self *WalletDatabaseImpl) IncrementDerivationCounter(namespace string, co
 		},
 		C.uniffi_cdk_ffi_fn_method_walletdatabase_increment_derivation_counter(
 			_pointer, FfiConverterStringINSTANCE.Lower(namespace), FfiConverterUint32INSTANCE.Lower(count)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_u32(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_u32(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Atomically reserve and return an unused derivation index at least `minimum_index`.
+//
+// In one atomic operation, advance the namespaced counter to
+// `max(counter, minimum_index) + 1` and return `max(counter, minimum_index)`.
+// If that next value cannot be represented as a `u32`, return an error
+// without modifying the counter. A read followed by a separate increment
+// does not satisfy this contract, because concurrent callers can observe
+// the same counter.
+func (_self *WalletDatabaseImpl) ReserveDerivationIndex(namespace string, minimumIndex uint32) (uint32, error) {
+	_pointer := _self.ffiObject.incrementPointer("WalletDatabase")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) C.uint32_t {
+			res := C.ffi_cdk_ffi_rust_future_complete_u32(handle, status)
+			return res
+		},
+		// liftFn
+		func(ffi C.uint32_t) uint32 {
+			return FfiConverterUint32INSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_walletdatabase_reserve_derivation_index(
+			_pointer, FfiConverterStringINSTANCE.Lower(namespace), FfiConverterUint32INSTANCE.Lower(minimumIndex)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_cdk_ffi_rust_future_poll_u32(handle, continuation, data)
@@ -12570,8 +13055,8 @@ func (_ FfiDestroyerWalletDatabase) Destroy(value WalletDatabase) {
 	}
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod0
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod0(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod0
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod0(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -12630,8 +13115,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod0(uniffiHandle C.u
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod1
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod1(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod1
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod1(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -12686,8 +13171,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod1(uniffiHandle C.u
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod2
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod2(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod2
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod2(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -12746,8 +13231,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod2(uniffiHandle C.u
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod3
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod3(uniffiHandle C.uint64_t, keysetId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod3
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod3(uniffiHandle C.uint64_t, keysetId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -12806,8 +13291,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod3(uniffiHandle C.u
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod4
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod4(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod4
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod4(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -12866,8 +13351,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod4(uniffiHandle C.u
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod5
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod5(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod5
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod5(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -12922,8 +13407,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod5(uniffiHandle C.u
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod6
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod6(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod6
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod6(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -12978,8 +13463,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod6(uniffiHandle C.u
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod7
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod7(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod7
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod7(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13038,8 +13523,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod7(uniffiHandle C.u
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod8
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod8(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod8
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod8(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13094,8 +13579,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod8(uniffiHandle C.u
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod9
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod9(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod9
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod9(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13154,8 +13639,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod9(uniffiHandle C.u
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod10
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod10(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, unit C.RustBuffer, state C.RustBuffer, spendingConditions C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod10
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod10(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, unit C.RustBuffer, state C.RustBuffer, spendingConditions C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13223,8 +13708,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod10(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod11
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod11(uniffiHandle C.uint64_t, ys C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod11
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod11(uniffiHandle C.uint64_t, ys C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13283,8 +13768,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod11(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod12
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod12(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, unit C.RustBuffer, state C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteU64, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod12
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod12(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, unit C.RustBuffer, state C.RustBuffer, keysetFilter C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteU64, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13328,6 +13813,9 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod12(uniffiHandle C.
 				FfiConverterOptionalSequenceProofStateINSTANCE.Lift(GoRustBuffer{
 					inner: state,
 				}),
+				FfiConverterOptionalBalanceKeysetFilterINSTANCE.Lift(GoRustBuffer{
+					inner: keysetFilter,
+				}),
 			)
 
 		if err != nil {
@@ -13349,8 +13837,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod12(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod13
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod13(uniffiHandle C.uint64_t, transactionId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod13
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod13(uniffiHandle C.uint64_t, transactionId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13409,8 +13897,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod13(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod14
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod14(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, direction C.RustBuffer, unit C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod14
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod14(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, direction C.RustBuffer, unit C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13475,8 +13963,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod14(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod15
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod15(uniffiHandle C.uint64_t, primaryNamespace C.RustBuffer, secondaryNamespace C.RustBuffer, key C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod15
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod15(uniffiHandle C.uint64_t, primaryNamespace C.RustBuffer, secondaryNamespace C.RustBuffer, key C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13541,8 +14029,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod15(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod16
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod16(uniffiHandle C.uint64_t, primaryNamespace C.RustBuffer, secondaryNamespace C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod16
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod16(uniffiHandle C.uint64_t, primaryNamespace C.RustBuffer, secondaryNamespace C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13604,8 +14092,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod16(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod17
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod17(uniffiHandle C.uint64_t, pubkey C.RustBuffer, derivationPath C.RustBuffer, derivationIndex C.uint32_t, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod17
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod17(uniffiHandle C.uint64_t, pubkey C.RustBuffer, derivationPath C.RustBuffer, derivationIndex C.uint32_t, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13666,8 +14154,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod17(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod18
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod18(uniffiHandle C.uint64_t, pubkey C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod18
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod18(uniffiHandle C.uint64_t, pubkey C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13726,8 +14214,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod18(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod19
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod19(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod19
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod19(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13782,8 +14270,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod19(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod20
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod20(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod20
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod20(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13838,8 +14326,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod20(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod21
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod21(uniffiHandle C.uint64_t, primaryNamespace C.RustBuffer, secondaryNamespace C.RustBuffer, key C.RustBuffer, value C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod21
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod21(uniffiHandle C.uint64_t, primaryNamespace C.RustBuffer, secondaryNamespace C.RustBuffer, key C.RustBuffer, value C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13905,8 +14393,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod21(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod22
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod22(uniffiHandle C.uint64_t, primaryNamespace C.RustBuffer, secondaryNamespace C.RustBuffer, key C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod22
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod22(uniffiHandle C.uint64_t, primaryNamespace C.RustBuffer, secondaryNamespace C.RustBuffer, key C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -13969,8 +14457,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod22(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod23
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod23(uniffiHandle C.uint64_t, added C.RustBuffer, removedYs C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod23
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod23(uniffiHandle C.uint64_t, added C.RustBuffer, removedYs C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14030,8 +14518,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod23(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod24
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod24(uniffiHandle C.uint64_t, ys C.RustBuffer, state C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod24
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod24(uniffiHandle C.uint64_t, ys C.RustBuffer, state C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14091,8 +14579,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod24(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod25
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod25(uniffiHandle C.uint64_t, transaction C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod25
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod25(uniffiHandle C.uint64_t, transaction C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14149,8 +14637,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod25(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod26
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod26(uniffiHandle C.uint64_t, transactionId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod26
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod26(uniffiHandle C.uint64_t, transactionId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14207,8 +14695,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod26(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod27
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod27(uniffiHandle C.uint64_t, oldMintUrl C.RustBuffer, newMintUrl C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod27
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod27(uniffiHandle C.uint64_t, oldMintUrl C.RustBuffer, newMintUrl C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14268,8 +14756,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod27(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod28
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod28(uniffiHandle C.uint64_t, keysetId C.RustBuffer, count C.uint32_t, uniffiFutureCallback C.UniffiForeignFutureCompleteU32, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod28
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod28(uniffiHandle C.uint64_t, keysetId C.RustBuffer, count C.uint32_t, uniffiFutureCallback C.UniffiForeignFutureCompleteU32, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14329,8 +14817,69 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod28(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29(uniffiHandle C.uint64_t, namespace C.RustBuffer, count C.uint32_t, uniffiFutureCallback C.UniffiForeignFutureCompleteU32, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29(uniffiHandle C.uint64_t, keysetId C.RustBuffer, minimumCounter C.uint32_t, uniffiFutureCallback C.UniffiForeignFutureCompleteU32, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+	handle := uint64(uniffiHandle)
+	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
+	if !ok {
+		panic(fmt.Errorf("no callback in handle map: %d", handle))
+	}
+
+	result := make(chan C.UniffiForeignFutureResultU32, 1)
+	cancel := make(chan struct{}, 1)
+	guardHandle := cgo.NewHandle(cancel)
+	*uniffiOutDroppedCallback = C.UniffiForeignFutureDroppedCallbackStruct{
+		handle: C.uint64_t(guardHandle),
+		free:   C.UniffiForeignFutureDroppedCallback(C.cdkffi_uniffiFreeGorutine),
+	}
+
+	// Wait for compleation or cancel
+	go func() {
+		select {
+		case <-cancel:
+		case res := <-result:
+			C.call_UniffiForeignFutureCompleteU32(uniffiFutureCallback, uniffiCallbackData, res)
+		}
+	}()
+
+	// Eval callback asynchroniously
+	go func() {
+		asyncResult := &C.UniffiForeignFutureResultU32{}
+		uniffiOutReturn := &asyncResult.returnValue
+		callStatus := &asyncResult.callStatus
+		defer func() {
+			result <- *asyncResult
+		}()
+
+		res, err :=
+			uniffiObj.AdvanceKeysetCounter(
+				FfiConverterIdINSTANCE.Lift(GoRustBuffer{
+					inner: keysetId,
+				}),
+				FfiConverterUint32INSTANCE.Lift(minimumCounter),
+			)
+
+		if err != nil {
+			var actualError *FfiError
+			if errors.As(err, &actualError) {
+				*callStatus = C.RustCallStatus{
+					code:     C.int8_t(uniffiCallbackResultError),
+					errorBuf: FfiConverterFfiErrorINSTANCE.Lower(actualError),
+				}
+			} else {
+				*callStatus = C.RustCallStatus{
+					code: C.int8_t(uniffiCallbackUnexpectedResultError),
+				}
+			}
+			return
+		}
+
+		*uniffiOutReturn = FfiConverterUint32INSTANCE.Lower(res)
+	}()
+}
+
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30(uniffiHandle C.uint64_t, namespace C.RustBuffer, count C.uint32_t, uniffiFutureCallback C.UniffiForeignFutureCompleteU32, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14390,8 +14939,69 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, mintInfo C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31(uniffiHandle C.uint64_t, namespace C.RustBuffer, minimumIndex C.uint32_t, uniffiFutureCallback C.UniffiForeignFutureCompleteU32, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+	handle := uint64(uniffiHandle)
+	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
+	if !ok {
+		panic(fmt.Errorf("no callback in handle map: %d", handle))
+	}
+
+	result := make(chan C.UniffiForeignFutureResultU32, 1)
+	cancel := make(chan struct{}, 1)
+	guardHandle := cgo.NewHandle(cancel)
+	*uniffiOutDroppedCallback = C.UniffiForeignFutureDroppedCallbackStruct{
+		handle: C.uint64_t(guardHandle),
+		free:   C.UniffiForeignFutureDroppedCallback(C.cdkffi_uniffiFreeGorutine),
+	}
+
+	// Wait for compleation or cancel
+	go func() {
+		select {
+		case <-cancel:
+		case res := <-result:
+			C.call_UniffiForeignFutureCompleteU32(uniffiFutureCallback, uniffiCallbackData, res)
+		}
+	}()
+
+	// Eval callback asynchroniously
+	go func() {
+		asyncResult := &C.UniffiForeignFutureResultU32{}
+		uniffiOutReturn := &asyncResult.returnValue
+		callStatus := &asyncResult.callStatus
+		defer func() {
+			result <- *asyncResult
+		}()
+
+		res, err :=
+			uniffiObj.ReserveDerivationIndex(
+				FfiConverterStringINSTANCE.Lift(GoRustBuffer{
+					inner: namespace,
+				}),
+				FfiConverterUint32INSTANCE.Lift(minimumIndex),
+			)
+
+		if err != nil {
+			var actualError *FfiError
+			if errors.As(err, &actualError) {
+				*callStatus = C.RustCallStatus{
+					code:     C.int8_t(uniffiCallbackResultError),
+					errorBuf: FfiConverterFfiErrorINSTANCE.Lower(actualError),
+				}
+			} else {
+				*callStatus = C.RustCallStatus{
+					code: C.int8_t(uniffiCallbackUnexpectedResultError),
+				}
+			}
+			return
+		}
+
+		*uniffiOutReturn = FfiConverterUint32INSTANCE.Lower(res)
+	}()
+}
+
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, mintInfo C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14451,8 +15061,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14509,8 +15119,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, keysets C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34(uniffiHandle C.uint64_t, mintUrl C.RustBuffer, keysets C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14570,8 +15180,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33(uniffiHandle C.uint64_t, quote C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35(uniffiHandle C.uint64_t, quote C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14628,8 +15238,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14686,8 +15296,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35(uniffiHandle C.uint64_t, quote C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37(uniffiHandle C.uint64_t, quote C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14744,8 +15354,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38(uniffiHandle C.uint64_t, quoteId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14802,8 +15412,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37(uniffiHandle C.uint64_t, keyset C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39(uniffiHandle C.uint64_t, keyset C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14860,8 +15470,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14918,8 +15528,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39(uniffiHandle C.uint64_t, sagaJson C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41(uniffiHandle C.uint64_t, sagaJson C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -14976,8 +15586,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15036,8 +15646,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41(uniffiHandle C.uint64_t, sagaJson C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteI8, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43(uniffiHandle C.uint64_t, sagaJson C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteI8, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15096,8 +15706,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44(uniffiHandle C.uint64_t, id C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15154,8 +15764,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45(uniffiHandle C.uint64_t, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15210,8 +15820,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44(uniffiHandle C.uint64_t, ys C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46(uniffiHandle C.uint64_t, ys C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15271,8 +15881,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15329,8 +15939,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteRustBuffer, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15389,8 +15999,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47(uniffiHandle C.uint64_t, quoteId C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49(uniffiHandle C.uint64_t, quoteId C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15450,8 +16060,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15508,8 +16118,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49(uniffiHandle C.uint64_t, quoteId C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod51
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod51(uniffiHandle C.uint64_t, quoteId C.RustBuffer, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15569,8 +16179,8 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49(uniffiHandle C.
 	}()
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod52
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod52(uniffiHandle C.uint64_t, operationId C.RustBuffer, uniffiFutureCallback C.UniffiForeignFutureCompleteVoid, uniffiCallbackData C.uint64_t, uniffiOutDroppedCallback *C.UniffiForeignFutureDroppedCallbackStruct) {
 	handle := uint64(uniffiHandle)
 	uniffiObj, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(handle)
 	if !ok {
@@ -15628,68 +16238,70 @@ func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50(uniffiHandle C.
 }
 
 var UniffiVTableCallbackInterfaceWalletDatabaseINSTANCE = C.UniffiVTableCallbackInterfaceWalletDatabase{
-	uniffiFree:                 (C.UniffiCallbackInterfaceFree)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseFree),
-	uniffiClone:                (C.UniffiCallbackInterfaceClone)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseClone),
-	getMint:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod0)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod0),
-	getMints:                   (C.UniffiCallbackInterfaceWalletDatabaseMethod1)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod1),
-	getMintKeysets:             (C.UniffiCallbackInterfaceWalletDatabaseMethod2)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod2),
-	getKeysetById:              (C.UniffiCallbackInterfaceWalletDatabaseMethod3)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod3),
-	getMintQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod4)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod4),
-	getMintQuotes:              (C.UniffiCallbackInterfaceWalletDatabaseMethod5)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod5),
-	getUnissuedMintQuotes:      (C.UniffiCallbackInterfaceWalletDatabaseMethod6)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod6),
-	getMeltQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod7)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod7),
-	getMeltQuotes:              (C.UniffiCallbackInterfaceWalletDatabaseMethod8)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod8),
-	getKeys:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod9)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod9),
-	getProofs:                  (C.UniffiCallbackInterfaceWalletDatabaseMethod10)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod10),
-	getProofsByYs:              (C.UniffiCallbackInterfaceWalletDatabaseMethod11)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod11),
-	getBalance:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod12)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod12),
-	getTransaction:             (C.UniffiCallbackInterfaceWalletDatabaseMethod13)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod13),
-	listTransactions:           (C.UniffiCallbackInterfaceWalletDatabaseMethod14)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod14),
-	kvRead:                     (C.UniffiCallbackInterfaceWalletDatabaseMethod15)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod15),
-	kvList:                     (C.UniffiCallbackInterfaceWalletDatabaseMethod16)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod16),
-	addP2pkKey:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod17)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod17),
-	getP2pkKey:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod18)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod18),
-	listP2pkKeys:               (C.UniffiCallbackInterfaceWalletDatabaseMethod19)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod19),
-	latestP2pk:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod20)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod20),
-	kvWrite:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod21)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod21),
-	kvRemove:                   (C.UniffiCallbackInterfaceWalletDatabaseMethod22)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod22),
-	updateProofs:               (C.UniffiCallbackInterfaceWalletDatabaseMethod23)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod23),
-	updateProofsState:          (C.UniffiCallbackInterfaceWalletDatabaseMethod24)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod24),
-	addTransaction:             (C.UniffiCallbackInterfaceWalletDatabaseMethod25)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod25),
-	removeTransaction:          (C.UniffiCallbackInterfaceWalletDatabaseMethod26)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod26),
-	updateMintUrl:              (C.UniffiCallbackInterfaceWalletDatabaseMethod27)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod27),
-	incrementKeysetCounter:     (C.UniffiCallbackInterfaceWalletDatabaseMethod28)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod28),
-	incrementDerivationCounter: (C.UniffiCallbackInterfaceWalletDatabaseMethod29)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29),
-	addMint:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod30)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30),
-	removeMint:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod31)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31),
-	addMintKeysets:             (C.UniffiCallbackInterfaceWalletDatabaseMethod32)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32),
-	addMintQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod33)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33),
-	removeMintQuote:            (C.UniffiCallbackInterfaceWalletDatabaseMethod34)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34),
-	addMeltQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod35)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35),
-	removeMeltQuote:            (C.UniffiCallbackInterfaceWalletDatabaseMethod36)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36),
-	addKeys:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod37)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37),
-	removeKeys:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod38)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38),
-	addSaga:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod39)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39),
-	getSaga:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod40)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40),
-	updateSaga:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod41)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41),
-	deleteSaga:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod42)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42),
-	getIncompleteSagas:         (C.UniffiCallbackInterfaceWalletDatabaseMethod43)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43),
-	reserveProofs:              (C.UniffiCallbackInterfaceWalletDatabaseMethod44)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44),
-	releaseProofs:              (C.UniffiCallbackInterfaceWalletDatabaseMethod45)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45),
-	getReservedProofs:          (C.UniffiCallbackInterfaceWalletDatabaseMethod46)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46),
-	reserveMeltQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod47)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47),
-	releaseMeltQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod48)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48),
-	reserveMintQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod49)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49),
-	releaseMintQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod50)(C.cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50),
+	uniffiFree:                 (C.UniffiCallbackInterfaceFree)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseFree),
+	uniffiClone:                (C.UniffiCallbackInterfaceClone)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseClone),
+	getMint:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod0)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod0),
+	getMints:                   (C.UniffiCallbackInterfaceWalletDatabaseMethod1)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod1),
+	getMintKeysets:             (C.UniffiCallbackInterfaceWalletDatabaseMethod2)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod2),
+	getKeysetById:              (C.UniffiCallbackInterfaceWalletDatabaseMethod3)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod3),
+	getMintQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod4)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod4),
+	getMintQuotes:              (C.UniffiCallbackInterfaceWalletDatabaseMethod5)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod5),
+	getUnissuedMintQuotes:      (C.UniffiCallbackInterfaceWalletDatabaseMethod6)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod6),
+	getMeltQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod7)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod7),
+	getMeltQuotes:              (C.UniffiCallbackInterfaceWalletDatabaseMethod8)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod8),
+	getKeys:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod9)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod9),
+	getProofs:                  (C.UniffiCallbackInterfaceWalletDatabaseMethod10)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod10),
+	getProofsByYs:              (C.UniffiCallbackInterfaceWalletDatabaseMethod11)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod11),
+	getBalance:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod12)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod12),
+	getTransaction:             (C.UniffiCallbackInterfaceWalletDatabaseMethod13)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod13),
+	listTransactions:           (C.UniffiCallbackInterfaceWalletDatabaseMethod14)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod14),
+	kvRead:                     (C.UniffiCallbackInterfaceWalletDatabaseMethod15)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod15),
+	kvList:                     (C.UniffiCallbackInterfaceWalletDatabaseMethod16)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod16),
+	addP2pkKey:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod17)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod17),
+	getP2pkKey:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod18)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod18),
+	listP2pkKeys:               (C.UniffiCallbackInterfaceWalletDatabaseMethod19)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod19),
+	latestP2pk:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod20)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod20),
+	kvWrite:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod21)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod21),
+	kvRemove:                   (C.UniffiCallbackInterfaceWalletDatabaseMethod22)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod22),
+	updateProofs:               (C.UniffiCallbackInterfaceWalletDatabaseMethod23)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod23),
+	updateProofsState:          (C.UniffiCallbackInterfaceWalletDatabaseMethod24)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod24),
+	addTransaction:             (C.UniffiCallbackInterfaceWalletDatabaseMethod25)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod25),
+	removeTransaction:          (C.UniffiCallbackInterfaceWalletDatabaseMethod26)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod26),
+	updateMintUrl:              (C.UniffiCallbackInterfaceWalletDatabaseMethod27)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod27),
+	incrementKeysetCounter:     (C.UniffiCallbackInterfaceWalletDatabaseMethod28)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod28),
+	advanceKeysetCounter:       (C.UniffiCallbackInterfaceWalletDatabaseMethod29)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod29),
+	incrementDerivationCounter: (C.UniffiCallbackInterfaceWalletDatabaseMethod30)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod30),
+	reserveDerivationIndex:     (C.UniffiCallbackInterfaceWalletDatabaseMethod31)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod31),
+	addMint:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod32)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod32),
+	removeMint:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod33)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod33),
+	addMintKeysets:             (C.UniffiCallbackInterfaceWalletDatabaseMethod34)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod34),
+	addMintQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod35)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod35),
+	removeMintQuote:            (C.UniffiCallbackInterfaceWalletDatabaseMethod36)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod36),
+	addMeltQuote:               (C.UniffiCallbackInterfaceWalletDatabaseMethod37)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod37),
+	removeMeltQuote:            (C.UniffiCallbackInterfaceWalletDatabaseMethod38)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod38),
+	addKeys:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod39)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod39),
+	removeKeys:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod40)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod40),
+	addSaga:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod41)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod41),
+	getSaga:                    (C.UniffiCallbackInterfaceWalletDatabaseMethod42)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod42),
+	updateSaga:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod43)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod43),
+	deleteSaga:                 (C.UniffiCallbackInterfaceWalletDatabaseMethod44)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod44),
+	getIncompleteSagas:         (C.UniffiCallbackInterfaceWalletDatabaseMethod45)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod45),
+	reserveProofs:              (C.UniffiCallbackInterfaceWalletDatabaseMethod46)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod46),
+	releaseProofs:              (C.UniffiCallbackInterfaceWalletDatabaseMethod47)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod47),
+	getReservedProofs:          (C.UniffiCallbackInterfaceWalletDatabaseMethod48)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod48),
+	reserveMeltQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod49)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod49),
+	releaseMeltQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod50)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod50),
+	reserveMintQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod51)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod51),
+	releaseMintQuote:           (C.UniffiCallbackInterfaceWalletDatabaseMethod52)(C.cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseMethod52),
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseFree
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseFree(handle C.uint64_t) {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseFree
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseFree(handle C.uint64_t) {
 	FfiConverterWalletDatabaseINSTANCE.handleMap.remove(uint64(handle))
 }
 
-//export cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseClone
-func cdk_ffi_cgo_dispatchCallbackInterfaceWalletDatabaseClone(handle C.uint64_t) C.uint64_t {
+//export cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseClone
+func cdk_ffi_database_cgo_dispatchCallbackInterfaceWalletDatabaseClone(handle C.uint64_t) C.uint64_t {
 	val, ok := FfiConverterWalletDatabaseINSTANCE.handleMap.tryGet(uint64(handle))
 	if !ok {
 		panic(fmt.Errorf("no callback in handle map: %d", handle))
@@ -15705,6 +16317,10 @@ func (c FfiConverterWalletDatabase) register() {
 type WalletRepositoryInterface interface {
 	// Backup the current mint list to Nostr relays using NUT-27.
 	BackupMints(relays []string, options BackupOptions) (BackupResult, error)
+	// Create receive requests using CDK's NUT-18 builder.
+	// With nostr_pubkey, the app receives using its own identity and no wait info is returned.
+	// Without it, Nostr transport generates an ephemeral identity.
+	CreateRequest(params CreateRequestParams) (CreateRequestResult, error)
 	// Add a mint to this WalletRepository
 	CreateWallet(mintUrl MintUrl, unit *CurrencyUnit, targetProofCount *uint32) error
 	// Fetch the NUT-27 mint backup without adding mints to the repository.
@@ -15719,6 +16335,8 @@ type WalletRepositoryInterface interface {
 	FlushRateLimits()
 	// Get wallet balances for all mints
 	GetBalances() (map[WalletKey]Amount, error)
+	// Get wallet balances for wallets matching a specific currency unit
+	GetBalancesForUnit(unit CurrencyUnit) (map[WalletKey]Amount, error)
 	// Get the wallet for a mint URL and unit, creating it if it does not exist
 	//
 	// Unlike `create_wallet`, an existing wallet is returned untouched: its
@@ -15870,6 +16488,44 @@ func (_self *WalletRepository) BackupMints(relays []string, options BackupOption
 	return res, err
 }
 
+// Create receive requests using CDK's NUT-18 builder.
+// With nostr_pubkey, the app receives using its own identity and no wait info is returned.
+// Without it, Nostr transport generates an ephemeral identity.
+func (_self *WalletRepository) CreateRequest(params CreateRequestParams) (CreateRequestResult, error) {
+	_pointer := _self.ffiObject.incrementPointer("*WalletRepository")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) RustBufferI {
+			res := C.ffi_cdk_ffi_rust_future_complete_rust_buffer(handle, status)
+			return GoRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi RustBufferI) CreateRequestResult {
+			return FfiConverterCreateRequestResultINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_walletrepository_create_request(
+			_pointer, FfiConverterCreateRequestParamsINSTANCE.Lower(params)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
 // Add a mint to this WalletRepository
 func (_self *WalletRepository) CreateWallet(mintUrl MintUrl, unit *CurrencyUnit, targetProofCount *uint32) error {
 	_pointer := _self.ffiObject.incrementPointer("*WalletRepository")
@@ -15990,6 +16646,42 @@ func (_self *WalletRepository) GetBalances() (map[WalletKey]Amount, error) {
 		},
 		C.uniffi_cdk_ffi_fn_method_walletrepository_get_balances(
 			_pointer),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Get wallet balances for wallets matching a specific currency unit
+func (_self *WalletRepository) GetBalancesForUnit(unit CurrencyUnit) (map[WalletKey]Amount, error) {
+	_pointer := _self.ffiObject.incrementPointer("*WalletRepository")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) RustBufferI {
+			res := C.ffi_cdk_ffi_rust_future_complete_rust_buffer(handle, status)
+			return GoRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi RustBufferI) map[WalletKey]Amount {
+			return FfiConverterMapWalletKeyAmountINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_walletrepository_get_balances_for_unit(
+			_pointer, FfiConverterCurrencyUnitINSTANCE.Lower(unit)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
@@ -16443,8 +17135,14 @@ type WalletSqliteDatabaseInterface interface {
 	AddP2pkKey(pubkey PublicKey, derivationPath string, derivationIndex uint32) error
 	AddSaga(sagaJson string) error
 	AddTransaction(transaction Transaction) error
+	AdvanceKeysetCounter(keysetId Id, minimumCounter uint32) (uint32, error)
+	// Close this database and all wallets sharing it after stopping their operations.
+	//
+	// Waits for pending database operations and cleanup. Await this before copying
+	// the database file; dropping a handle alone does not wait for closure.
+	CloseDatabase() error
 	DeleteSaga(id string) error
-	GetBalance(mintUrl *MintUrl, unit *CurrencyUnit, state *[]ProofState) (uint64, error)
+	GetBalance(mintUrl *MintUrl, unit *CurrencyUnit, state *[]ProofState, keysetFilter *BalanceKeysetFilter) (uint64, error)
 	GetIncompleteSagas() ([]string, error)
 	GetKeys(id Id) (*Keys, error)
 	GetKeysetById(keysetId Id) (*KeySetInfo, error)
@@ -16479,6 +17177,7 @@ type WalletSqliteDatabaseInterface interface {
 	RemoveMint(mintUrl MintUrl) error
 	RemoveMintQuote(quoteId string) error
 	RemoveTransaction(transactionId TransactionId) error
+	ReserveDerivationIndex(namespace string, minimumIndex uint32) (uint32, error)
 	ReserveMeltQuote(quoteId string, operationId string) error
 	ReserveMintQuote(quoteId string, operationId string) error
 	ReserveProofs(ys []PublicKey, operationId string) error
@@ -16778,6 +17477,74 @@ func (_self *WalletSqliteDatabase) AddTransaction(transaction Transaction) error
 	return err
 }
 
+func (_self *WalletSqliteDatabase) AdvanceKeysetCounter(keysetId Id, minimumCounter uint32) (uint32, error) {
+	_pointer := _self.ffiObject.incrementPointer("*WalletSqliteDatabase")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) C.uint32_t {
+			res := C.ffi_cdk_ffi_rust_future_complete_u32(handle, status)
+			return res
+		},
+		// liftFn
+		func(ffi C.uint32_t) uint32 {
+			return FfiConverterUint32INSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_walletsqlitedatabase_advance_keyset_counter(
+			_pointer, FfiConverterIdINSTANCE.Lower(keysetId), FfiConverterUint32INSTANCE.Lower(minimumCounter)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_u32(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_u32(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Close this database and all wallets sharing it after stopping their operations.
+//
+// Waits for pending database operations and cleanup. Await this before copying
+// the database file; dropping a handle alone does not wait for closure.
+func (_self *WalletSqliteDatabase) CloseDatabase() error {
+	_pointer := _self.ffiObject.incrementPointer("*WalletSqliteDatabase")
+	defer _self.ffiObject.decrementPointer()
+	_, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) struct{} {
+			C.ffi_cdk_ffi_rust_future_complete_void(handle, status)
+			return struct{}{}
+		},
+		// liftFn
+		func(_ struct{}) struct{} { return struct{}{} },
+		C.uniffi_cdk_ffi_fn_method_walletsqlitedatabase_close_database(
+			_pointer),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_void(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_void(handle)
+		},
+	)
+
+	if err == nil {
+		return nil
+	}
+
+	return err
+}
+
 func (_self *WalletSqliteDatabase) DeleteSaga(id string) error {
 	_pointer := _self.ffiObject.incrementPointer("*WalletSqliteDatabase")
 	defer _self.ffiObject.decrementPointer()
@@ -16809,7 +17576,7 @@ func (_self *WalletSqliteDatabase) DeleteSaga(id string) error {
 	return err
 }
 
-func (_self *WalletSqliteDatabase) GetBalance(mintUrl *MintUrl, unit *CurrencyUnit, state *[]ProofState) (uint64, error) {
+func (_self *WalletSqliteDatabase) GetBalance(mintUrl *MintUrl, unit *CurrencyUnit, state *[]ProofState, keysetFilter *BalanceKeysetFilter) (uint64, error) {
 	_pointer := _self.ffiObject.incrementPointer("*WalletSqliteDatabase")
 	defer _self.ffiObject.decrementPointer()
 	res, err := uniffiRustCallAsync[*FfiError](
@@ -16824,7 +17591,7 @@ func (_self *WalletSqliteDatabase) GetBalance(mintUrl *MintUrl, unit *CurrencyUn
 			return FfiConverterUint64INSTANCE.Lift(ffi)
 		},
 		C.uniffi_cdk_ffi_fn_method_walletsqlitedatabase_get_balance(
-			_pointer, FfiConverterOptionalMintUrlINSTANCE.Lower(mintUrl), FfiConverterOptionalCurrencyUnitINSTANCE.Lower(unit), FfiConverterOptionalSequenceProofStateINSTANCE.Lower(state)),
+			_pointer, FfiConverterOptionalMintUrlINSTANCE.Lower(mintUrl), FfiConverterOptionalCurrencyUnitINSTANCE.Lower(unit), FfiConverterOptionalSequenceProofStateINSTANCE.Lower(state), FfiConverterOptionalBalanceKeysetFilterINSTANCE.Lower(keysetFilter)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_cdk_ffi_rust_future_poll_u64(handle, continuation, data)
@@ -17988,6 +18755,39 @@ func (_self *WalletSqliteDatabase) RemoveTransaction(transactionId TransactionId
 	return err
 }
 
+func (_self *WalletSqliteDatabase) ReserveDerivationIndex(namespace string, minimumIndex uint32) (uint32, error) {
+	_pointer := _self.ffiObject.incrementPointer("*WalletSqliteDatabase")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) C.uint32_t {
+			res := C.ffi_cdk_ffi_rust_future_complete_u32(handle, status)
+			return res
+		},
+		// liftFn
+		func(ffi C.uint32_t) uint32 {
+			return FfiConverterUint32INSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_method_walletsqlitedatabase_reserve_derivation_index(
+			_pointer, FfiConverterStringINSTANCE.Lower(namespace), FfiConverterUint32INSTANCE.Lower(minimumIndex)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_u32(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_u32(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
 func (_self *WalletSqliteDatabase) ReserveMeltQuote(quoteId string, operationId string) error {
 	_pointer := _self.ffiObject.incrementPointer("*WalletSqliteDatabase")
 	defer _self.ffiObject.decrementPointer()
@@ -18742,6 +19542,11 @@ type CreateRequestParams struct {
 	MintPreferred *bool
 	// Payment methods the payer's mint must support, with optional per-method fees
 	SupportedMethods []SupportedMethod
+	// Caller-selected request ID. None omits the ID.
+	PaymentId *string
+	// Public Nostr receiving key (hex or npub). None generates ephemeral keys.
+	// Used with nostr_relays; no private key is required or returned for this destination.
+	NostrPubkey *string
 }
 
 func (r *CreateRequestParams) Destroy() {
@@ -18758,6 +19563,8 @@ func (r *CreateRequestParams) Destroy() {
 	FfiDestroyerOptionalSequenceString{}.Destroy(r.Mints)
 	FfiDestroyerOptionalBool{}.Destroy(r.MintPreferred)
 	FfiDestroyerSequenceSupportedMethod{}.Destroy(r.SupportedMethods)
+	FfiDestroyerOptionalString{}.Destroy(r.PaymentId)
+	FfiDestroyerOptionalString{}.Destroy(r.NostrPubkey)
 }
 
 type FfiConverterCreateRequestParams struct{}
@@ -18783,6 +19590,8 @@ func (c FfiConverterCreateRequestParams) Read(reader io.Reader) CreateRequestPar
 		FfiConverterOptionalSequenceStringINSTANCE.Read(reader),
 		FfiConverterOptionalBoolINSTANCE.Read(reader),
 		FfiConverterSequenceSupportedMethodINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 	}
 }
 
@@ -18808,6 +19617,8 @@ func (c FfiConverterCreateRequestParams) Write(writer io.Writer, value CreateReq
 	FfiConverterOptionalSequenceStringINSTANCE.Write(writer, value.Mints)
 	FfiConverterOptionalBoolINSTANCE.Write(writer, value.MintPreferred)
 	FfiConverterSequenceSupportedMethodINSTANCE.Write(writer, value.SupportedMethods)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.PaymentId)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.NostrPubkey)
 }
 
 type FfiDestroyerCreateRequestParams struct{}
@@ -18819,11 +19630,11 @@ func (_ FfiDestroyerCreateRequestParams) Destroy(value CreateRequestParams) {
 // Result of creating a payment request
 //
 // Contains the payment request and optionally the Nostr wait info
-// if the transport was set to "nostr".
+// for an ephemeral Nostr identity. An explicit public destination returns no wait info.
 type CreateRequestResult struct {
 	// The payment request to share with the payer
 	PaymentRequest *PaymentRequest
-	// Nostr wait info (present when transport is "nostr")
+	// Nostr wait info (only for an ephemeral Nostr identity)
 	NostrWaitInfo **NostrWaitInfo
 }
 
@@ -18928,6 +19739,8 @@ type DecodedInvoice struct {
 	Expiry *uint64
 	// Description or offer description, if specified
 	Description *string
+	// BOLT11 payment hash as lowercase hex. BOLT12 offers have no payment hash.
+	PaymentHash *string
 }
 
 func (r *DecodedInvoice) Destroy() {
@@ -18935,6 +19748,7 @@ func (r *DecodedInvoice) Destroy() {
 	FfiDestroyerOptionalUint64{}.Destroy(r.AmountMsat)
 	FfiDestroyerOptionalUint64{}.Destroy(r.Expiry)
 	FfiDestroyerOptionalString{}.Destroy(r.Description)
+	FfiDestroyerOptionalString{}.Destroy(r.PaymentHash)
 }
 
 type FfiConverterDecodedInvoice struct{}
@@ -18950,6 +19764,7 @@ func (c FfiConverterDecodedInvoice) Read(reader io.Reader) DecodedInvoice {
 		FfiConverterPaymentTypeINSTANCE.Read(reader),
 		FfiConverterOptionalUint64INSTANCE.Read(reader),
 		FfiConverterOptionalUint64INSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
 	}
 }
@@ -18967,6 +19782,7 @@ func (c FfiConverterDecodedInvoice) Write(writer io.Writer, value DecodedInvoice
 	FfiConverterOptionalUint64INSTANCE.Write(writer, value.AmountMsat)
 	FfiConverterOptionalUint64INSTANCE.Write(writer, value.Expiry)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.Description)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.PaymentHash)
 }
 
 type FfiDestroyerDecodedInvoice struct{}
@@ -19198,6 +20014,9 @@ type KeySetInfo struct {
 	Active bool
 	// Input fee per thousand (ppk)
 	InputFeePpk uint64
+	// Expiry timestamp, which decides whether the wallet still spends from
+	// this keyset and which a version 01 id commits to.
+	FinalExpiry *uint64
 }
 
 func (r *KeySetInfo) Destroy() {
@@ -19205,6 +20024,7 @@ func (r *KeySetInfo) Destroy() {
 	FfiDestroyerCurrencyUnit{}.Destroy(r.Unit)
 	FfiDestroyerBool{}.Destroy(r.Active)
 	FfiDestroyerUint64{}.Destroy(r.InputFeePpk)
+	FfiDestroyerOptionalUint64{}.Destroy(r.FinalExpiry)
 }
 
 type FfiConverterKeySetInfo struct{}
@@ -19221,6 +20041,7 @@ func (c FfiConverterKeySetInfo) Read(reader io.Reader) KeySetInfo {
 		FfiConverterCurrencyUnitINSTANCE.Read(reader),
 		FfiConverterBoolINSTANCE.Read(reader),
 		FfiConverterUint64INSTANCE.Read(reader),
+		FfiConverterOptionalUint64INSTANCE.Read(reader),
 	}
 }
 
@@ -19237,6 +20058,7 @@ func (c FfiConverterKeySetInfo) Write(writer io.Writer, value KeySetInfo) {
 	FfiConverterCurrencyUnitINSTANCE.Write(writer, value.Unit)
 	FfiConverterBoolINSTANCE.Write(writer, value.Active)
 	FfiConverterUint64INSTANCE.Write(writer, value.InputFeePpk)
+	FfiConverterOptionalUint64INSTANCE.Write(writer, value.FinalExpiry)
 }
 
 type FfiDestroyerKeySetInfo struct{}
@@ -19396,6 +20218,59 @@ func (_ FfiDestroyerMeltMethodSettings) Destroy(value MeltMethodSettings) {
 	value.Destroy()
 }
 
+// FFI-compatible Melt prepare options
+type MeltPrepareOptions struct {
+	// Signing keys for P2PK/HTLC-locked input proofs; keys known to the
+	// wallet are merged in automatically
+	P2pkSigningKeys []SecretKey
+	// Preimages for HTLC-locked input proofs
+	Preimages []string
+	// Metadata
+	Metadata map[string]string
+}
+
+func (r *MeltPrepareOptions) Destroy() {
+	FfiDestroyerSequenceSecretKey{}.Destroy(r.P2pkSigningKeys)
+	FfiDestroyerSequenceString{}.Destroy(r.Preimages)
+	FfiDestroyerMapStringString{}.Destroy(r.Metadata)
+}
+
+type FfiConverterMeltPrepareOptions struct{}
+
+var FfiConverterMeltPrepareOptionsINSTANCE = FfiConverterMeltPrepareOptions{}
+
+func (c FfiConverterMeltPrepareOptions) Lift(rb RustBufferI) MeltPrepareOptions {
+	return LiftFromRustBuffer[MeltPrepareOptions](c, rb)
+}
+
+func (c FfiConverterMeltPrepareOptions) Read(reader io.Reader) MeltPrepareOptions {
+	return MeltPrepareOptions{
+		FfiConverterSequenceSecretKeyINSTANCE.Read(reader),
+		FfiConverterSequenceStringINSTANCE.Read(reader),
+		FfiConverterMapStringStringINSTANCE.Read(reader),
+	}
+}
+
+func (c FfiConverterMeltPrepareOptions) Lower(value MeltPrepareOptions) C.RustBuffer {
+	return LowerIntoRustBuffer[MeltPrepareOptions](c, value)
+}
+
+func (c FfiConverterMeltPrepareOptions) LowerExternal(value MeltPrepareOptions) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[MeltPrepareOptions](c, value))
+}
+
+func (c FfiConverterMeltPrepareOptions) Write(writer io.Writer, value MeltPrepareOptions) {
+	FfiConverterSequenceSecretKeyINSTANCE.Write(writer, value.P2pkSigningKeys)
+	FfiConverterSequenceStringINSTANCE.Write(writer, value.Preimages)
+	FfiConverterMapStringStringINSTANCE.Write(writer, value.Metadata)
+}
+
+type FfiDestroyerMeltPrepareOptions struct{}
+
+func (_ FfiDestroyerMeltPrepareOptions) Destroy(value MeltPrepareOptions) {
+	value.Destroy()
+}
+
 // FFI-compatible MeltQuote
 type MeltQuote struct {
 	// Quote ID
@@ -19415,6 +20290,10 @@ type MeltQuote struct {
 	// Expiry timestamp
 	Expiry uint64
 	// Payment proof (e.g. Lightning preimage or onchain outpoint)
+	//
+	// The alias reads the name this field had before it covered onchain
+	// outpoints, so the fallback decoder keeps the proof of a quote a host
+	// persisted then.
 	PaymentProof *string
 	// Estimated confirmation target in blocks for onchain quotes
 	EstimatedBlocks *uint32
@@ -19897,6 +20776,8 @@ type MintInfo struct {
 	TosUrl *string
 	// max length the mint accepts for any array in a request
 	MaxArrayLength *uint64
+	// `true` if the mint's ecash is not backed by real funds
+	Demo *bool
 }
 
 func (r *MintInfo) Destroy() {
@@ -19913,6 +20794,7 @@ func (r *MintInfo) Destroy() {
 	FfiDestroyerOptionalUint64{}.Destroy(r.Time)
 	FfiDestroyerOptionalString{}.Destroy(r.TosUrl)
 	FfiDestroyerOptionalUint64{}.Destroy(r.MaxArrayLength)
+	FfiDestroyerOptionalBool{}.Destroy(r.Demo)
 }
 
 type FfiConverterMintInfo struct{}
@@ -19938,6 +20820,7 @@ func (c FfiConverterMintInfo) Read(reader io.Reader) MintInfo {
 		FfiConverterOptionalUint64INSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterOptionalUint64INSTANCE.Read(reader),
+		FfiConverterOptionalBoolINSTANCE.Read(reader),
 	}
 }
 
@@ -19963,6 +20846,7 @@ func (c FfiConverterMintInfo) Write(writer io.Writer, value MintInfo) {
 	FfiConverterOptionalUint64INSTANCE.Write(writer, value.Time)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.TosUrl)
 	FfiConverterOptionalUint64INSTANCE.Write(writer, value.MaxArrayLength)
+	FfiConverterOptionalBoolINSTANCE.Write(writer, value.Demo)
 }
 
 type FfiDestroyerMintInfo struct{}
@@ -20518,11 +21402,15 @@ type Nut13Options struct {
 	BatchSize uint32
 	// Number of consecutive empty batches that terminate the scan
 	MaxGap uint32
+	// Starting position, applied independently to each keyset.
+	// Omit or pass `None` to scan every keyset from index zero.
+	Start *RestoreStart
 }
 
 func (r *Nut13Options) Destroy() {
 	FfiDestroyerUint32{}.Destroy(r.BatchSize)
 	FfiDestroyerUint32{}.Destroy(r.MaxGap)
+	FfiDestroyerOptionalRestoreStart{}.Destroy(r.Start)
 }
 
 type FfiConverterNut13Options struct{}
@@ -20537,6 +21425,7 @@ func (c FfiConverterNut13Options) Read(reader io.Reader) Nut13Options {
 	return Nut13Options{
 		FfiConverterUint32INSTANCE.Read(reader),
 		FfiConverterUint32INSTANCE.Read(reader),
+		FfiConverterOptionalRestoreStartINSTANCE.Read(reader),
 	}
 }
 
@@ -20551,6 +21440,7 @@ func (c FfiConverterNut13Options) LowerExternal(value Nut13Options) ExternalCRus
 func (c FfiConverterNut13Options) Write(writer io.Writer, value Nut13Options) {
 	FfiConverterUint32INSTANCE.Write(writer, value.BatchSize)
 	FfiConverterUint32INSTANCE.Write(writer, value.MaxGap)
+	FfiConverterOptionalRestoreStartINSTANCE.Write(writer, value.Start)
 }
 
 type FfiDestroyerNut13Options struct{}
@@ -21769,12 +22659,17 @@ type Restored struct {
 	Spent   Amount
 	Unspent Amount
 	Pending Amount
+	// Next derivation index to scan for each keyset in this wallet.
+	// Pass to `RestoreStart::KeysetIndices` to continue from each keyset's
+	// next index (completed keysets still re-probe their `max_gap` empty tail).
+	NextKeysetIndices map[string]uint32
 }
 
 func (r *Restored) Destroy() {
 	FfiDestroyerAmount{}.Destroy(r.Spent)
 	FfiDestroyerAmount{}.Destroy(r.Unspent)
 	FfiDestroyerAmount{}.Destroy(r.Pending)
+	FfiDestroyerMapStringUint32{}.Destroy(r.NextKeysetIndices)
 }
 
 type FfiConverterRestored struct{}
@@ -21790,6 +22685,7 @@ func (c FfiConverterRestored) Read(reader io.Reader) Restored {
 		FfiConverterAmountINSTANCE.Read(reader),
 		FfiConverterAmountINSTANCE.Read(reader),
 		FfiConverterAmountINSTANCE.Read(reader),
+		FfiConverterMapStringUint32INSTANCE.Read(reader),
 	}
 }
 
@@ -21805,6 +22701,7 @@ func (c FfiConverterRestored) Write(writer io.Writer, value Restored) {
 	FfiConverterAmountINSTANCE.Write(writer, value.Spent)
 	FfiConverterAmountINSTANCE.Write(writer, value.Unspent)
 	FfiConverterAmountINSTANCE.Write(writer, value.Pending)
+	FfiConverterMapStringUint32INSTANCE.Write(writer, value.NextKeysetIndices)
 }
 
 type FfiDestroyerRestored struct{}
@@ -22557,6 +23454,83 @@ func (_ FfiDestroyerWalletRepositoryConfig) Destroy(value WalletRepositoryConfig
 	value.Destroy()
 }
 
+// Keyset ID filter applied when aggregating balances in storage
+//
+// An empty `Include` list matches no proofs, so the balance is zero. An empty
+// `Exclude` list excludes nothing, so it is the same as passing no filter.
+type BalanceKeysetFilter interface {
+	Destroy()
+}
+
+// Count only proofs belonging to one of these keyset IDs
+type BalanceKeysetFilterInclude struct {
+	Ids []Id
+}
+
+func (e BalanceKeysetFilterInclude) Destroy() {
+	FfiDestroyerSequenceId{}.Destroy(e.Ids)
+}
+
+// Count all proofs except those belonging to one of these keyset IDs
+type BalanceKeysetFilterExclude struct {
+	Ids []Id
+}
+
+func (e BalanceKeysetFilterExclude) Destroy() {
+	FfiDestroyerSequenceId{}.Destroy(e.Ids)
+}
+
+type FfiConverterBalanceKeysetFilter struct{}
+
+var FfiConverterBalanceKeysetFilterINSTANCE = FfiConverterBalanceKeysetFilter{}
+
+func (c FfiConverterBalanceKeysetFilter) Lift(rb RustBufferI) BalanceKeysetFilter {
+	return LiftFromRustBuffer[BalanceKeysetFilter](c, rb)
+}
+
+func (c FfiConverterBalanceKeysetFilter) Lower(value BalanceKeysetFilter) C.RustBuffer {
+	return LowerIntoRustBuffer[BalanceKeysetFilter](c, value)
+}
+
+func (c FfiConverterBalanceKeysetFilter) LowerExternal(value BalanceKeysetFilter) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[BalanceKeysetFilter](c, value))
+}
+func (FfiConverterBalanceKeysetFilter) Read(reader io.Reader) BalanceKeysetFilter {
+	id := readInt32(reader)
+	switch id {
+	case 1:
+		return BalanceKeysetFilterInclude{
+			FfiConverterSequenceIdINSTANCE.Read(reader),
+		}
+	case 2:
+		return BalanceKeysetFilterExclude{
+			FfiConverterSequenceIdINSTANCE.Read(reader),
+		}
+	default:
+		panic(fmt.Sprintf("invalid enum value %v in FfiConverterBalanceKeysetFilter.Read()", id))
+	}
+}
+
+func (FfiConverterBalanceKeysetFilter) Write(writer io.Writer, value BalanceKeysetFilter) {
+	switch variant_value := value.(type) {
+	case BalanceKeysetFilterInclude:
+		writeInt32(writer, 1)
+		FfiConverterSequenceIdINSTANCE.Write(writer, variant_value.Ids)
+	case BalanceKeysetFilterExclude:
+		writeInt32(writer, 2)
+		FfiConverterSequenceIdINSTANCE.Write(writer, variant_value.Ids)
+	default:
+		_ = variant_value
+		panic(fmt.Sprintf("invalid enum value `%v` in FfiConverterBalanceKeysetFilter.Write", value))
+	}
+}
+
+type FfiDestroyerBalanceKeysetFilter struct{}
+
+func (_ FfiDestroyerBalanceKeysetFilter) Destroy(value BalanceKeysetFilter) {
+	value.Destroy()
+}
+
 // Bitcoin network for on-chain address validation.
 //
 // This determines which address prefixes are accepted when parsing a BIP 321
@@ -22725,7 +23699,7 @@ type FfiError struct {
 	err error
 }
 
-// Convience method to turn *FfiError into error
+// Convenience method to turn *FfiError into error
 // Avoiding treating nil pointer as non nil error interface
 func (err *FfiError) AsError() error {
 	if err == nil {
@@ -22747,6 +23721,7 @@ func (err FfiError) Unwrap() error {
 var ErrFfiErrorCdk = fmt.Errorf("FfiErrorCdk")
 var ErrFfiErrorInternal = fmt.Errorf("FfiErrorInternal")
 var ErrFfiErrorPaymentRequestDeliveryFailed = fmt.Errorf("FfiErrorPaymentRequestDeliveryFailed")
+var ErrFfiErrorRestoreInterrupted = fmt.Errorf("FfiErrorRestoreInterrupted")
 
 // Variant structs
 // CDK error with protocol-compliant error code
@@ -22863,6 +23838,58 @@ func (self FfiErrorPaymentRequestDeliveryFailed) Is(target error) bool {
 	return target == ErrFfiErrorPaymentRequestDeliveryFailed
 }
 
+// Seed restore failed after completing at least one batch.
+//
+// Pass `partial.next_keyset_indices` to `RestoreStart::KeysetIndices` to
+// resume from the interrupted batch (completed keysets still re-probe
+// their `max_gap` empty tail from their next index).
+type FfiErrorRestoreInterrupted struct {
+	Partial      Restored
+	Code         uint32
+	ErrorMessage string
+}
+
+// Seed restore failed after completing at least one batch.
+//
+// Pass `partial.next_keyset_indices` to `RestoreStart::KeysetIndices` to
+// resume from the interrupted batch (completed keysets still re-probe
+// their `max_gap` empty tail from their next index).
+func NewFfiErrorRestoreInterrupted(
+	partial Restored,
+	code uint32,
+	errorMessage string,
+) *FfiError {
+	return &FfiError{err: &FfiErrorRestoreInterrupted{
+		Partial:      partial,
+		Code:         code,
+		ErrorMessage: errorMessage}}
+}
+
+func (e FfiErrorRestoreInterrupted) destroy() {
+	FfiDestroyerRestored{}.Destroy(e.Partial)
+	FfiDestroyerUint32{}.Destroy(e.Code)
+	FfiDestroyerString{}.Destroy(e.ErrorMessage)
+}
+
+func (err FfiErrorRestoreInterrupted) Error() string {
+	return fmt.Sprint("RestoreInterrupted",
+		": ",
+
+		"Partial=",
+		err.Partial,
+		", ",
+		"Code=",
+		err.Code,
+		", ",
+		"ErrorMessage=",
+		err.ErrorMessage,
+	)
+}
+
+func (self FfiErrorRestoreInterrupted) Is(target error) bool {
+	return target == ErrFfiErrorRestoreInterrupted
+}
+
 type FfiConverterFfiError struct{}
 
 var FfiConverterFfiErrorINSTANCE = FfiConverterFfiError{}
@@ -22897,6 +23924,12 @@ func (c FfiConverterFfiError) Read(reader io.Reader) *FfiError {
 			OperationId:  FfiConverterStringINSTANCE.Read(reader),
 			ErrorMessage: FfiConverterStringINSTANCE.Read(reader),
 		}}
+	case 4:
+		return &FfiError{&FfiErrorRestoreInterrupted{
+			Partial:      FfiConverterRestoredINSTANCE.Read(reader),
+			Code:         FfiConverterUint32INSTANCE.Read(reader),
+			ErrorMessage: FfiConverterStringINSTANCE.Read(reader),
+		}}
 	default:
 		panic(fmt.Sprintf("Unknown error code %d in FfiConverterFfiError.Read()", errorID))
 	}
@@ -22915,6 +23948,11 @@ func (c FfiConverterFfiError) Write(writer io.Writer, value *FfiError) {
 		writeInt32(writer, 3)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.OperationId)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.ErrorMessage)
+	case *FfiErrorRestoreInterrupted:
+		writeInt32(writer, 4)
+		FfiConverterRestoredINSTANCE.Write(writer, variantValue.Partial)
+		FfiConverterUint32INSTANCE.Write(writer, variantValue.Code)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.ErrorMessage)
 	default:
 		_ = variantValue
 		panic(fmt.Sprintf("invalid error value `%v` in FfiConverterFfiError.Write", value))
@@ -22930,6 +23968,8 @@ func (_ FfiDestroyerFfiError) Destroy(value *FfiError) {
 	case FfiErrorInternal:
 		variantValue.destroy()
 	case FfiErrorPaymentRequestDeliveryFailed:
+		variantValue.destroy()
+	case FfiErrorRestoreInterrupted:
 		variantValue.destroy()
 	default:
 		_ = variantValue
@@ -23469,6 +24509,10 @@ const (
 	QuoteStatePaid    QuoteState = 2
 	QuoteStatePending QuoteState = 3
 	QuoteStateIssued  QuoteState = 4
+	// Melt quote whose payment outcome is not known yet
+	QuoteStateUnknown QuoteState = 5
+	// Melt quote whose payment failed
+	QuoteStateFailed QuoteState = 6
 )
 
 type FfiConverterQuoteState struct{}
@@ -23602,6 +24646,102 @@ func (FfiConverterRateLimit) Write(writer io.Writer, value RateLimit) {
 type FfiDestroyerRateLimit struct{}
 
 func (_ FfiDestroyerRateLimit) Destroy(value RateLimit) {
+	value.Destroy()
+}
+
+// Starting position for each keyset during a seed restore.
+type RestoreStart interface {
+	Destroy()
+}
+
+// Scan every keyset from index zero.
+type RestoreStartFromZero struct {
+}
+
+func (e RestoreStartFromZero) Destroy() {
+}
+
+// Inclusive starting indices keyed by encoded keyset ID.
+// Missing wallet keysets start at zero; unknown or duplicate keyset IDs
+// are rejected. An index of `u32::MAX` indicates an exhausted keyset with
+// nothing left to scan.
+//
+// Empty batches below the stored counter do not count toward the gap limit.
+// Obtain per-keyset positions from `Restored.next_keyset_indices` after a
+// completed restore or from `FfiError::RestoreInterrupted` after an
+// interrupted restore.
+type RestoreStartKeysetIndices struct {
+	Indices map[string]uint32
+}
+
+func (e RestoreStartKeysetIndices) Destroy() {
+	FfiDestroyerMapStringUint32{}.Destroy(e.Indices)
+}
+
+// Subtract a lookback from each stored next derivation index, clamped to
+// zero. Batches before the stored counter do not count toward the gap limit.
+// Counters track secret allocation, not completed recovery work, so this
+// does not reliably resume an interrupted scan.
+type RestoreStartLookback struct {
+	Count uint32
+}
+
+func (e RestoreStartLookback) Destroy() {
+	FfiDestroyerUint32{}.Destroy(e.Count)
+}
+
+type FfiConverterRestoreStart struct{}
+
+var FfiConverterRestoreStartINSTANCE = FfiConverterRestoreStart{}
+
+func (c FfiConverterRestoreStart) Lift(rb RustBufferI) RestoreStart {
+	return LiftFromRustBuffer[RestoreStart](c, rb)
+}
+
+func (c FfiConverterRestoreStart) Lower(value RestoreStart) C.RustBuffer {
+	return LowerIntoRustBuffer[RestoreStart](c, value)
+}
+
+func (c FfiConverterRestoreStart) LowerExternal(value RestoreStart) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[RestoreStart](c, value))
+}
+func (FfiConverterRestoreStart) Read(reader io.Reader) RestoreStart {
+	id := readInt32(reader)
+	switch id {
+	case 1:
+		return RestoreStartFromZero{}
+	case 2:
+		return RestoreStartKeysetIndices{
+			FfiConverterMapStringUint32INSTANCE.Read(reader),
+		}
+	case 3:
+		return RestoreStartLookback{
+			FfiConverterUint32INSTANCE.Read(reader),
+		}
+	default:
+		panic(fmt.Sprintf("invalid enum value %v in FfiConverterRestoreStart.Read()", id))
+	}
+}
+
+func (FfiConverterRestoreStart) Write(writer io.Writer, value RestoreStart) {
+	switch variant_value := value.(type) {
+	case RestoreStartFromZero:
+		writeInt32(writer, 1)
+	case RestoreStartKeysetIndices:
+		writeInt32(writer, 2)
+		FfiConverterMapStringUint32INSTANCE.Write(writer, variant_value.Indices)
+	case RestoreStartLookback:
+		writeInt32(writer, 3)
+		FfiConverterUint32INSTANCE.Write(writer, variant_value.Count)
+	default:
+		_ = variant_value
+		panic(fmt.Sprintf("invalid enum value `%v` in FfiConverterRestoreStart.Write", value))
+	}
+}
+
+type FfiDestroyerRestoreStart struct{}
+
+func (_ FfiDestroyerRestoreStart) Destroy(value RestoreStart) {
 	value.Destroy()
 }
 
@@ -25155,6 +26295,47 @@ func (_ FfiDestroyerOptionalTransaction) Destroy(value *Transaction) {
 	}
 }
 
+type FfiConverterOptionalBalanceKeysetFilter struct{}
+
+var FfiConverterOptionalBalanceKeysetFilterINSTANCE = FfiConverterOptionalBalanceKeysetFilter{}
+
+func (c FfiConverterOptionalBalanceKeysetFilter) Lift(rb RustBufferI) *BalanceKeysetFilter {
+	return LiftFromRustBuffer[*BalanceKeysetFilter](c, rb)
+}
+
+func (_ FfiConverterOptionalBalanceKeysetFilter) Read(reader io.Reader) *BalanceKeysetFilter {
+	if readInt8(reader) == 0 {
+		return nil
+	}
+	temp := FfiConverterBalanceKeysetFilterINSTANCE.Read(reader)
+	return &temp
+}
+
+func (c FfiConverterOptionalBalanceKeysetFilter) Lower(value *BalanceKeysetFilter) C.RustBuffer {
+	return LowerIntoRustBuffer[*BalanceKeysetFilter](c, value)
+}
+
+func (c FfiConverterOptionalBalanceKeysetFilter) LowerExternal(value *BalanceKeysetFilter) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[*BalanceKeysetFilter](c, value))
+}
+
+func (_ FfiConverterOptionalBalanceKeysetFilter) Write(writer io.Writer, value *BalanceKeysetFilter) {
+	if value == nil {
+		writeInt8(writer, 0)
+	} else {
+		writeInt8(writer, 1)
+		FfiConverterBalanceKeysetFilterINSTANCE.Write(writer, *value)
+	}
+}
+
+type FfiDestroyerOptionalBalanceKeysetFilter struct{}
+
+func (_ FfiDestroyerOptionalBalanceKeysetFilter) Destroy(value *BalanceKeysetFilter) {
+	if value != nil {
+		FfiDestroyerBalanceKeysetFilter{}.Destroy(*value)
+	}
+}
+
 type FfiConverterOptionalCurrencyUnit struct{}
 
 var FfiConverterOptionalCurrencyUnitINSTANCE = FfiConverterOptionalCurrencyUnit{}
@@ -25398,6 +26579,47 @@ type FfiDestroyerOptionalRateLimit struct{}
 func (_ FfiDestroyerOptionalRateLimit) Destroy(value *RateLimit) {
 	if value != nil {
 		FfiDestroyerRateLimit{}.Destroy(*value)
+	}
+}
+
+type FfiConverterOptionalRestoreStart struct{}
+
+var FfiConverterOptionalRestoreStartINSTANCE = FfiConverterOptionalRestoreStart{}
+
+func (c FfiConverterOptionalRestoreStart) Lift(rb RustBufferI) *RestoreStart {
+	return LiftFromRustBuffer[*RestoreStart](c, rb)
+}
+
+func (_ FfiConverterOptionalRestoreStart) Read(reader io.Reader) *RestoreStart {
+	if readInt8(reader) == 0 {
+		return nil
+	}
+	temp := FfiConverterRestoreStartINSTANCE.Read(reader)
+	return &temp
+}
+
+func (c FfiConverterOptionalRestoreStart) Lower(value *RestoreStart) C.RustBuffer {
+	return LowerIntoRustBuffer[*RestoreStart](c, value)
+}
+
+func (c FfiConverterOptionalRestoreStart) LowerExternal(value *RestoreStart) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[*RestoreStart](c, value))
+}
+
+func (_ FfiConverterOptionalRestoreStart) Write(writer io.Writer, value *RestoreStart) {
+	if value == nil {
+		writeInt8(writer, 0)
+	} else {
+		writeInt8(writer, 1)
+		FfiConverterRestoreStartINSTANCE.Write(writer, *value)
+	}
+}
+
+type FfiDestroyerOptionalRestoreStart struct{}
+
+func (_ FfiDestroyerOptionalRestoreStart) Destroy(value *RestoreStart) {
+	if value != nil {
+		FfiDestroyerRestoreStart{}.Destroy(*value)
 	}
 }
 
@@ -26190,6 +27412,53 @@ type FfiDestroyerSequenceFinalizedMelt struct{}
 func (FfiDestroyerSequenceFinalizedMelt) Destroy(sequence []FinalizedMelt) {
 	for _, value := range sequence {
 		FfiDestroyerFinalizedMelt{}.Destroy(value)
+	}
+}
+
+type FfiConverterSequenceId struct{}
+
+var FfiConverterSequenceIdINSTANCE = FfiConverterSequenceId{}
+
+func (c FfiConverterSequenceId) Lift(rb RustBufferI) []Id {
+	return LiftFromRustBuffer[[]Id](c, rb)
+}
+
+func (c FfiConverterSequenceId) Read(reader io.Reader) []Id {
+	length := readInt32(reader)
+	if length == 0 {
+		return nil
+	}
+	result := make([]Id, 0, length)
+	for i := int32(0); i < length; i++ {
+		result = append(result, FfiConverterIdINSTANCE.Read(reader))
+	}
+	return result
+}
+
+func (c FfiConverterSequenceId) Lower(value []Id) C.RustBuffer {
+	return LowerIntoRustBuffer[[]Id](c, value)
+}
+
+func (c FfiConverterSequenceId) LowerExternal(value []Id) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[[]Id](c, value))
+}
+
+func (c FfiConverterSequenceId) Write(writer io.Writer, value []Id) {
+	if len(value) > math.MaxInt32 {
+		panic("[]Id is too large to fit into Int32")
+	}
+
+	writeInt32(writer, int32(len(value)))
+	for _, item := range value {
+		FfiConverterIdINSTANCE.Write(writer, item)
+	}
+}
+
+type FfiDestroyerSequenceId struct{}
+
+func (FfiDestroyerSequenceId) Destroy(sequence []Id) {
+	for _, value := range sequence {
+		FfiDestroyerId{}.Destroy(value)
 	}
 }
 
@@ -27322,6 +28591,54 @@ func (_ FfiDestroyerMapUint64String) Destroy(mapValue map[uint64]string) {
 	}
 }
 
+type FfiConverterMapStringUint32 struct{}
+
+var FfiConverterMapStringUint32INSTANCE = FfiConverterMapStringUint32{}
+
+func (c FfiConverterMapStringUint32) Lift(rb RustBufferI) map[string]uint32 {
+	return LiftFromRustBuffer[map[string]uint32](c, rb)
+}
+
+func (_ FfiConverterMapStringUint32) Read(reader io.Reader) map[string]uint32 {
+	result := make(map[string]uint32)
+	length := readInt32(reader)
+	for i := int32(0); i < length; i++ {
+		key := FfiConverterStringINSTANCE.Read(reader)
+		value := FfiConverterUint32INSTANCE.Read(reader)
+		result[key] = value
+	}
+	return result
+}
+
+func (c FfiConverterMapStringUint32) Lower(value map[string]uint32) C.RustBuffer {
+	return LowerIntoRustBuffer[map[string]uint32](c, value)
+}
+
+func (c FfiConverterMapStringUint32) LowerExternal(value map[string]uint32) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[map[string]uint32](c, value))
+}
+
+func (_ FfiConverterMapStringUint32) Write(writer io.Writer, mapValue map[string]uint32) {
+	if len(mapValue) > math.MaxInt32 {
+		panic("map[string]uint32 is too large to fit into Int32")
+	}
+
+	writeInt32(writer, int32(len(mapValue)))
+	for key, value := range mapValue {
+		FfiConverterStringINSTANCE.Write(writer, key)
+		FfiConverterUint32INSTANCE.Write(writer, value)
+	}
+}
+
+type FfiDestroyerMapStringUint32 struct{}
+
+func (_ FfiDestroyerMapStringUint32) Destroy(mapValue map[string]uint32) {
+	for key, value := range mapValue {
+		FfiDestroyerString{}.Destroy(key)
+		FfiDestroyerUint32{}.Destroy(value)
+	}
+}
+
 type FfiConverterMapStringString struct{}
 
 var FfiConverterMapStringStringINSTANCE = FfiConverterMapStringString{}
@@ -27555,9 +28872,13 @@ func uniffiRustCallAsync[E any, T any, F any](
 		pollResult = <-waiter
 	}
 
+	var goValue T
 	ffiValue, err := rustCallWithError(errConverter, func(status *C.RustCallStatus) F {
 		return completeFunc(rustFuture, status)
 	})
+	if value := reflect.ValueOf(err); value.IsValid() && !value.IsZero() {
+		return goValue, err
+	}
 	return liftFunc(ffiValue), err
 }
 
@@ -27591,6 +28912,91 @@ func CreateBip321Uri(creq *string, bolt11 *string, bolt12 *string) string {
 	}))
 }
 
+// Parse a BIP 321 `bitcoin:` URI or standalone payment instruction string,
+// validating on-chain addresses against the given [`bitcoin::Network`].
+//
+// Returns a [`ParsedPaymentInstruction`] from a BIP 321 URI or standalone
+// payment string (Cashu, BOLT11, BOLT12, or on-chain address).
+//
+// ```text
+// val parsed = parseBip321PaymentInstruction(
+// "bitcoin:?creq=CREQB1...&lightning=lnbc100n1p...",
+// Network.BITCOIN
+// )
+// // parsed.cashuRequests and parsed.bolt11Invoices are populated when present
+// ```
+func ParseBip321PaymentInstruction(instruction string, network BitcoinNetwork) (ParsedPaymentInstruction, error) {
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) RustBufferI {
+			res := C.ffi_cdk_ffi_rust_future_complete_rust_buffer(handle, status)
+			return GoRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi RustBufferI) ParsedPaymentInstruction {
+			return FfiConverterParsedPaymentInstructionINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_func_parse_bip321_payment_instruction(FfiConverterStringINSTANCE.Lower(instruction), FfiConverterBitcoinNetworkINSTANCE.Lower(network)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Resolve a BIP353 human-readable address into a parsed payment instruction.
+//
+// This uses the wallet's configured connector to resolve the address, then parses the resolved
+// `bitcoin:` URI into a [`ParsedPaymentInstruction`] so callers can inspect the available
+// methods before deciding how to pay or whether a BIP353 melt is possible.
+//
+// The `network` parameter controls which on-chain address prefixes are accepted
+// in the resolved URI.
+func ResolveBip353PaymentInstruction(wallet *Wallet, address string, network BitcoinNetwork) (ParsedPaymentInstruction, error) {
+	res, err := uniffiRustCallAsync[*FfiError](
+		FfiConverterFfiErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) RustBufferI {
+			res := C.ffi_cdk_ffi_rust_future_complete_rust_buffer(handle, status)
+			return GoRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi RustBufferI) ParsedPaymentInstruction {
+			return FfiConverterParsedPaymentInstructionINSTANCE.Lift(ffi)
+		},
+		C.uniffi_cdk_ffi_fn_func_resolve_bip353_payment_instruction(FfiConverterWalletINSTANCE.Lower(wallet), FfiConverterStringINSTANCE.Lower(address), FfiConverterBitcoinNetworkINSTANCE.Lower(network)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_cdk_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
 // Factory helpers returning a CDK wallet database behind the FFI trait
 func CreateWalletDb(backend WalletDbBackend) (WalletDatabase, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) C.uint64_t {
@@ -27617,639 +29023,17 @@ func CustomWalletStore(db WalletDatabase) WalletStore {
 	}))
 }
 
-// Decode AuthProof from JSON string
-func DecodeAuthProof(json string) (AuthProof, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_auth_proof(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue AuthProof
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterAuthProofINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode Conditions from JSON string
-func DecodeConditions(json string) (Conditions, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_conditions(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue Conditions
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterConditionsINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode ContactInfo from JSON string
-func DecodeContactInfo(json string) (ContactInfo, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_contact_info(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue ContactInfo
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterContactInfoINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode CreateRequestParams from JSON string
-func DecodeCreateRequestParams(json string) (CreateRequestParams, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_create_request_params(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue CreateRequestParams
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterCreateRequestParamsINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode a bolt11 invoice or bolt12 offer from a string
+// Create a SQLite-backed wallet store.
 //
-// This function attempts to parse the input as a bolt11 invoice first,
-// then as a bolt12 offer if bolt11 parsing fails.
-//
-// # Arguments
-//
-// * `invoice_str` - The invoice or offer string to decode
-//
-// # Returns
-//
-// * `Ok(DecodedInvoice)` - Successfully decoded invoice/offer information
-// * `Err(FfiError)` - Failed to parse as either bolt11 or bolt12
-//
-// # Example
-//
-// ```kotlin
-// val decoded = decodeInvoice("lnbc...")
-// when (decoded.paymentType) {
-// PaymentType.BOLT11 -> println("Bolt11 invoice")
-// PaymentType.BOLT12 -> println("Bolt12 offer")
-// }
-// ```
-func DecodeInvoice(invoiceStr string) (DecodedInvoice, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+// Wallet operations may later write to this SQLite database. Mobile hosts are
+// responsible for choosing a durable file path and coordinating background
+// lifecycle transitions around wallet calls.
+func SqliteWalletStore(path string) WalletStore {
+	return FfiConverterWalletStoreINSTANCE.Lift(rustCall(func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_invoice(FfiConverterStringINSTANCE.Lower(invoiceStr), _uniffiStatus),
+			inner: C.uniffi_cdk_ffi_fn_func_sqlite_wallet_store(FfiConverterStringINSTANCE.Lower(path), _uniffiStatus),
 		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue DecodedInvoice
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterDecodedInvoiceINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode KeySet from JSON string
-func DecodeKeySet(json string) (KeySet, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_key_set(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue KeySet
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterKeySetINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode KeySetInfo from JSON string
-func DecodeKeySetInfo(json string) (KeySetInfo, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_key_set_info(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue KeySetInfo
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterKeySetInfoINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode Keys from JSON string
-func DecodeKeys(json string) (Keys, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_keys(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue Keys
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterKeysINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode MeltQuote from JSON string
-func DecodeMeltQuote(json string) (MeltQuote, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_melt_quote(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue MeltQuote
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterMeltQuoteINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode MintInfo from JSON string
-func DecodeMintInfo(json string) (MintInfo, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_mint_info(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue MintInfo
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterMintInfoINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode MintQuote from JSON string
-func DecodeMintQuote(json string) (MintQuote, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_mint_quote(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue MintQuote
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterMintQuoteINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode MintVersion from JSON string
-func DecodeMintVersion(json string) (MintVersion, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_mint_version(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue MintVersion
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterMintVersionINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode Nuts from JSON string
-func DecodeNuts(json string) (Nuts, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_nuts(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue Nuts
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterNutsINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode a payment request from its encoded string representation
-func DecodePaymentRequest(encoded string) (*PaymentRequest, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) C.uint64_t {
-		return C.uniffi_cdk_ffi_fn_func_decode_payment_request(FfiConverterStringINSTANCE.Lower(encoded), _uniffiStatus)
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue *PaymentRequest
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterPaymentRequestINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode ProofInfo from JSON string
-func DecodeProofInfo(json string) (ProofInfo, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_proof_info(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue ProofInfo
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterProofInfoINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode ProofStateUpdate from JSON string
-func DecodeProofStateUpdate(json string) (ProofStateUpdate, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_proof_state_update(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue ProofStateUpdate
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterProofStateUpdateINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode ReceiveOptions from JSON string
-func DecodeReceiveOptions(json string) (ReceiveOptions, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_receive_options(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue ReceiveOptions
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterReceiveOptionsINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode SendMemo from JSON string
-func DecodeSendMemo(json string) (SendMemo, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_send_memo(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue SendMemo
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterSendMemoINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode SendOptions from JSON string
-func DecodeSendOptions(json string) (SendOptions, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_send_options(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue SendOptions
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterSendOptionsINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode SubscribeParams from JSON string
-func DecodeSubscribeParams(json string) (SubscribeParams, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_subscribe_params(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue SubscribeParams
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterSubscribeParamsINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Decode Transaction from JSON string
-func DecodeTransaction(json string) (Transaction, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_decode_transaction(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue Transaction
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterTransactionINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode AuthProof to JSON string
-func EncodeAuthProof(proof AuthProof) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_auth_proof(FfiConverterAuthProofINSTANCE.Lower(proof), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode Conditions to JSON string
-func EncodeConditions(conditions Conditions) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_conditions(FfiConverterConditionsINSTANCE.Lower(conditions), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode ContactInfo to JSON string
-func EncodeContactInfo(info ContactInfo) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_contact_info(FfiConverterContactInfoINSTANCE.Lower(info), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode CreateRequestParams to JSON string
-func EncodeCreateRequestParams(params CreateRequestParams) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_create_request_params(FfiConverterCreateRequestParamsINSTANCE.Lower(params), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode KeySet to JSON string
-func EncodeKeySet(keyset KeySet) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_key_set(FfiConverterKeySetINSTANCE.Lower(keyset), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode KeySetInfo to JSON string
-func EncodeKeySetInfo(info KeySetInfo) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_key_set_info(FfiConverterKeySetInfoINSTANCE.Lower(info), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode Keys to JSON string
-func EncodeKeys(keys Keys) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_keys(FfiConverterKeysINSTANCE.Lower(keys), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode MeltQuote to JSON string
-func EncodeMeltQuote(quote MeltQuote) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_melt_quote(FfiConverterMeltQuoteINSTANCE.Lower(quote), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode MintInfo to JSON string
-func EncodeMintInfo(info MintInfo) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_mint_info(FfiConverterMintInfoINSTANCE.Lower(info), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode MintQuote to JSON string
-func EncodeMintQuote(quote MintQuote) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_mint_quote(FfiConverterMintQuoteINSTANCE.Lower(quote), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode MintVersion to JSON string
-func EncodeMintVersion(version MintVersion) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_mint_version(FfiConverterMintVersionINSTANCE.Lower(version), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode Nuts to JSON string
-func EncodeNuts(nuts Nuts) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_nuts(FfiConverterNutsINSTANCE.Lower(nuts), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode ProofInfo to JSON string
-func EncodeProofInfo(info ProofInfo) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_proof_info(FfiConverterProofInfoINSTANCE.Lower(info), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode ProofStateUpdate to JSON string
-func EncodeProofStateUpdate(update ProofStateUpdate) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_proof_state_update(FfiConverterProofStateUpdateINSTANCE.Lower(update), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode ReceiveOptions to JSON string
-func EncodeReceiveOptions(options ReceiveOptions) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_receive_options(FfiConverterReceiveOptionsINSTANCE.Lower(options), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode SendMemo to JSON string
-func EncodeSendMemo(memo SendMemo) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_send_memo(FfiConverterSendMemoINSTANCE.Lower(memo), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode SendOptions to JSON string
-func EncodeSendOptions(options SendOptions) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_send_options(FfiConverterSendOptionsINSTANCE.Lower(options), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode SubscribeParams to JSON string
-func EncodeSubscribeParams(params SubscribeParams) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_subscribe_params(FfiConverterSubscribeParamsINSTANCE.Lower(params), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Encode Transaction to JSON string
-func EncodeTransaction(transaction Transaction) (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_encode_transaction(FfiConverterTransactionINSTANCE.Lower(transaction), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Generates a new random mnemonic phrase
-func GenerateMnemonic() (string, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_generate_mnemonic(_uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue string
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
-	}
+	}))
 }
 
 // Initialize logging with default "info" level
@@ -28266,7 +29050,8 @@ func InitDefaultLogging() {
 // making them visible when using the FFI from other languages.
 //
 // Call this function once at application startup, before creating
-// any wallets. Subsequent calls are safe but have no effect.
+// any wallets. Existing host subscribers and loggers are preserved.
+// Subsequent calls are safe but have no effect.
 //
 // # Arguments
 //
@@ -28284,64 +29069,6 @@ func InitLogging(level string) {
 		C.uniffi_cdk_ffi_fn_func_init_logging(FfiConverterStringINSTANCE.Lower(level), _uniffiStatus)
 		return false
 	})
-}
-
-// Get amount that can be minted from a mint quote
-func MintQuoteAmountMintable(quote MintQuote) (Amount, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_mint_quote_amount_mintable(FfiConverterMintQuoteINSTANCE.Lower(quote), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue Amount
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterAmountINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Check if mint quote is expired
-func MintQuoteIsExpired(quote MintQuote, currentTime uint64) (bool, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) C.int8_t {
-		return C.uniffi_cdk_ffi_fn_func_mint_quote_is_expired(FfiConverterMintQuoteINSTANCE.Lower(quote), FfiConverterUint64INSTANCE.Lower(currentTime), _uniffiStatus)
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue bool
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterBoolINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Get total amount for a mint quote (amount paid)
-func MintQuoteTotalAmount(quote MintQuote) (Amount, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_mint_quote_total_amount(FfiConverterMintQuoteINSTANCE.Lower(quote), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue Amount
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterAmountINSTANCE.Lift(_uniffiRV), nil
-	}
-}
-
-// Converts a mnemonic phrase to its entropy bytes
-func MnemonicToEntropy(mnemonic string) ([]byte, error) {
-	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
-		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_mnemonic_to_entropy(FfiConverterStringINSTANCE.Lower(mnemonic), _uniffiStatus),
-		}
-	})
-	if _uniffiErr != nil {
-		var _uniffiDefaultValue []byte
-		return _uniffiDefaultValue, _uniffiErr
-	} else {
-		return FfiConverterBytesINSTANCE.Lift(_uniffiRV), nil
-	}
 }
 
 // Decrypt a NIP-44 v2 payload
@@ -28565,49 +29292,417 @@ func NwcGetPubkey(nostrSecretKey string) (string, error) {
 	}
 }
 
-// Parse a BIP 321 `bitcoin:` URI or standalone payment instruction string,
-// validating on-chain addresses against the given [`bitcoin::Network`].
+// Decode a bolt11 invoice or bolt12 offer from a string
 //
-// Returns a [`ParsedPaymentInstruction`] from a BIP 321 URI or standalone
-// payment string (Cashu, BOLT11, BOLT12, or on-chain address).
+// This function attempts to parse the input as a bolt11 invoice first,
+// then as a bolt12 offer if bolt11 parsing fails.
 //
-// ```text
-// val parsed = parseBip321PaymentInstruction(
-// "bitcoin:?creq=CREQB1...&lightning=lnbc100n1p...",
-// Network.BITCOIN
-// )
-// // parsed.cashuRequests and parsed.bolt11Invoices are populated when present
+// # Arguments
+//
+// * `invoice_str` - The invoice or offer string to decode
+//
+// # Returns
+//
+// * `Ok(DecodedInvoice)` - Successfully decoded invoice/offer information
+// * `Err(FfiError)` - Failed to parse as either bolt11 or bolt12
+//
+// # Example
+//
+// ```kotlin
+// val decoded = decodeInvoice("lnbc...")
+// when (decoded.paymentType) {
+// PaymentType.BOLT11 -> println("Bolt11 invoice")
+// PaymentType.BOLT12 -> println("Bolt12 offer")
+// }
 // ```
-func ParseBip321PaymentInstruction(instruction string, network BitcoinNetwork) (ParsedPaymentInstruction, error) {
-	res, err := uniffiRustCallAsync[*FfiError](
-		FfiConverterFfiErrorINSTANCE,
-		// completeFn
-		func(handle C.uint64_t, status *C.RustCallStatus) RustBufferI {
-			res := C.ffi_cdk_ffi_rust_future_complete_rust_buffer(handle, status)
-			return GoRustBuffer{
-				inner: res,
-			}
-		},
-		// liftFn
-		func(ffi RustBufferI) ParsedPaymentInstruction {
-			return FfiConverterParsedPaymentInstructionINSTANCE.Lift(ffi)
-		},
-		C.uniffi_cdk_ffi_fn_func_parse_bip321_payment_instruction(FfiConverterStringINSTANCE.Lower(instruction), FfiConverterBitcoinNetworkINSTANCE.Lower(network)),
-		// pollFn
-		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
-			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
-		},
-		// freeFn
-		func(handle C.uint64_t) {
-			C.ffi_cdk_ffi_rust_future_free_rust_buffer(handle)
-		},
-	)
-
-	if err == nil {
-		return res, nil
+func DecodeInvoice(invoiceStr string) (DecodedInvoice, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_invoice(FfiConverterStringINSTANCE.Lower(invoiceStr), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue DecodedInvoice
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterDecodedInvoiceINSTANCE.Lift(_uniffiRV), nil
 	}
+}
 
-	return res, err
+// Check whether a hex-encoded 32-byte preimage matches a BOLT11 invoice.
+//
+// Returns `false` for a malformed or mismatched preimage and an error if the
+// input is not a valid BOLT11 invoice.
+func VerifyBolt11Preimage(invoiceStr string, preimageHex string) (bool, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) C.int8_t {
+		return C.uniffi_cdk_ffi_fn_func_verify_bolt11_preimage(FfiConverterStringINSTANCE.Lower(invoiceStr), FfiConverterStringINSTANCE.Lower(preimageHex), _uniffiStatus)
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue bool
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterBoolINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode KeySet from JSON string
+//
+// The JSON is NUT-02's, so it goes through the native type rather than this
+// record's derived serde, which spells a unit `Sat` where a mint sends `sat`
+// and refuses a keyset that omits `input_fee_ppk`. A record an earlier version
+// of this crate encoded is still accepted, so a host that persisted one can
+// load it.
+func DecodeKeySet(json string) (KeySet, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_key_set(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue KeySet
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterKeySetINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode KeySetInfo from JSON string
+//
+// The JSON is NUT-02's, so it goes through the native type rather than this
+// record's derived serde, whose enum representation spells a unit `Sat` where
+// a mint sends `sat`. A record an earlier version of this crate encoded is
+// still accepted, so a host that persisted one can load it.
+func DecodeKeySetInfo(json string) (KeySetInfo, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_key_set_info(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue KeySetInfo
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterKeySetInfoINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode Keys from JSON string
+func DecodeKeys(json string) (Keys, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_keys(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue Keys
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterKeysINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode KeySet to JSON string
+//
+// Produces NUT-02's encoding, so the result is an entry of what a mint sends
+// from `/v1/keys` and what [`decode_key_set`] accepts.
+func EncodeKeySet(keyset KeySet) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_key_set(FfiConverterKeySetINSTANCE.Lower(keyset), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode KeySetInfo to JSON string
+//
+// Produces NUT-02's encoding, so the result is what a mint would send and
+// what [`decode_key_set_info`] accepts.
+func EncodeKeySetInfo(info KeySetInfo) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_key_set_info(FfiConverterKeySetInfoINSTANCE.Lower(info), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode Keys to JSON string
+func EncodeKeys(keys Keys) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_keys(FfiConverterKeysINSTANCE.Lower(keys), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode ContactInfo from JSON string
+func DecodeContactInfo(json string) (ContactInfo, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_contact_info(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue ContactInfo
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterContactInfoINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode MintInfo from JSON string
+func DecodeMintInfo(json string) (MintInfo, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_mint_info(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue MintInfo
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterMintInfoINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode MintVersion from JSON string
+func DecodeMintVersion(json string) (MintVersion, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_mint_version(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue MintVersion
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterMintVersionINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode Nuts from JSON string
+func DecodeNuts(json string) (Nuts, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_nuts(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue Nuts
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterNutsINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode ContactInfo to JSON string
+func EncodeContactInfo(info ContactInfo) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_contact_info(FfiConverterContactInfoINSTANCE.Lower(info), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode MintInfo to JSON string
+func EncodeMintInfo(info MintInfo) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_mint_info(FfiConverterMintInfoINSTANCE.Lower(info), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode MintVersion to JSON string
+func EncodeMintVersion(version MintVersion) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_mint_version(FfiConverterMintVersionINSTANCE.Lower(version), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode Nuts to JSON string
+func EncodeNuts(nuts Nuts) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_nuts(FfiConverterNutsINSTANCE.Lower(nuts), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode CreateRequestParams from JSON string
+func DecodeCreateRequestParams(json string) (CreateRequestParams, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_create_request_params(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue CreateRequestParams
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterCreateRequestParamsINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode a payment request from its encoded string representation
+func DecodePaymentRequest(encoded string) (*PaymentRequest, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) C.uint64_t {
+		return C.uniffi_cdk_ffi_fn_func_decode_payment_request(FfiConverterStringINSTANCE.Lower(encoded), _uniffiStatus)
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue *PaymentRequest
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterPaymentRequestINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode CreateRequestParams to JSON string
+func EncodeCreateRequestParams(params CreateRequestParams) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_create_request_params(FfiConverterCreateRequestParamsINSTANCE.Lower(params), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode Conditions from JSON string
+func DecodeConditions(json string) (Conditions, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_conditions(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue Conditions
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterConditionsINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode ProofInfo from JSON string
+func DecodeProofInfo(json string) (ProofInfo, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_proof_info(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue ProofInfo
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterProofInfoINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode ProofStateUpdate from JSON string
+func DecodeProofStateUpdate(json string) (ProofStateUpdate, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_proof_state_update(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue ProofStateUpdate
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterProofStateUpdateINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode Conditions to JSON string
+func EncodeConditions(conditions Conditions) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_conditions(FfiConverterConditionsINSTANCE.Lower(conditions), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode ProofInfo to JSON string
+func EncodeProofInfo(info ProofInfo) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_proof_info(FfiConverterProofInfoINSTANCE.Lower(info), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode ProofStateUpdate to JSON string
+func EncodeProofStateUpdate(update ProofStateUpdate) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_proof_state_update(FfiConverterProofStateUpdateINSTANCE.Lower(update), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
 }
 
 // Check if proof has DLEQ proof
@@ -28625,6 +29720,24 @@ func ProofIsActive(proof Proof, activeKeysetIds []string) bool {
 }
 
 // Sign a P2PK proof with a secret key, returning a new signed proof
+//
+// This is a low-level helper: it signs the proof's secret with exactly the key
+// you pass and appends the signature to the proof's witness. It does not look
+// at the proof's spending conditions, so a successful call does not mean the
+// proof is now spendable.
+//
+// # P2BK (NUT-28) proofs
+//
+// A proof that carries `p2pk_e` is locked to a blinded public key, so its
+// spending key is derived from the receiver's key, the ephemeral key and the
+// key's slot in the conditions. This helper does not do that derivation.
+// Passing the receiver's base key here signs with the wrong key, and the
+// signature will not verify against the blinded key. The caller must pass the
+// already-derived signing key.
+//
+// To receive P2BK proofs without deriving anything yourself, put the base
+// key(s) in `ReceiveOptions.p2pk_signing_keys` and receive through the wallet,
+// which derives the signing key per proof and signs for you.
 func ProofSignP2pk(proof Proof, secretKeyHex string) (Proof, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
@@ -28687,57 +29800,205 @@ func ProofsTotalAmount(proofs []Proof) (Amount, error) {
 	}
 }
 
-// Resolve a BIP353 human-readable address into a parsed payment instruction.
+// Decode MeltQuote from JSON string
 //
-// This uses the wallet's configured connector to resolve the address, then parses the resolved
-// `bitcoin:` URI into a [`ParsedPaymentInstruction`] so callers can inspect the available
-// methods before deciding how to pay or whether a BIP353 melt is possible.
-//
-// The `network` parameter controls which on-chain address prefixes are accepted
-// in the resolved URI.
-func ResolveBip353PaymentInstruction(wallet *Wallet, address string, network BitcoinNetwork) (ParsedPaymentInstruction, error) {
-	res, err := uniffiRustCallAsync[*FfiError](
-		FfiConverterFfiErrorINSTANCE,
-		// completeFn
-		func(handle C.uint64_t, status *C.RustCallStatus) RustBufferI {
-			res := C.ffi_cdk_ffi_rust_future_complete_rust_buffer(handle, status)
-			return GoRustBuffer{
-				inner: res,
-			}
-		},
-		// liftFn
-		func(ffi RustBufferI) ParsedPaymentInstruction {
-			return FfiConverterParsedPaymentInstructionINSTANCE.Lift(ffi)
-		},
-		C.uniffi_cdk_ffi_fn_func_resolve_bip353_payment_instruction(FfiConverterWalletINSTANCE.Lower(wallet), FfiConverterStringINSTANCE.Lower(address), FfiConverterBitcoinNetworkINSTANCE.Lower(network)),
-		// pollFn
-		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
-			C.ffi_cdk_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
-		},
-		// freeFn
-		func(handle C.uint64_t) {
-			C.ffi_cdk_ffi_rust_future_free_rust_buffer(handle)
-		},
-	)
-
-	if err == nil {
-		return res, nil
+// Accepts both the native encoding and what [`encode_melt_quote`] writes,
+// which is this record's derived serde and differs in the spelling of the
+// unit and the state.
+func DecodeMeltQuote(json string) (MeltQuote, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_melt_quote(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue MeltQuote
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterMeltQuoteINSTANCE.Lift(_uniffiRV), nil
 	}
-
-	return res, err
 }
 
-// Create a SQLite-backed wallet store.
+// Decode MintQuote from JSON string
 //
-// Wallet operations may later write to this SQLite database. Mobile hosts are
-// responsible for choosing a durable file path and coordinating background
-// lifecycle transitions around wallet calls.
-func SqliteWalletStore(path string) WalletStore {
-	return FfiConverterWalletStoreINSTANCE.Lift(rustCall(func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+// Accepts both the native encoding and what [`encode_mint_quote`] writes,
+// which is this record's derived serde and differs in the spelling of the
+// unit and the state.
+func DecodeMintQuote(json string) (MintQuote, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
-			inner: C.uniffi_cdk_ffi_fn_func_sqlite_wallet_store(FfiConverterStringINSTANCE.Lower(path), _uniffiStatus),
+			inner: C.uniffi_cdk_ffi_fn_func_decode_mint_quote(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
 		}
-	}))
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue MintQuote
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterMintQuoteINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode MeltQuote to JSON string
+func EncodeMeltQuote(quote MeltQuote) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_melt_quote(FfiConverterMeltQuoteINSTANCE.Lower(quote), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode MintQuote to JSON string
+func EncodeMintQuote(quote MintQuote) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_mint_quote(FfiConverterMintQuoteINSTANCE.Lower(quote), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Get amount that can be minted from a mint quote
+func MintQuoteAmountMintable(quote MintQuote) (Amount, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_mint_quote_amount_mintable(FfiConverterMintQuoteINSTANCE.Lower(quote), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue Amount
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterAmountINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Check if mint quote is expired
+func MintQuoteIsExpired(quote MintQuote, currentTime uint64) (bool, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) C.int8_t {
+		return C.uniffi_cdk_ffi_fn_func_mint_quote_is_expired(FfiConverterMintQuoteINSTANCE.Lower(quote), FfiConverterUint64INSTANCE.Lower(currentTime), _uniffiStatus)
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue bool
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterBoolINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Get total amount for a mint quote (amount paid)
+func MintQuoteTotalAmount(quote MintQuote) (Amount, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_mint_quote_total_amount(FfiConverterMintQuoteINSTANCE.Lower(quote), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue Amount
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterAmountINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode SubscribeParams from JSON string
+func DecodeSubscribeParams(json string) (SubscribeParams, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_subscribe_params(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue SubscribeParams
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterSubscribeParamsINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode SubscribeParams to JSON string
+func EncodeSubscribeParams(params SubscribeParams) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_subscribe_params(FfiConverterSubscribeParamsINSTANCE.Lower(params), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode AuthProof from JSON string
+func DecodeAuthProof(json string) (AuthProof, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_auth_proof(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue AuthProof
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterAuthProofINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode Transaction from JSON string
+func DecodeTransaction(json string) (Transaction, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_transaction(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue Transaction
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterTransactionINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode AuthProof to JSON string
+func EncodeAuthProof(proof AuthProof) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_auth_proof(FfiConverterAuthProofINSTANCE.Lower(proof), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode Transaction to JSON string
+func EncodeTransaction(transaction Transaction) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_transaction(FfiConverterTransactionINSTANCE.Lower(transaction), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
 }
 
 // Check if a transaction matches the given filter conditions
@@ -28750,5 +30011,155 @@ func TransactionMatchesConditions(transaction Transaction, mintUrl *MintUrl, dir
 		return _uniffiDefaultValue, _uniffiErr
 	} else {
 		return FfiConverterBoolINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode MeltPrepareOptions from JSON string
+func DecodeMeltPrepareOptions(json string) (MeltPrepareOptions, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_melt_prepare_options(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue MeltPrepareOptions
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterMeltPrepareOptionsINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode ReceiveOptions from JSON string
+func DecodeReceiveOptions(json string) (ReceiveOptions, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_receive_options(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue ReceiveOptions
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterReceiveOptionsINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode SendMemo from JSON string
+func DecodeSendMemo(json string) (SendMemo, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_send_memo(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue SendMemo
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterSendMemoINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Decode SendOptions from JSON string
+func DecodeSendOptions(json string) (SendOptions, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_decode_send_options(FfiConverterStringINSTANCE.Lower(json), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue SendOptions
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterSendOptionsINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode MeltPrepareOptions to JSON string
+func EncodeMeltPrepareOptions(options MeltPrepareOptions) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_melt_prepare_options(FfiConverterMeltPrepareOptionsINSTANCE.Lower(options), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode ReceiveOptions to JSON string
+func EncodeReceiveOptions(options ReceiveOptions) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_receive_options(FfiConverterReceiveOptionsINSTANCE.Lower(options), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode SendMemo to JSON string
+func EncodeSendMemo(memo SendMemo) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_send_memo(FfiConverterSendMemoINSTANCE.Lower(memo), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Encode SendOptions to JSON string
+func EncodeSendOptions(options SendOptions) (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_encode_send_options(FfiConverterSendOptionsINSTANCE.Lower(options), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Generates a new random mnemonic phrase
+func GenerateMnemonic() (string, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_generate_mnemonic(_uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue string
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterStringINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Converts a mnemonic phrase to its entropy bytes
+func MnemonicToEntropy(mnemonic string) ([]byte, error) {
+	_uniffiRV, _uniffiErr := rustCallWithError[*FfiError](FfiConverterFfiError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_cdk_ffi_fn_func_mnemonic_to_entropy(FfiConverterStringINSTANCE.Lower(mnemonic), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue []byte
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterBytesINSTANCE.Lift(_uniffiRV), nil
 	}
 }
